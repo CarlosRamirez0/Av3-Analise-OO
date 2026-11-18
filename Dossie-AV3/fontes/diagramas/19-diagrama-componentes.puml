@@ -1,0 +1,15 @@
+@startuml
+component PortalWeb
+component API
+component IdentidadeAcesso
+component AgendaDominio
+database PersistenciaSQL
+component Auditoria
+component AdaptadorNotificacao
+PortalWeb --> API
+API --> IdentidadeAcesso
+API --> AgendaDominio
+AgendaDominio --> PersistenciaSQL
+AgendaDominio --> Auditoria
+AgendaDominio --> AdaptadorNotificacao
+@enduml

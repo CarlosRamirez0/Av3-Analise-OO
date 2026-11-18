@@ -1,0 +1,11 @@
+@startuml
+actor Administrador
+actor Psicologo
+actor Atendente
+actor "Servico de notificacao" as Notify
+rectangle PPI { usecase "Acesso, cadastro, vinculo e agenda" }
+Administrador --> PPI
+Psicologo --> PPI
+Atendente --> PPI
+PPI --> Notify
+@enduml

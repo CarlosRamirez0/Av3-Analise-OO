@@ -1,0 +1,93 @@
+ROTEIRO DE VÍDEO-PITCH — PLATAFORMA PSICOLOGIA INTEGRADA (PPI)
+AV3 — Modelagem Orientada a Objetos
+Duração sugerida: 4 a 5 minutos
+
+PREENCHER ANTES DE GRAVAR
+Integrante 1: [nome]
+Integrante 2: [nome]
+Equipe/turma: [identificação]
+
+Orientação de gravação
+- Duas pessoas devem falar e defender partes diferentes do projeto.
+- Apresentem as decisões enquanto mostram os artefatos correspondentes; não leiam o dossiê inteiro.
+- Usem apenas exemplos fictícios. Não mostrar dados reais de clientes/pacientes.
+- O roteiro fala em proposta de modelagem. Não afirmar que o sistema foi implementado, implantado ou avaliado com usuários.
+- Os nomes e caminhos de PDF entre colchetes são indicações para edição e não devem ser lidos em voz alta.
+
+1. ABERTURA E PROBLEMA — 0:00 a 0:35
+[Tela: título “Plataforma Psicologia Integrada (PPI)”; nomes reais dos integrantes.]
+
+INTEGRANTE 1:
+“Olá, somos [nome do projeto ou equipe]. Neste trabalho, modelamos a Plataforma Psicologia Integrada, ou PPI. A situação apresentada na AV3 é a de uma organização que mantém cadastros, permissões, atendimentos, agendas e documentos em ferramentas dispersas. Isso dificulta entender quem pode acessar cada informação e como as regras do domínio devem funcionar.”
+
+INTEGRANTE 2:
+“Nosso objetivo foi produzir uma especificação coerente que possa orientar uma futura equipe de desenvolvimento. Por isso, conectamos requisitos, casos de uso, classes, interações, estados, arquitetura e persistência, em vez de tratar cada diagrama como uma peça isolada.”
+
+[Mostrar: 01-visao-escopo.pdf ou 00-proposta-solucao.pdf.]
+
+2. CONTEXTO, ATORES E LIMITES — 0:35 a 1:10
+[Mostrar: 08-diagrama-contexto.pdf e 02-glossario-atores.pdf.]
+
+INTEGRANTE 1:
+“A PPI organiza a administração de contas e permissões, perfis profissionais, clientes, vínculos, disponibilidade, agendamentos, registro mínimo do atendimento e auditoria. O administrador gerencia as operações autorizadas. O psicólogo acessa sua atuação e os clientes com vínculo ativo. Incluímos um atendente para tarefas cadastrais, sem acesso ao registro de atendimento.”
+
+INTEGRANTE 2:
+“Nesta proposta, o cliente é um cadastro administrativo e não tem conta. Também delimitamos o dado clínico: o modelo guarda apenas o resultado operacional e os horários do atendimento. Não inclui prontuário, diagnóstico, notas de sessão ou documentos clínicos. Essas são decisões de escopo propostas para a AV3 e precisam ser validadas pelo grupo.”
+
+3. SOLUÇÃO E INOVAÇÃO — 1:10 a 1:45
+[Mostrar: 03-requisitos.pdf, 04-regras-negocio.pdf e 14-sequencia-lista-espera.pdf.]
+
+INTEGRANTE 2:
+“A inovação escolhida é uma lista de espera para horários liberados. Um atendente autorizado registra a preferência da pessoa. Quando surge uma vaga compatível, o sistema cria uma oferta individual com profissional, horário e prazo. A pessoa recebe um link restrito àquela oferta e pode aceitá-la sem criar uma conta.”
+
+INTEGRANTE 1:
+“O link usa um token imprevisível, guardado como hash, com validade e uso único. Ao aceitar, o sistema confere novamente o prazo, o estado e a disponibilidade. Só então converte a oferta em agendamento. Isso evita prometer uma vaga que tenha sido ocupada e não dá acesso ao cadastro ou ao histórico do cliente.”
+
+4. MODELOS E COERÊNCIA — 1:45 a 2:55
+[Mostrar brevemente: 09-diagrama-casos-uso.pdf, 10-diagrama-classes.pdf e 17-maquina-estados.pdf.]
+
+INTEGRANTE 1:
+“Os casos de uso representam objetivos dos atores e são ligados aos requisitos identificados. No domínio, separamos Usuario e PerfilPsicologo: a conta concentra identidade e acesso, enquanto o perfil guarda os dados profissionais. Papéis e permissões representam autorização. O vínculo profissional é temporal, para preservar histórico e controlar acesso atual.”
+
+INTEGRANTE 2:
+“Também separamos Agendamento de Atendimento. A entrada da lista de espera guarda a preferência; cada OfertaHorario guarda uma oportunidade concreta. A máquina de estados mostra o ciclo da oferta, incluindo aceite, recusa, expiração e cancelamento. Uma oferta aceita ainda precisa passar pela revalidação antes de virar agendamento.”
+
+[Mostrar: 12-sequencia-autenticacao.pdf, 13-sequencia-agendamento.pdf e 14-sequencia-lista-espera.pdf.]
+
+INTEGRANTE 1:
+“As três sequências detalham situações críticas: autenticação, reserva de horário e confirmação de oferta. Elas mostram as responsabilidades entre interface, serviços e repositórios. Em particular, credenciais não são devolvidas à tela; uma operação negada ou com conflito não cria reserva.”
+
+5. PERSISTÊNCIA E ARQUITETURA — 2:55 a 3:35
+[Mostrar: 18-diagrama-pacotes.pdf, 19-diagrama-componentes.pdf, 20-diagrama-implantacao.pdf e 21-der-logico.pdf.]
+
+INTEGRANTE 2:
+“A arquitetura separa apresentação, aplicação, domínio e infraestrutura. Persistência, auditoria e notificação aparecem como responsabilidades distintas, com dependências mediadas por contratos. O desenho de implantação é conceitual: ele mostra navegador, aplicação, banco e serviço de notificação, sem fixar fornecedor ou dimensionamento.”
+
+INTEGRANTE 1:
+“O DER e o dicionário derivam do domínio. Associações muitos-para-muitos usam tabelas associativas, e vínculos e ofertas têm entidades próprias para preservar seus estados e períodos. Regras temporais, como evitar sobreposição de agenda, exigem validação além de chaves estrangeiras.”
+
+6. QUALIDADE, PROCESSO E DECISÕES — 3:35 a 4:20
+[Mostrar: 23-matriz-rastreabilidade.pdf, 24-qualidade-normas.pdf, 25-processo-ciclo-vida.pdf e 27-dificuldade-e-decisoes.pdf.]
+
+INTEGRANTE 2:
+“A matriz relaciona requisitos a casos, modelos, persistência e critérios de validação. O plano de qualidade aplica características da ISO/IEC 25010:2023 ao modelo, como segurança, confiabilidade, manutenibilidade e flexibilidade. A ISO/IEC 25019:2023 orienta a discussão de qualidade em uso; não afirmamos resultados de uma avaliação que ainda não foi feita.”
+
+INTEGRANTE 1:
+“A autoavaliação do processo usa evidências e indica o que precisa ser preenchido pela equipe, como responsabilidades, versões e revisões realmente realizadas. As escolhas principais foram limitar dados clínicos, usar vínculo temporal e exigir confirmação humana na lista de espera. O maior desafio é manter a mesma regra em todos os artefatos.”
+
+7. ENCERRAMENTO — 4:20 a 4:40
+[Tela: solução, inovação e próximos passos.]
+
+INTEGRANTE 1:
+“A PPI transforma a situação-problema em um conjunto de modelos relacionados, com regras de acesso, agenda, persistência e qualidade explícitas.”
+
+INTEGRANTE 2:
+“Como próximos passos, a equipe deve validar as premissas com o docente, completar o relatório de participação com contribuições reais e revisar a correspondência entre os modelos. Este dossiê é a base de uma implementação futura, não um sistema já construído. Obrigado.”
+
+CHECKLIST ANTES DA ENTREGA DO VÍDEO
+[ ] Substituir todos os campos entre colchetes por informações reais.
+[ ] Confirmar que pelo menos dois alunos aparecem e falam no vídeo.
+[ ] Garantir que cada integrante defenda uma parte diferente do projeto.
+[ ] Mostrar os PDFs citados com texto legível e fazer a narração explicar as decisões.
+[ ] Conferir que o pitch corresponde à versão final do dossiê.
+[ ] Não exibir dados reais de clientes/pacientes nem afirmar implementação ou avaliação não realizada.

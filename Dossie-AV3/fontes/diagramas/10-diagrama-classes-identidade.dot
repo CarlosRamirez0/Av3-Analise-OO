@@ -1,0 +1,20 @@
+digraph Identidade {
+  graph [rankdir=TB, bgcolor="white", pad="0.12", nodesep="0.18", ranksep="0.26", splines=ortho, fontname="Times New Roman", fontsize=14, labelloc=t, label="MODELO DE DOMÍNIO — IDENTIDADE E VÍNCULOS"];
+  node [shape=plain, fontname="Times New Roman", fontsize=11];
+  edge [dir=none, color="#222222", fontname="Times New Roman", fontsize=11, penwidth=0.9];
+  Usuario [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5E5E5"><B>Usuario</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- id: UUID<BR ALIGN="LEFT"/>- nome: String<BR ALIGN="LEFT"/>- email: String<BR ALIGN="LEFT"/>- hashSenha: HashSenha<BR ALIGN="LEFT"/>- status: StatusUsuario</TD></TR><HR/><TR><TD ALIGN="LEFT">+ autenticar(credencial): ResultadoAuth<BR ALIGN="LEFT"/>+ ativar(): void<BR ALIGN="LEFT"/>+ bloquear(motivo): void</TD></TR></TABLE>>];
+  Papel [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5E5E5"><B>Papel</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- id: UUID<BR ALIGN="LEFT"/>- nome: String</TD></TR></TABLE>>];
+  Permissao [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5E5E5"><B>Permissao</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- id: UUID<BR ALIGN="LEFT"/>- codigo: String<BR ALIGN="LEFT"/>- descricao: String</TD></TR></TABLE>>];
+  PerfilPsicologo [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5E5E5"><B>PerfilPsicologo</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- registroProfissional: String</TD></TR><HR/><TR><TD ALIGN="LEFT">+ atualizarPerfil(): void<BR ALIGN="LEFT"/>+ vincularCliente(cliente): VinculoProfissional</TD></TR></TABLE>>];
+  AreaAtuacao [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5E5E5"><B>AreaAtuacao</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- id: UUID<BR ALIGN="LEFT"/>- nome: String</TD></TR></TABLE>>];
+  Cliente [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5E5E5"><B>Cliente</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- id: UUID<BR ALIGN="LEFT"/>- nome: String<BR ALIGN="LEFT"/>- status: StatusCliente</TD></TR></TABLE>>];
+  VinculoProfissional [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5E5E5"><B>VinculoProfissional</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- id: UUID<BR ALIGN="LEFT"/>- inicio: Date<BR ALIGN="LEFT"/>- fim: Date [0..1]<BR ALIGN="LEFT"/>- status: EstadoVinculo</TD></TR><HR/><TR><TD ALIGN="LEFT">+ encerrar(data): void</TD></TR></TABLE>>];
+  RegistroAuditoria [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5E5E5"><B>RegistroAuditoria</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- id: UUID<BR ALIGN="LEFT"/>- instante: DateTime<BR ALIGN="LEFT"/>- acao: String<BR ALIGN="LEFT"/>- alvo: String<BR ALIGN="LEFT"/>- resultado: String</TD></TR></TABLE>>];
+  Usuario -> Papel [taillabel="1", headlabel="0..*", label="recebe"];
+  Papel -> Permissao [taillabel="*", headlabel="*", label="concede"];
+  Usuario -> PerfilPsicologo [taillabel="1", headlabel="0..1", label="perfil"];
+  PerfilPsicologo -> AreaAtuacao [taillabel="*", headlabel="*", label="atua em"];
+  PerfilPsicologo -> VinculoProfissional [taillabel="1", headlabel="0..*", label="profissional"];
+  Cliente -> VinculoProfissional [taillabel="1", headlabel="0..*", label="cliente"];
+  Usuario -> RegistroAuditoria [taillabel="1", headlabel="0..*", label="executa"];
+}

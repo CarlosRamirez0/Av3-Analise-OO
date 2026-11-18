@@ -1,0 +1,41 @@
+@startuml
+entity USUARIO { * usuario_id : UUID <<PK>>; * email : varchar <<UQ>>; * hash_senha : varchar; * status : varchar }
+entity PAPEL { * papel_id : UUID <<PK>>; * nome : varchar }
+entity PERMISSAO { * permissao_id : UUID <<PK>>; * codigo : varchar <<UQ>> }
+entity USUARIO_PAPEL { * usuario_id : UUID <<PK,FK>>; * papel_id : UUID <<PK,FK>> }
+entity PSICOLOGO { * usuario_id : UUID <<PK,FK>>; * registro : varchar }
+entity CLIENTE { * cliente_id : UUID <<PK>>; * status : varchar }
+entity VINCULO { * vinculo_id : UUID <<PK>>; * psicologo_id : UUID <<FK>>; * cliente_id : UUID <<FK>>; * inicio : date; fim : date? }
+entity AGENDAMENTO { * agendamento_id : UUID <<PK>>; psicologo_id : UUID <<FK>>; cliente_id : UUID <<FK>>; inicio : datetime; fim : datetime; status : varchar }
+entity ATENDIMENTO { * atendimento_id : UUID <<PK>>; agendamento_id : UUID <<FK,UQ>>; resultado : varchar }
+USUARIO ||--o{ USUARIO_PAPEL
+PAPEL ||--o{ USUARIO_PAPEL
+USUARIO ||--o| PSICOLOGO
+CLIENTE ||--o{ VINCULO
+PSICOLOGO ||--o{ VINCULO
+CLIENTE ||--o{ AGENDAMENTO
+PSICOLOGO ||--o{ AGENDAMENTO
+AGENDAMENTO ||--o| ATENDIMENTO
+entity ENTRADA_LISTA_ESPERA {
+  * entrada_id : UUID <<PK>>
+  * cliente_id : UUID <<FK>>
+  * preferencia_inicio : datetime
+  * preferencia_fim : datetime
+  * status : varchar
+}
+entity OFERTA_HORARIO {
+  * oferta_id : UUID <<PK>>
+  * entrada_id : UUID <<FK>>
+  * psicologo_id : UUID <<FK>>
+  agendamento_id : UUID <<FK,UQ>> [0..1]
+  * inicio : datetime
+  * fim : datetime
+  * status : varchar
+  * hash_token : varchar
+  * expira_em : datetime
+}
+CLIENTE ||--o{ ENTRADA_LISTA_ESPERA
+ENTRADA_LISTA_ESPERA ||--o{ OFERTA_HORARIO
+PSICOLOGO ||--o{ OFERTA_HORARIO
+OFERTA_HORARIO ||--o| AGENDAMENTO
+@enduml

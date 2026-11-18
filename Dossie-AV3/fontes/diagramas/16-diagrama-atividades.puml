@@ -1,0 +1,27 @@
+@startuml
+|Solicitante|
+start
+:Informar cliente e intervalo;
+|Aplicação / domínio|
+:Validar identidade, papel e vínculo;
+if (Autorizado?) then (sim)
+  :Validar disponibilidade e conflitos;
+  if (Intervalo livre?) then (sim)
+    :Persistir agendamento;
+    fork
+      |Auditoria|
+      :Registrar evento;
+    fork again
+      |Notificação|
+      :Solicitar aviso;
+    end fork
+  else (não)
+    |Solicitante|
+    :Informar conflito;
+  endif
+else (não)
+  |Solicitante|
+  :Recusar e informar motivo;
+endif
+stop
+@enduml

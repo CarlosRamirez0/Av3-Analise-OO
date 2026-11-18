@@ -1,0 +1,13 @@
+@startuml
+object Psicologo
+object AgendaUI
+object AgendaService
+database Repositorio
+object Auditoria
+object Notificador
+Psicologo -> AgendaUI: 1 solicitar
+AgendaUI -> AgendaService: 2 validar
+AgendaService -> Repositorio: 3 verificar
+AgendaService -> Auditoria: 4 registrar
+AgendaService -> Notificador: 5 avisar
+@enduml

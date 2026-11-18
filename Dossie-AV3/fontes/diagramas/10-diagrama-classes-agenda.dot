@@ -1,0 +1,23 @@
+digraph Agenda {
+  graph [rankdir=TB, bgcolor="white", pad="0.12", nodesep="0.3", ranksep="0.42", splines=polyline, fontname="Times New Roman", fontsize=14, labelloc=t, label="MODELO DE DOMÍNIO — AGENDA E OFERTAS"];
+  node [shape=plain, fontname="Times New Roman", fontsize=11];
+  edge [dir=none, color="#222222", fontname="Times New Roman", fontsize=11, penwidth=0.9];
+  PerfilPsicologo [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5E5E5"><B>PerfilPsicologo</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- registroProfissional: String</TD></TR><HR/><TR><TD ALIGN="LEFT">+ atualizarPerfil(): void<BR ALIGN="LEFT"/>+ vincularCliente(cliente): VinculoProfissional</TD></TR></TABLE>>];
+  Cliente [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5E5E5"><B>Cliente</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- id: UUID<BR ALIGN="LEFT"/>- nome: String<BR ALIGN="LEFT"/>- status: StatusCliente</TD></TR></TABLE>>];
+  Disponibilidade [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5E5E5"><B>Disponibilidade</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- id: UUID<BR ALIGN="LEFT"/>- inicio: DateTime<BR ALIGN="LEFT"/>- fim: DateTime</TD></TR><HR/><TR><TD ALIGN="LEFT">+ validarIntervalo(): bool</TD></TR></TABLE>>];
+  Agendamento [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5E5E5"><B>Agendamento</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- id: UUID<BR ALIGN="LEFT"/>- inicio: DateTime<BR ALIGN="LEFT"/>- fim: DateTime<BR ALIGN="LEFT"/>- status: EstadoAgenda</TD></TR><HR/><TR><TD ALIGN="LEFT">+ confirmar(): void<BR ALIGN="LEFT"/>+ cancelar(motivo): void</TD></TR></TABLE>>];
+  Atendimento [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5E5E5"><B>Atendimento</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- id: UUID<BR ALIGN="LEFT"/>- resultado: ResultadoAtendimento<BR ALIGN="LEFT"/>- inicioReal: DateTime [0..1]<BR ALIGN="LEFT"/>- fimReal: DateTime [0..1]</TD></TR><HR/><TR><TD ALIGN="LEFT">+ registrarConclusao(): void</TD></TR></TABLE>>];
+  EntradaListaEspera [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5E5E5"><B>EntradaListaEspera</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- id: UUID<BR ALIGN="LEFT"/>- preferencia: Intervalo<BR ALIGN="LEFT"/>- status: EstadoListaEspera</TD></TR></TABLE>>];
+  OfertaHorario [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5E5E5"><B>OfertaHorario</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- id: UUID<BR ALIGN="LEFT"/>- inicio: DateTime<BR ALIGN="LEFT"/>- fim: DateTime<BR ALIGN="LEFT"/>- status: EstadoOferta<BR ALIGN="LEFT"/>- hashToken: String<BR ALIGN="LEFT"/>- expiraEm: DateTime</TD></TR><HR/><TR><TD ALIGN="LEFT">+ aceitar(token): void<BR ALIGN="LEFT"/>+ recusar(): void<BR ALIGN="LEFT"/>+ expirar(): void</TD></TR></TABLE>>];
+  VinculoProfissional [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5E5E5"><B>VinculoProfissional</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- inicio: Date<BR ALIGN="LEFT"/>- fim: Date [0..1]<BR ALIGN="LEFT"/>- status: EstadoVinculo</TD></TR></TABLE>>];
+  PerfilPsicologo -> Disponibilidade [taillabel="1", headlabel="0..*", label="define"];
+  PerfilPsicologo -> Agendamento [taillabel="1", headlabel="0..*", label="profissional"];
+  Cliente -> Agendamento [taillabel="1", headlabel="0..*", label="cliente"];
+  Agendamento -> Atendimento [taillabel="1", headlabel="0..1", label="origina"];
+  Cliente -> EntradaListaEspera [taillabel="1", headlabel="0..*", label="solicita"];
+  EntradaListaEspera -> OfertaHorario [dir=both, arrowtail=diamond, arrowhead=none, taillabel="1", headlabel="0..*", label="contém"];
+  PerfilPsicologo -> OfertaHorario [taillabel="1", headlabel="0..*", label="oferece"];
+  OfertaHorario -> Agendamento [taillabel="0..1", headlabel="0..1", label="converte em"];
+  PerfilPsicologo -> VinculoProfissional [taillabel="1", headlabel="0..*", label="mantém"];
+  Cliente -> VinculoProfissional [taillabel="1", headlabel="0..*", label="participa"];
+}

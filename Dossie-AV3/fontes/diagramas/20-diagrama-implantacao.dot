@@ -1,0 +1,14 @@
+digraph Implantacao {
+  graph [rankdir=LR, bgcolor="white", pad="0.18", nodesep="0.6", ranksep="0.8", splines=polyline, fontname="Times New Roman", fontsize=14, labelloc=t, label="IMPLANTAÇÃO CONCEITUAL — NÓS E ARTEFATOS"];
+  node [shape=box, style="filled", fillcolor="white", color="#222222", fontname="Times New Roman", fontsize=12, margin="0.14,0.10"];
+  edge [color="#222222", fontname="Times New Roman", fontsize=10, arrowsize=0.7, penwidth=0.9];
+  subgraph cluster_usuario { label="Dispositivo do usuário"; style="rounded"; Navegador [label="<<artifact>>\nNavegador"] ; }
+  subgraph cluster_app { label="Ambiente de execução da aplicação"; style="rounded"; Portal [label="<<artifact>>\nPortal / API"]; Servicos [label="<<artifact>>\nServiços de domínio\nAutorização e auditoria", fillcolor="#EEEEEE"]; }
+  subgraph cluster_dados { label="Servidor de dados"; style="rounded"; SQL [label="<<execution environment>>\nBanco SQL relacional"]; Backup [label="<<artifact>>\nBackup protegido"]; }
+  subgraph cluster_externo { label="Sistema externo"; style="rounded"; Gateway [label="<<artifact>>\nGateway de notificação"]; }
+  Navegador -> Portal [label="HTTPS / TLS"];
+  Portal -> Servicos [label="chamada interna"];
+  Servicos -> SQL [label="SQL em canal privado"];
+  SQL -> Backup [label="cópia protegida"];
+  Servicos -> Gateway [label="HTTPS autenticado"];
+}

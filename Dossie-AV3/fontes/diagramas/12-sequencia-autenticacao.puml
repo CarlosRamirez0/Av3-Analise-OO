@@ -1,0 +1,17 @@
+@startuml
+actor Usuario
+boundary TelaLogin
+control Autenticacao
+database UsuarioRepo
+control Auditoria
+Usuario -> TelaLogin: enviar credencial
+TelaLogin -> Autenticacao: autenticar()
+Autenticacao -> UsuarioRepo: buscarPorEmail()
+UsuarioRepo --> Autenticacao: conta e hash
+Autenticacao -> Auditoria: registrar tentativa
+alt conta ativa e credencial válida
+Autenticacao --> TelaLogin: sessão
+else inválida/bloqueada
+Autenticacao --> TelaLogin: recusa genérica
+end
+@enduml

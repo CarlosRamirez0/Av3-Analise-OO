@@ -1,0 +1,10 @@
+@startuml
+package Apresentacao
+package Aplicacao
+package Dominio
+package Infraestrutura
+Apresentacao --> Aplicacao
+Aplicacao --> Dominio
+Infraestrutura ..> Dominio : implementa portas
+Aplicacao ..> Infraestrutura : usa interfaces
+@enduml

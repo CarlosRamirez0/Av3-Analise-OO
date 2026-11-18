@@ -1,0 +1,32 @@
+digraph Componentes {
+  graph [rankdir=TB, bgcolor="white", pad="0.18", nodesep="0.38", ranksep="0.55", splines=polyline, fontname="Times New Roman", fontsize=14, labelloc=t, label="COMPONENTES E CONTRATOS"];
+  node [shape=component, style="filled", fillcolor="white", color="#222222", fontname="Times New Roman", fontsize=12, margin="0.12,0.08"];
+  edge [color="#222222", fontname="Times New Roman", fontsize=10, arrowsize=0.7, penwidth=0.9];
+  Portal [label="Portal Web"];
+  API [label="API / Fachada", fillcolor="#EEEEEE"];
+  Acesso [label="Identidade e Acesso"];
+  Agenda [label="Domínio de Agenda", fillcolor="#EEEEEE"];
+  Persistencia [label="Persistência SQL"];
+  Auditoria [label="Auditoria"];
+  Notificacao [label="Adaptador de Notificação"];
+  IAuth [shape=ellipse, style="", label="IAuth"];
+  IAgenda [shape=ellipse, style="", label="IAgenda"];
+  IRepositorio [shape=ellipse, style="", label="IRepositorio"];
+  IAuditoria [shape=ellipse, style="", label="IAuditoria"];
+  IEvento [shape=ellipse, style="", label="IEvento"];
+  {rank=same; Portal; API;}
+  {rank=same; Acesso; Agenda;}
+  {rank=same; IRepositorio; IAuditoria; IEvento;}
+  {rank=same; Persistencia; Auditoria; Notificacao;}
+  Portal -> API [label="HTTPS"];
+  API -> IAuth [label="requer"];
+  IAuth -> Acesso [label="oferece"];
+  API -> IAgenda [label="requer"];
+  IAgenda -> Agenda [label="oferece"];
+  Agenda -> IRepositorio [label="requer"];
+  IRepositorio -> Persistencia [label="implementa"];
+  Agenda -> IAuditoria [label="requer"];
+  IAuditoria -> Auditoria [label="implementa"];
+  Agenda -> IEvento [label="requer"];
+  IEvento -> Notificacao [label="implementa"];
+}

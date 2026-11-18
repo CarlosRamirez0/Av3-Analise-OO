@@ -1,0 +1,13 @@
+@startuml
+left to right direction
+actor Administrador
+actor Psicologo
+actor Atendente
+rectangle PPI { usecase "Administrar acesso e cadastros" as A; usecase "Vinculo, agenda e lista de espera" as G; usecase "Auditoria" as U }
+cloud "Servico de notificacao" as N
+Administrador --> A
+Administrador --> U
+Psicologo --> G
+Atendente --> A
+PPI --> N
+@enduml

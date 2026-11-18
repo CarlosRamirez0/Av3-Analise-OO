@@ -1,0 +1,9 @@
+digraph ERD {
+  graph [rankdir=TB, bgcolor="white", pad="0.10", nodesep="0.16", ranksep="0.25", splines=ortho, fontname="Times New Roman", fontsize=14, labelloc=t, label="DER LÓGICO — ENTIDADES E CARDINALIDADES — VISÃO 5"];
+  node [shape=plain, fontname="Times New Roman", fontsize=10];
+  edge [color="#222222", fontname="Times New Roman", fontsize=10, arrowsize=0.65, penwidth=0.8, dir=none];
+  {rank=same; USUARIO; AUDITORIA;}
+  USUARIO [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD BGCOLOR="#E5E5E5"><B>USUARIO</B></TD></TR><HR/><TR><TD ALIGN="LEFT">PK usuario_id: UUID<BR ALIGN="LEFT"/>UQ email; hash_senha<BR ALIGN="LEFT"/>status</TD></TR></TABLE>>];
+  AUDITORIA [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD BGCOLOR="#E5E5E5"><B>REGISTRO_AUDITORIA</B></TD></TR><HR/><TR><TD ALIGN="LEFT">PK auditoria_id<BR ALIGN="LEFT"/>FK ator_id (opcional)<BR ALIGN="LEFT"/>instante, acao, alvo, resultado</TD></TR></TABLE>>];
+  USUARIO -> AUDITORIA [taillabel="0..1", headlabel="0..*"];
+}

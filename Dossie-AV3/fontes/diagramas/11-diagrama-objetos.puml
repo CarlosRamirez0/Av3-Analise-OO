@@ -1,0 +1,14 @@
+@startuml
+object "u1:Usuario" as U { status=ATIVO }
+object "p1:PerfilPsicologo" as P
+object "c1:Cliente" as C { status=ATIVO }
+object "v1:VinculoProfissional" as V { status=ATIVO }
+object "a1:Agendamento" as A { status=CONFIRMADO }
+object "l1:EntradaListaEspera" as L { status=AGUARDANDO }
+U -- P
+P -- V
+C -- V
+P -- A
+C -- A
+C -- L
+@enduml

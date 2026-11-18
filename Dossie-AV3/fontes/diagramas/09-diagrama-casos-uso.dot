@@ -1,0 +1,42 @@
+digraph CasosDeUso {
+  graph [rankdir=LR, bgcolor="white", pad="0.18", nodesep="0.32", ranksep="0.5", splines=polyline, fontname="Times New Roman", fontsize=14, labelloc=t, label="CASOS DE USO — PLATAFORMA PSICOLOGIA INTEGRADA"];
+  node [fontname="Times New Roman", fontsize=11, color="#222222"];
+  edge [fontname="Times New Roman", fontsize=9, color="#222222", arrowsize=0.7];
+  subgraph cluster_ppi {
+    label="PPI"; fontsize=12; fontname="Times New Roman"; color="#555555";
+    uc1 [shape=ellipse,label="Autenticar usuário"];
+    uc2 [shape=ellipse,label="Gerenciar contas e papéis"];
+    uc3 [shape=ellipse,label="Manter perfil profissional"];
+    uc4 [shape=ellipse,label="Gerenciar vínculos"];
+    uc5 [shape=ellipse,label="Gerenciar disponibilidade"];
+    uc6 [shape=ellipse,label="Gerenciar agendamento"];
+    uc7 [shape=ellipse,label="Registrar resultado mínimo"];
+    uc8 [shape=ellipse,label="Gerenciar lista de espera"];
+    uc9 [shape=ellipse,label="Consultar auditoria"];
+    uc10 [shape=ellipse,label="Verificar autorização"];
+    uc11 [shape=ellipse,label="Notificar candidato"];
+    uc12 [shape=ellipse,label="Ofertar horário compatível"];
+    {rank=same; uc1;uc2;uc3;}
+    {rank=same; uc4;uc5;uc6;}
+    {rank=same; uc7;uc8;uc9;}
+  }
+  adminBase [shape=box,style="rounded",label="Ator base\nUsuário administrativo"];
+  admin [shape=box,style="rounded",label="Administrador"];
+  atend [shape=box,style="rounded",label="Atendente"];
+  psi [shape=box,style="rounded",label="Psicólogo"];
+  cliente [shape=box,style="rounded",label="Cliente\n(link de oferta)"];
+  aviso [shape=box,style="rounded",label="Serviço externo\nde notificação"];
+  adminBase -> admin [arrowhead=empty, label="especializa"];
+  adminBase -> atend [arrowhead=empty, label="especializa"];
+  admin -> uc2; admin -> uc4; admin -> uc9;
+  atend -> uc2; atend -> uc4; atend -> uc8;
+  psi -> uc1; psi -> uc3; psi -> uc4; psi -> uc5; psi -> uc6; psi -> uc7;
+  cliente -> uc8; aviso -> uc11;
+  uc2 -> uc10 [style=dashed, label="«include»"];
+  uc4 -> uc10 [style=dashed, label="«include»"];
+  uc6 -> uc10 [style=dashed, label="«include»"];
+  uc7 -> uc10 [style=dashed, label="«include»"];
+  uc9 -> uc10 [style=dashed, label="«include»"];
+  uc12 -> uc8 [style=dashed, arrowhead=empty, label="«extend»\nquando há vaga"];
+  uc8 -> uc11 [style=dashed, label="«include»"];
+}
