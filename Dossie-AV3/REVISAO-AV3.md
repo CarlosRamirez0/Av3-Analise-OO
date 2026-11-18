@@ -1,7 +1,7 @@
 # Revisão de conformidade com AV3-AOO.pdf
 
 **Referência:** enunciado original em `../AV3-AOO.pdf`  
-**Escopo da revisão:** inventário e conteúdo extraível dos PDFs, fontes `.puml`, estrutura de pastas e alinhamento com critérios explícitos do enunciado. Esta revisão não substitui validação pelo grupo/docente nem comprova execução do processo ou gravação do vídeo.
+**Escopo da revisão:** inventário e conteúdo extraível dos PDFs, fontes DOT e desenhos definidos no gerador, estrutura de pastas e alinhamento com critérios explícitos do enunciado. Esta revisão não substitui validação pelo grupo/docente nem comprova execução do processo ou gravação do vídeo.
 
 ## Resultado resumido
 
@@ -26,12 +26,12 @@ O dossiê cobre a maioria dos tópicos exigidos e mantém uma solução única (
 | Processo/autoavaliação com quadro solicitado e evidências | Atende parcialmente | `25` contém quadro com processo, objetivo, atividades, produto/evidência, situação e melhoria. Situações ainda são iniciais/pendentes; a equipe deve substituir por evidência real, controle de versão, gestão de mudanças, validação e lições aprendidas. |
 | Matriz requisito–caso–classe–interação–persistência–qualidade–teste conceitual | Atende parcialmente | `23` relaciona RF/RNF, casos, classes/interação, persistência e aceite; a coluna não identifica casos de teste conceitual como IDs/procedimentos. Incluir teste/cenário explícito e conferir todos os elementos órfãos. |
 | Conclusão, limitações, referências e anexos | **Lacuna** | Não há artefato claramente identificado como conclusão geral do dossiê nem lista bibliográfica completa. `27` registra decisões e limitações; adicionar conclusão e referências no pacote final. |
-| Editáveis, repositório, relatório individual e pitch | **Pendente da equipe** | Existem `.puml` e README, mas as figuras dos PDFs foram desenhadas pelo gerador ReportLab e não são exportações verificadas desses `.puml`; alterações na fonte não reproduzem necessariamente a figura final. O relatório `26` contém placeholders. Não foi fornecido vídeo nem evidência de participação de dois alunos. |
+| Editáveis, repositório, relatório individual e pitch | **Pendente da equipe** | Fontes DOT alimentam os diagramas renderizados pelo Graphviz; outros desenhos são definidos no gerador ReportLab. O relatório `26` contém placeholders. Não foi fornecido vídeo nem evidência de participação de dois alunos. |
 | Capa, resumo e identificação dos integrantes | Pendente | PDFs independentes foram solicitados para os tópicos; para entrega, consolidar índice/capa e identificação da equipe, sem deixar placeholders. |
 
 ## Problemas de consistência a tratar primeiro
 
-1. **Fonte editável não corresponde necessariamente à figura exportada.** Escolher uma fonte principal única por diagrama e gerar/revisar a figura a partir dela; guardar o `.puml` e a exportação correspondente. Hoje as figuras no PDF são construídas por código ReportLab e os `.puml` são textos paralelos.
+1. **Fontes editáveis têm mecanismos distintos.** Diagramas Graphviz devem ser atualizados nos DOT ativos; desenhos ReportLab devem ser atualizados na função `diagram()` do gerador. Conferir a exportação final depois de cada mudança.
 2. **Modelo de classes insuficientemente especificado.** Completar visibilidade (`+`, `-`, `#` quando aplicável), tipos, operações e multiplicidades; incluir somente relações de composição, agregação ou generalização justificadas pelo domínio.
 3. **Atividades e rastreabilidade.** Acrescentar responsabilidades/partições ao fluxo e um identificador de teste conceitual para cada requisito/critério de aceite na matriz.
 4. **Princípios OO.** Relacionar cada princípio pedido a evidência nomeada (classe, relação, contrato ou operação) e explicar escolhas de não aplicação.
@@ -40,6 +40,6 @@ O dossiê cobre a maioria dos tópicos exigidos e mantém uma solução única (
 ## O que foi verificado nesta revisão
 
 - O enunciado `AV3-AOO.pdf` foi lido nas 13 páginas e usado como checklist.
-- Foram inventariados 27 PDFs, 15 fontes `.puml`, o README, o gerador e a organização de pastas.
+- Foram inventariados os PDFs, as fontes DOT ativas, o README, o gerador e a organização de pastas. Fontes duplicadas ou não usadas foram removidas posteriormente.
 - Os PDFs cobrem requisitos e regras, casos de uso, diagramas, persistência, rastreabilidade, qualidade, processo, relatório/pitch e dificuldade/decisões.
 - A presença de um arquivo não foi considerada prova automática de que seu conteúdo atende integralmente ao critério.

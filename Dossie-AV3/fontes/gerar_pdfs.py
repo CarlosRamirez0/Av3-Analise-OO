@@ -382,113 +382,19 @@ def make_pdf(filename, title, subtitle, sections, diag=None, landscape_page=Fals
 def D(h, rows): return ('table', [h]+rows)
 
 DOCS=[]
-def add(name,title,subtitle,sections,kind=None,plant=None):
-
+def add(name,title,subtitle,sections,kind=None):
     diag=diagram(kind) if kind else None
-    # Every artifact uses the same A4 portrait page, including diagram sheets.
     path=make_pdf(name,title,subtitle,sections,diag,False)
     DOCS.append(path)
-    if plant:
-        if name=='10-diagrama-classes.pdf':
-            plant=plant.replace('class EntradaListaEspera { -preferencia: Intervalo; -status: EstadoOferta; +ofertar(vaga): void; +confirmar(): void }',
-                                'class EntradaListaEspera { -preferencia: Intervalo; -status: EstadoListaEspera }\nclass OfertaHorario { -inicioOferta: DateTime; -fimOferta: DateTime; -status: EstadoOferta; -hashToken: String; -expiraEm: DateTime; +aceitar(token): void; +recusar(): void; +expirar(): void }')
-            plant=plant.replace('Cliente "1" -- "0..*" EntradaListaEspera\n', 'Cliente "1" -- "0..*" EntradaListaEspera\nEntradaListaEspera "1" -- "0..*" OfertaHorario\nPerfilPsicologo "1" -- "0..*" OfertaHorario\nOfertaHorario "0..1" -- "0..1" Agendamento : converte em\n')
-        if name=='21-der-logico.pdf':
-            extra='''entity ENTRADA_LISTA_ESPERA {
-  * entrada_id : UUID <<PK>>
-  * cliente_id : UUID <<FK>>
-  * preferencia_inicio : datetime
-  * preferencia_fim : datetime
-  * status : varchar
-}
-entity OFERTA_HORARIO {
-  * oferta_id : UUID <<PK>>
-  * entrada_id : UUID <<FK>>
-  * psicologo_id : UUID <<FK>>
-  agendamento_id : UUID <<FK,UQ>> [0..1]
-  * inicio : datetime
-  * fim : datetime
-  * status : varchar
-  * hash_token : varchar
-  * expira_em : datetime
-}
-CLIENTE ||--o{ ENTRADA_LISTA_ESPERA
-ENTRADA_LISTA_ESPERA ||--o{ OFERTA_HORARIO
-PSICOLOGO ||--o{ OFERTA_HORARIO
-OFERTA_HORARIO ||--o| AGENDAMENTO'''
-            plant=plant.replace('@enduml',extra+'\n@enduml')
-        if name=='09-diagrama-casos-uso.pdf':
-            plant='''@startuml
-left to right direction
-actor Administrador
-actor Psicologo
-actor Atendente
-actor Cliente
-actor Notificacao
-rectangle PPI {
-  usecase "Gerenciar agendamento" as Agenda
-  usecase "Verificar autorização" as Autoriza
-  usecase "Gerenciar lista de espera" as Espera
-  usecase "Ofertar horário compatível" as Oferta
-  usecase "Gerenciar contas e papéis" as Contas
-  usecase "Manter perfil profissional" as Perfil
-  usecase "Gerenciar disponibilidade" as Dispon
-  usecase "Gerenciar vínculos" as Vinculo
-  usecase "Registrar resultado mínimo" as Resultado
-  usecase "Consultar auditoria" as Auditoria
-  Agenda ..> Autoriza : <<include>>
-  Oferta ..> Espera : <<extend>> [há vaga compatível]
-  Notificacao --> Oferta
-}
-Administrador --> Contas
-Administrador --> Vinculo
-Administrador --> Auditoria
-Psicologo --> Perfil
-Psicologo --> Dispon
-Psicologo --> Agenda
-Psicologo --> Resultado
-Atendente --> Espera
-Cliente --> Espera
-Notificacao --> Espera
-@enduml'''
-        if name=='16-diagrama-atividades.pdf':
-            plant='''@startuml
-|Solicitante|
-start
-:Informar cliente e intervalo;
-|Aplicação / domínio|
-:Validar identidade, papel e vínculo;
-if (Autorizado?) then (sim)
-  :Validar disponibilidade e conflitos;
-  if (Intervalo livre?) then (sim)
-    :Persistir agendamento;
-    fork
-      |Auditoria|
-      :Registrar evento;
-    fork again
-      |Notificação|
-      :Solicitar aviso;
-    end fork
-  else (não)
-    |Solicitante|
-    :Informar conflito;
-  endif
-else (não)
-  |Solicitante|
-  :Recusar e informar motivo;
-endif
-stop
-@enduml'''
-        (SRC/(Path(name).stem+'.puml')).write_text(plant,encoding='utf-8')
 
 
-def add_from_source(name, kind=None, plant=None):
+def add_from_source(name, kind=None):
     title, subtitle, sections = load_document(name)
-    add(name, title, subtitle, sections, kind, plant)
+    add(name, title, subtitle, sections, kind)
 
 add_from_source('00-proposta-solucao.pdf')
 
-add_from_source('01-visao-escopo.pdf', plant='@startuml\nactor Administrador\nactor Psicologo\nactor Atendente\nactor "Servico de notificacao" as Notify\nrectangle PPI { usecase "Acesso, cadastro, vinculo e agenda" }\nAdministrador --> PPI\nPsicologo --> PPI\nAtendente --> PPI\nPPI --> Notify\n@enduml')
+add_from_source('01-visao-escopo.pdf')
 
 add_from_source('02-glossario-atores.pdf')
 
@@ -500,27 +406,12 @@ add_from_source('05-historias-aceite.pdf')
 
 add_from_source('06-especificacoes-casos-uso.pdf')
 
-PLANTS={
-'08-diagrama-contexto.pdf':('@startuml\nleft to right direction\nactor Administrador\nactor Psicologo\nactor Atendente\nrectangle PPI { usecase "Administrar acesso e cadastros" as A; usecase "Vinculo, agenda e lista de espera" as G; usecase "Auditoria" as U }\ncloud "Servico de notificacao" as N\nAdministrador --> A\nAdministrador --> U\nPsicologo --> G\nAtendente --> A\nPPI --> N\n@enduml','context'),
-'09-diagrama-casos-uso.pdf':('@startuml\nleft to right direction\nactor Administrador\nactor Psicologo\nactor Atendente\nactor Cliente as C\nactor Notificacao as N\nrectangle PPI { (Autenticar) as U1; (Gerenciar contas e papeis) as U2; (Manter perfil) as U3; (Manter vinculo) as U4; (Gerenciar disponibilidade) as U5; (Gerenciar agendamento) as U6; (Registrar resultado minimo) as U7; (Gerenciar lista de espera) as U8; (Consultar auditoria) as U9 }\nAdministrador --> U2; Administrador --> U4; Administrador --> U9; Psicologo --> U1; Psicologo --> U3; Psicologo --> U4; Psicologo --> U5; Psicologo --> U6; Psicologo --> U7; Atendente --> U1; Atendente --> U2; Atendente --> U4; C --> U8; N --> U8\n@enduml','usecases'),
-'10-diagrama-classes.pdf':('@startuml\nclass Usuario { -id: UUID; -email: String; -hashSenha: String; -status: StatusUsuario; +autenticar(credencial): ResultadoAuth; +bloquear(): void }\nclass Papel { -id: UUID; -nome: String }\nclass Permissao { -codigo: String; -descricao: String }\nclass PerfilPsicologo { -registroProfissional: String; +atualizarPerfil(): void }\nclass AreaAtuacao { -nome: String }\nclass Cliente { -id: UUID; -status: StatusCliente }\nclass VinculoProfissional { -inicio: Date; -fim: Date?; -status: EstadoVinculo; +encerrar(data): void }\nclass Disponibilidade { -inicio: DateTime; -fim: DateTime; +validarIntervalo(): bool }\nclass Agendamento { -inicio: DateTime; -fim: DateTime; -status: EstadoAgenda; +confirmar(): void; +cancelar(motivo): void }\nclass Atendimento { -resultado: ResultadoAtendimento; -inicioReal: DateTime?; -fimReal: DateTime?; +registrarConclusao(): void }\nclass EntradaListaEspera { -preferencia: Intervalo; -status: EstadoOferta; +ofertar(vaga): void; +confirmar(): void }\nclass RegistroAuditoria { -instante: DateTime; -acao: String; -alvo: String; -resultado: String }\nUsuario "1" -- "0..*" Papel : recebe\nPapel "*" -- "*" Permissao : concede\nUsuario "1" -- "0..1" PerfilPsicologo : perfil\nPerfilPsicologo "*" -- "*" AreaAtuacao : atua em\nPerfilPsicologo "1" -- "0..*" VinculoProfissional : profissional\nCliente "1" -- "0..*" VinculoProfissional : cliente\nPerfilPsicologo "1" -- "0..*" Disponibilidade\nPerfilPsicologo "1" -- "0..*" Agendamento\nCliente "1" -- "0..*" Agendamento\nAgendamento "1" -- "0..1" Atendimento\nCliente "1" -- "0..*" EntradaListaEspera\nUsuario "1" -- "0..*" RegistroAuditoria\n@enduml','classes'),
-'11-diagrama-objetos.pdf':('@startuml\nobject "u1:Usuario" as U { status=ATIVO }\nobject "p1:PerfilPsicologo" as P\nobject "c1:Cliente" as C { status=ATIVO }\nobject "v1:VinculoProfissional" as V { status=ATIVO }\nobject "a1:Agendamento" as A { status=CONFIRMADO }\nobject "l1:EntradaListaEspera" as L { status=AGUARDANDO }\nU -- P\nP -- V\nC -- V\nP -- A\nC -- A\nC -- L\n@enduml','object'),
-'12-sequencia-autenticacao.pdf':('@startuml\nactor Usuario\nboundary TelaLogin\ncontrol Autenticacao\ndatabase UsuarioRepo\ncontrol Auditoria\nUsuario -> TelaLogin: enviar credencial\nTelaLogin -> Autenticacao: autenticar()\nAutenticacao -> UsuarioRepo: buscarPorEmail()\nUsuarioRepo --> Autenticacao: conta e hash\nAutenticacao -> Auditoria: registrar tentativa\nalt conta ativa e credencial válida\nAutenticacao --> TelaLogin: sessão\nelse inválida/bloqueada\nAutenticacao --> TelaLogin: recusa genérica\nend\n@enduml','seq_login'),
-'13-sequencia-agendamento.pdf':('@startuml\nactor Psicologo\nboundary AgendaUI\ncontrol AgendaService\ndatabase AgendamentoRepo\ncontrol Notificacao\nPsicologo -> AgendaUI: solicitar reserva\nAgendaUI -> AgendaService: validarPermissao e vínculo\nAgendaService -> AgendamentoRepo: verificar conflito\nalt horário livre\nAgendaService -> AgendamentoRepo: persistir\nAgendaService -> Notificacao: publicar aviso\nelse conflito ou acesso negado\nAgendaService --> AgendaUI: recusar\nend\n@enduml','seq_agenda'),
-'14-sequencia-lista-espera.pdf':('@startuml\nactor Atendente\nactor Cliente\nboundary ListaEsperaUI\ncontrol EsperaService\ndatabase AgendamentoRepo\ncontrol Notificacao\nAtendente -> ListaEsperaUI: registrar preferência do cliente\nListaEsperaUI -> EsperaService: salvar preferência\nEsperaService -> AgendamentoRepo: buscar compatíveis\nEsperaService -> Notificacao: enviar oferta + link de uso único\nCliente -> ListaEsperaUI: abrir link e confirmar\nListaEsperaUI -> EsperaService: validar token e escopo\nEsperaService -> AgendamentoRepo: revalidar e converter atomicamente\nalt token válido e vaga livre\nEsperaService --> Cliente: agendamento confirmado; token invalidado\nelse token inválido/expirado ou vaga ocupada\nEsperaService --> Cliente: indisponível\nend\n@enduml','seq_waitlist'),
-'15-diagrama-comunicacao.pdf':('@startuml\nobject Psicologo\nobject AgendaUI\nobject AgendaService\ndatabase Repositorio\nobject Auditoria\nobject Notificador\nPsicologo -> AgendaUI: 1 solicitar\nAgendaUI -> AgendaService: 2 validar\nAgendaService -> Repositorio: 3 verificar\nAgendaService -> Auditoria: 4 registrar\nAgendaService -> Notificador: 5 avisar\n@enduml','communication'),
-'16-diagrama-atividades.pdf':('@startuml\nstart\n:Solicitar agendamento;\n:Verificar identidade e papel;\nif (Permissão e vínculo válidos?) then (sim)\n:Verificar disponibilidade e conflitos;\nif (Intervalo livre?) then (sim)\n:Persistir agendamento;\n:Auditar;\n:Notificar;\nelse (não)\n:Informar conflito e auditar;\nendif\nelse (não)\n:Negar e auditar;\nendif\nstop\n@enduml','activity'),
-'17-maquina-estados.pdf':('@startuml\n[*] --> CRIADA\nCRIADA --> ENVIADA: preparar oferta\nENVIADA --> OFERTADA: link enviado\nOFERTADA --> ACEITA: token válido [antes da expiração]\nACEITA --> CONVERTIDA: revalidar vaga / criar agendamento\nOFERTADA --> RECUSADA: cliente recusa\nOFERTADA --> EXPIRADA: prazo\nCRIADA --> CANCELADA: vaga retirada\nOFERTADA --> CANCELADA: oferta retirada\nCONVERTIDA --> [*]\nRECUSADA --> [*]\nEXPIRADA --> [*]\nCANCELADA --> [*]\n@enduml','state'),
-'18-diagrama-pacotes.pdf':('@startuml\npackage Apresentacao\npackage Aplicacao\npackage Dominio\npackage Infraestrutura\nApresentacao --> Aplicacao\nAplicacao --> Dominio\nInfraestrutura ..> Dominio : implementa portas\nAplicacao ..> Infraestrutura : usa interfaces\n@enduml','packages'),
-'19-diagrama-componentes.pdf':('@startuml\ncomponent PortalWeb\ncomponent API\ncomponent IdentidadeAcesso\ncomponent AgendaDominio\ndatabase PersistenciaSQL\ncomponent Auditoria\ncomponent AdaptadorNotificacao\nPortalWeb --> API\nAPI --> IdentidadeAcesso\nAPI --> AgendaDominio\nAgendaDominio --> PersistenciaSQL\nAgendaDominio --> Auditoria\nAgendaDominio --> AdaptadorNotificacao\n@enduml','components'),
-'20-diagrama-implantacao.pdf':('@startuml\nnode "Dispositivo do usuário" { artifact Navegador }\nnode "Ambiente da aplicação" { artifact PortalAPI; artifact ServicosDominio }\ndatabase "Servidor SQL" as DB\nnode "Serviço externo" { artifact GatewayNotificacao }\nNavegador --> PortalAPI : HTTPS/TLS\nServicosDominio --> DB : canal privado\nServicosDominio --> GatewayNotificacao : HTTPS\n@enduml','deployment'),
-'21-der-logico.pdf':('@startuml\nentity USUARIO { * usuario_id : UUID <<PK>>; * email : varchar <<UQ>>; * hash_senha : varchar; * status : varchar }\nentity PAPEL { * papel_id : UUID <<PK>>; * nome : varchar }\nentity PERMISSAO { * permissao_id : UUID <<PK>>; * codigo : varchar <<UQ>> }\nentity USUARIO_PAPEL { * usuario_id : UUID <<PK,FK>>; * papel_id : UUID <<PK,FK>> }\nentity PSICOLOGO { * usuario_id : UUID <<PK,FK>>; * registro : varchar }\nentity CLIENTE { * cliente_id : UUID <<PK>>; * status : varchar }\nentity VINCULO { * vinculo_id : UUID <<PK>>; * psicologo_id : UUID <<FK>>; * cliente_id : UUID <<FK>>; * inicio : date; fim : date? }\nentity AGENDAMENTO { * agendamento_id : UUID <<PK>>; psicologo_id : UUID <<FK>>; cliente_id : UUID <<FK>>; inicio : datetime; fim : datetime; status : varchar }\nentity ATENDIMENTO { * atendimento_id : UUID <<PK>>; agendamento_id : UUID <<FK,UQ>>; resultado : varchar }\nUSUARIO ||--o{ USUARIO_PAPEL\nPAPEL ||--o{ USUARIO_PAPEL\nUSUARIO ||--o| PSICOLOGO\nCLIENTE ||--o{ VINCULO\nPSICOLOGO ||--o{ VINCULO\nCLIENTE ||--o{ AGENDAMENTO\nPSICOLOGO ||--o{ AGENDAMENTO\nAGENDAMENTO ||--o| ATENDIMENTO\n@enduml','erd')}
-
-diagram_info = {filename: load_document(filename) for filename in PLANTS}
+DIAGRAM_KINDS = {'08-diagrama-contexto.pdf': 'context', '09-diagrama-casos-uso.pdf': 'usecases', '10-diagrama-classes.pdf': 'classes', '11-diagrama-objetos.pdf': 'object', '12-sequencia-autenticacao.pdf': 'seq_login', '13-sequencia-agendamento.pdf': 'seq_agenda', '14-sequencia-lista-espera.pdf': 'seq_waitlist', '15-diagrama-comunicacao.pdf': 'communication', '16-diagrama-atividades.pdf': 'activity', '17-maquina-estados.pdf': 'state', '18-diagrama-pacotes.pdf': 'packages', '19-diagrama-componentes.pdf': 'components', '20-diagrama-implantacao.pdf': 'deployment', '21-der-logico.pdf': 'erd'}
+diagram_info = {filename: load_document(filename) for filename in DIAGRAM_KINDS}
 
 for fname,(title,subtitle,sections) in diagram_info.items():
-    plant,kind=PLANTS[fname]
-    add(fname,title,subtitle,sections,kind,plant)
+    add(fname,title,subtitle,sections,DIAGRAM_KINDS[fname])
+
 
 add_from_source('22-dicionario-mapeamento.pdf')
 

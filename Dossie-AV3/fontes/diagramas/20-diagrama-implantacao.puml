@@ -1,9 +1,0 @@
-@startuml
-node "Dispositivo do usuário" { artifact Navegador }
-node "Ambiente da aplicação" { artifact PortalAPI; artifact ServicosDominio }
-database "Servidor SQL" as DB
-node "Serviço externo" { artifact GatewayNotificacao }
-Navegador --> PortalAPI : HTTPS/TLS
-ServicosDominio --> DB : canal privado
-ServicosDominio --> GatewayNotificacao : HTTPS
-@enduml
