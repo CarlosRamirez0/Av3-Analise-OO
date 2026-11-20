@@ -66,7 +66,10 @@ def gerar(destino: Path, sumario: list[tuple[str, int]]) -> bytes:
     page.setFont(font, 12)
     page.drawCentredString(w / 2, h - 34 * mm, cover["Instituição"])
     page.drawCentredString(w / 2, h - 43 * mm, cover["Curso"])
-    page.drawCentredString(w / 2, h - 92 * mm, cover["Integrantes"])
+    integrantes = cover["Integrantes"].replace("<br/>", "\n").replace("<br>", "\n").splitlines()
+    first_name_y = h - 86 * mm
+    for index, nome in enumerate(integrantes):
+        page.drawCentredString(w / 2, first_name_y - index * 6 * mm, nome)
     page.setFont(font_bold, 12)
     page.drawCentredString(w / 2, h / 2 + 8 * mm, cover["Título"])
     page.drawCentredString(w / 2, h / 2 - 1 * mm, cover["Solução"])
