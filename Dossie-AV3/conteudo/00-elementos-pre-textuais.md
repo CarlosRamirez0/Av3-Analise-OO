@@ -8,11 +8,11 @@
 | --- | --- |
 | Instituição | Centro Universitário Jorge Amado |
 | Curso | Modelagem Orientada a Objetos |
-| Integrantes | [NOMES DOS INTEGRANTES EM ORDEM ALFABÉTICA] |
+| Integrantes | Carlos Ramirez Copque da Silva; Kauan Mendonça Cunha; Leonardo Severo Ramos de Almeida |
 | Título | Dossiê de Modelagem de Software |
 | Solução | Plataforma Psicologia Integrada (PPI) |
 | Natureza | Projeto Acadêmico — AV3 |
-| Cidade | [CIDADE] |
+| Cidade | Salvador |
 | Ano | 2026 |
 
 ## Folha de rosto
@@ -21,11 +21,11 @@
 | --- | --- |
 | Instituição | CENTRO UNIVERSITÁRIO JORGE AMADO |
 | Curso / unidade curricular | CURSO / UNIDADE CURRICULAR: MODELAGEM ORIENTADA A OBJETOS |
-| Integrantes | [NOMES DOS INTEGRANTES EM ORDEM ALFABÉTICA] |
+| Integrantes | Carlos Ramirez Copque da Silva; Kauan Mendonça Cunha; Leonardo Severo Ramos de Almeida |
 | Título | DOSSIÊ DE MODELAGEM DE SOFTWARE |
 | Solução | Plataforma Psicologia Integrada (PPI) |
 | Natureza | Dossiê acadêmico de análise e modelagem orientada a objetos, elaborado como atividade avaliativa AV3. |
-| Cidade | [CIDADE] |
+| Cidade | Salvador |
 | Ano | 2026 |
 
 ## Resumo
