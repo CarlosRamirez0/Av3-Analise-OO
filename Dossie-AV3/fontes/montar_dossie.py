@@ -90,7 +90,7 @@ def make_closing() -> bytes:
         topMargin=30 * mm, bottomMargin=20 * mm, title="Conclusão e referências",
         author="Equipe AV3",
     )
-    _, _, sections = load_document("29-conclusao-referencias.md")
+    _, _, sections = load_document("30-conclusao-referencias.md")
     story = []
     for heading, content in sections:
         story.append(Paragraph(heading, STYLES["heading"]))
@@ -124,26 +124,26 @@ SECTIONS = [
     ("Diagramas comportamentais e justificativas", [
         "12-sequencia-autenticacao.pdf", "13-sequencia-agendamento.pdf",
         "14-sequencia-lista-espera.pdf", "15-sequencia-cadastro-cliente.pdf",
-        "16-diagrama-comunicacao.pdf",
-        "17-diagrama-atividades.pdf", "18-maquina-estados.pdf",
+        "16-sequencia-gerenciar-contas.pdf", "17-diagrama-comunicacao.pdf",
+        "18-diagrama-atividades.pdf", "19-maquina-estados.pdf",
     ]),
     ("Arquitetura, pacotes, componentes e implantação", [
-        "19-diagrama-pacotes.pdf", "20-diagrama-componentes.pdf",
-        "21-diagrama-implantacao.pdf",
+        "20-diagrama-pacotes.pdf", "21-diagrama-componentes.pdf",
+        "22-diagrama-implantacao.pdf",
     ]),
     ("Persistência, DER, dicionário e mapeamento objeto-relacional", [
-        "22-der-logico.pdf", "23-dicionario-mapeamento.pdf",
+        "23-der-logico.pdf", "24-dicionario-mapeamento.pdf",
     ]),
-    ("Plano de qualidade e aplicação das normas", ["25-qualidade-normas.pdf"]),
+    ("Plano de qualidade e aplicação das normas", ["26-qualidade-normas.pdf"]),
     ("Matriz de rastreabilidade e verificação de consistência", [
-        "24-matriz-rastreabilidade.pdf",
+        "25-matriz-rastreabilidade.pdf",
     ]),
-    ("Autoavaliação do processo e melhorias", ["26-processo-ciclo-vida.pdf"]),
+    ("Autoavaliação do processo e melhorias", ["27-processo-ciclo-vida.pdf"]),
 ]
 # O relatório individual e o roteiro do pitch são entregáveis da AV3,
 # mas não fazem parte do dossiê técnico compilado. A discussão de dificuldade
 # e decisões permanece como anexo de modelagem.
-ANNEXES = ["28-dificuldade-e-decisoes.pdf"]
+ANNEXES = ["29-dificuldade-e-decisoes.pdf"]
 
 
 def locate_pdf(filename: str) -> Path:

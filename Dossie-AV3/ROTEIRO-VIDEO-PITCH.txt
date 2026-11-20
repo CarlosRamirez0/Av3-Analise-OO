@@ -44,7 +44,7 @@ INTEGRANTE 1:
 “O link usa um token imprevisível, guardado como hash, com validade e uso único. Ao aceitar, o sistema confere novamente o prazo, o estado e a disponibilidade. Só então converte a oferta em agendamento. Isso evita prometer uma vaga que tenha sido ocupada e não dá acesso ao cadastro ou ao histórico do cliente.”
 
 4. MODELOS E COERÊNCIA — 1:45 a 2:55
-[Mostrar brevemente: 09-diagrama-casos-uso.pdf, 10-diagrama-classes.pdf e 18-maquina-estados.pdf.]
+[Mostrar brevemente: 09-diagrama-casos-uso.pdf, 10-diagrama-classes.pdf e 19-maquina-estados.pdf.]
 
 INTEGRANTE 1:
 “Os casos de uso representam objetivos dos atores e são ligados aos requisitos identificados. No domínio, separamos Usuario e PerfilPsicologo: a conta concentra identidade, tipo fixo e acesso, enquanto o perfil guarda os dados profissionais. A aplicação implementa a autorização conforme o tipo de conta e o contexto; o vínculo profissional é temporal, para preservar histórico e controlar acesso atual.”
@@ -52,13 +52,13 @@ INTEGRANTE 1:
 INTEGRANTE 2:
 “Também separamos Agendamento de Atendimento. A entrada da lista de espera guarda a preferência; cada OfertaHorario guarda uma oportunidade concreta. A máquina de estados mostra o ciclo da oferta, incluindo aceite, recusa, expiração e cancelamento. Uma oferta aceita ainda precisa passar pela revalidação antes de virar agendamento.”
 
-[Mostrar: 12-sequencia-autenticacao.pdf, 13-sequencia-agendamento.pdf e 14-sequencia-lista-espera.pdf.]
+[Mostrar: 12-sequencia-autenticacao.pdf, 13-sequencia-agendamento.pdf, 14-sequencia-lista-espera.pdf e 16-sequencia-gerenciar-contas.pdf.]
 
 INTEGRANTE 1:
-“As três sequências detalham situações críticas: autenticação, reserva de horário e confirmação de oferta. Elas mostram as responsabilidades entre interface, serviços e repositórios. Em particular, credenciais não são devolvidas à tela; uma operação negada ou com conflito não cria reserva.”
+“As sequências detalham situações críticas: autenticação, reserva de horário, confirmação de oferta e gestão de contas pelo administrador. Elas mostram as responsabilidades entre interface, serviços e repositórios. Em particular, credenciais não são devolvidas à tela; uma operação negada ou com conflito não cria reserva nem altera a conta.”
 
 5. PERSISTÊNCIA E ARQUITETURA — 2:55 a 3:35
-[Mostrar: 19-diagrama-pacotes.pdf, 20-diagrama-componentes.pdf, 21-diagrama-implantacao.pdf e 22-der-logico.pdf.]
+[Mostrar: 20-diagrama-pacotes.pdf, 21-diagrama-componentes.pdf, 22-diagrama-implantacao.pdf e 23-der-logico.pdf.]
 
 INTEGRANTE 2:
 “A arquitetura separa apresentação, aplicação, domínio e infraestrutura. Persistência, auditoria e notificação aparecem como responsabilidades distintas, com dependências mediadas por contratos. O desenho de implantação é conceitual: ele mostra navegador, aplicação, banco e serviço de notificação, sem fixar fornecedor ou dimensionamento.”
@@ -67,7 +67,7 @@ INTEGRANTE 1:
 “O DER e o dicionário derivam do domínio. Associações muitos-para-muitos usam tabelas associativas, e vínculos e ofertas têm entidades próprias para preservar seus estados e períodos. Regras temporais, como evitar sobreposição de agenda, exigem validação além de chaves estrangeiras.”
 
 6. QUALIDADE, PROCESSO E DECISÕES — 3:35 a 4:20
-[Mostrar: 24-matriz-rastreabilidade.pdf, 25-qualidade-normas.pdf, 26-processo-ciclo-vida.pdf e 28-dificuldade-e-decisoes.pdf.]
+[Mostrar: 25-matriz-rastreabilidade.pdf, 26-qualidade-normas.pdf, 27-processo-ciclo-vida.pdf e 29-dificuldade-e-decisoes.pdf.]
 
 INTEGRANTE 2:
 “A matriz relaciona requisitos a casos, modelos, persistência e critérios de validação. O plano de qualidade aplica características da ISO/IEC 25010:2023 ao modelo, como segurança, confiabilidade, manutenibilidade e flexibilidade. A ISO/IEC 25019:2023 orienta a discussão de qualidade em uso; não afirmamos resultados de uma avaliação que ainda não foi feita.”

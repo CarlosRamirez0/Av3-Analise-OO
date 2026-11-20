@@ -106,9 +106,9 @@ Cada artefato obrigatório ou grupo documental explicitamente ligado no enunciad
 - `01-proposta-solucao.pdf` — solução definida.
 - `02-visao-escopo.pdf`, `03-glossario-atores.pdf` — visão, stakeholders e atores. O glossário aparece nos elementos pré-textuais.
 - `04-requisitos.pdf`, `05-regras-negocio.pdf`, `06-historias-aceite.pdf`, `07-especificacoes-casos-uso.pdf` — requisitos, regras, histórias e especificações.
-- `08-diagrama-contexto.pdf` até `22-der-logico.pdf` — um PDF por diagrama; as sequências 12 a 15 cobrem autenticação, agendamento, lista de espera e cadastro de cliente, cada uma em documento próprio.
-- `23-dicionario-mapeamento.pdf`, `24-matriz-rastreabilidade.pdf`, `25-qualidade-normas.pdf`, `26-processo-ciclo-vida.pdf` — persistência, rastreabilidade, qualidade, normas e processo.
-- `27-relatorio-equipe-pitch.pdf`, `28-dificuldade-e-decisoes.pdf` — campos do relatório da equipe, roteiro de pitch e discussão crítica.
+- `08-diagrama-contexto.pdf` até `23-der-logico.pdf` — um PDF por diagrama; as sequências 12 a 16 cobrem autenticação, agendamento, lista de espera, cadastro de cliente e gerenciamento de contas, cada uma em documento próprio.
+- `24-dicionario-mapeamento.pdf`, `25-matriz-rastreabilidade.pdf`, `26-qualidade-normas.pdf`, `27-processo-ciclo-vida.pdf` — persistência, rastreabilidade, qualidade, normas e processo.
+- `28-relatorio-equipe-pitch.pdf`, `29-dificuldade-e-decisoes.pdf` — campos do relatório da equipe, roteiro de pitch e discussão crítica.
 - `ROTEIRO-VIDEO-PITCH.txt` — roteiro falado para duas pessoas, com indicações de tela e checklist de gravação; preencher nomes e identificação da equipe antes de gravar.
 
 ## Padrão gráfico
@@ -117,7 +117,7 @@ Todos os PDFs seguem o padrão acadêmico do exemplo de capa fornecido: A4; marg
 
 ## Onde editar o conteúdo dos PDFs
 
-O texto de cada PDF está em um arquivo Markdown com o mesmo nome-base dentro de [`conteudo/`](conteudo/). Por exemplo, os textos do dicionário ficam em [`conteudo/23-dicionario-mapeamento.md`](conteudo/23-dicionario-mapeamento.md), enquanto os elementos pré-textuais e a conclusão têm arquivos próprios. Edite esses arquivos para revisar o conteúdo; o gerador lê deles os títulos, subtítulos, parágrafos, listas e tabelas.
+O texto de cada PDF está em um arquivo Markdown com o mesmo nome-base dentro de [`conteudo/`](conteudo/). Por exemplo, os textos do dicionário ficam em [`conteudo/24-dicionario-mapeamento.md`](conteudo/24-dicionario-mapeamento.md), enquanto os elementos pré-textuais e a conclusão têm arquivos próprios. Edite esses arquivos para revisar o conteúdo; o gerador lê deles os títulos, subtítulos, parágrafos, listas e tabelas.
 
 As fontes DOT realmente usadas para classes, objetos, comunicação, componentes, implantação e DER ficam em `fontes/diagramas/`. Os demais desenhos são construídos por `fontes/gerar_pdfs.py`. Os scripts temáticos em `fontes/geradores/` chamam esse gerador com escopo limitado à pasta correspondente, e todos os PDFs são gravados diretamente em sua pasta temática.
 

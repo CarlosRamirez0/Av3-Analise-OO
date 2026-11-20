@@ -21,11 +21,11 @@ PDF_ROOT = ROOT / 'PDFs'
 TOPIC_DIRS = {
     '01-proposta-solucao.pdf': '01-Proposta',
     **{f'{number:02d}-': '02-Visao-e-requisitos' for number in range(2, 8)},
-    **{f'{number:02d}-': '03-Diagramas' for number in range(8, 23)},
-    '23-': '04-Persistencia',
-    **{f'{number:02d}-': '05-Qualidade-e-processo' for number in range(24, 27)},
-    '27-': '06-Entrega',
-    '28-': '05-Qualidade-e-processo',
+    **{f'{number:02d}-': '03-Diagramas' for number in range(8, 24)},
+    '24-': '04-Persistencia',
+    **{f'{number:02d}-': '05-Qualidade-e-processo' for number in range(25, 28)},
+    '28-': '06-Entrega',
+    '29-': '05-Qualidade-e-processo',
 }
 SRC = ROOT / 'fontes' / 'diagramas'
 SRC.mkdir(parents=True, exist_ok=True)
@@ -158,10 +158,10 @@ def diagram(kind):
     graphviz_sources={
         'classes':['10-diagrama-classes-identidade-visao-1.dot', '10-diagrama-classes-identidade-visao-2.dot', '10-diagrama-classes-agenda-visao-1.dot', '10-diagrama-classes-agenda-visao-2.dot'],
         'object':['11-diagrama-objetos.dot'],
-        'communication':['16-diagrama-comunicacao.dot'],
-        'components':['20-diagrama-componentes.dot'],
-        'deployment':['21-diagrama-implantacao.dot'],
-        'erd':['22-der-logico-visao-1.dot', '22-der-logico-visao-2.dot', '22-der-logico-visao-3.dot', '22-der-logico-visao-4.dot', '22-der-logico-visao-5.dot', '22-der-logico-visao-6.dot'],
+        'communication':['17-diagrama-comunicacao.dot'],
+        'components':['21-diagrama-componentes.dot'],
+        'deployment':['22-diagrama-implantacao.dot'],
+        'erd':['23-der-logico-visao-1.dot', '23-der-logico-visao-2.dot', '23-der-logico-visao-3.dot', '23-der-logico-visao-4.dot', '23-der-logico-visao-5.dot', '23-der-logico-visao-6.dot'],
     }
     if kind in graphviz_sources:
         renderer=Path(__file__).with_name('render_graphviz.mjs')
@@ -271,6 +271,10 @@ def diagram(kind):
             parts=['Ator','CadastroUI','CadastroService','UsuarioRepo','ClienteRepo','Auditoria']
             xs=[10,115,220,325,430,535]
             messages=[(0,1,'dados'),(1,2,'cadastrar'),(2,3,'validar ID'),(3,2,'resultado'),(2,3,'salvar conta'),(2,4,'salvar perfil'),(2,5,'auditar'),(2,1,'concluído')]
+        elif kind=='seq_account_management':
+            parts=['Admin','Gestao UI','ContaService','Autorizacao','UsuarioRepo','Auditoria']
+            xs=[10,115,220,325,430,535]
+            messages=[(0,1,'iniciar'),(1,2,'solicitar'),(2,3,'autorizar'),(3,2,'resultado'),(2,4,'buscar/validar'),(2,4,'salvar conta/perfil'),(2,5,'auditar'),(2,1,'responder')]
         else:
             parts=['Atendente','Cliente','ListaEsperaUI','EsperaService','AgendamentoRepo','Notificacao']
             xs=[10,115,220,325,430,535]
@@ -286,6 +290,7 @@ def diagram(kind):
         if kind=='seq_login': alt_text='Alternativa: credencial inválida ou conta bloqueada → resposta genérica; não emitir sessão.'
         elif kind=='seq_agenda': alt_text='Alternativa: acesso negado, estado incompatível ou conflito → recusar e não alterar.'
         elif kind=='seq_client_registration': alt_text='Alternativa: sem autorização, duplicidade ou falha de persistência → não concluir cadastro.'
+        elif kind=='seq_account_management': alt_text='Alternativa: negado, dado inválido ou falha → manter conta sem alteração e auditar resultado.'
         else: alt_text='Alternativa: token inválido/expirado, recusa ou vaga ocupada → não converter.'
         d.add(Rect(20,alt_y,600,36,fillColor=PALE,strokeColor=BLUE)); d.add(String(28,alt_y+12,alt_text,fontName='TimesDossie',fontSize=14,fillColor=INK))
     elif kind=='communication':
@@ -423,8 +428,8 @@ def make_pdf(filename, title, subtitle, sections, diag=None, landscape_page=Fals
         view_titles={
             '09-diagrama-casos-uso.pdf':['Administrador','Psicólogo','Atendente','Cliente','Serviço de notificação'],
             '10-diagrama-classes.pdf':['Visão 1 — Identidade e papéis','Visão 2 — Perfis, vínculos e auditoria','Visão 3 — Agenda e atendimento','Visão 4 — Lista de espera e oferta'],
-            '18-maquina-estados.pdf':['Ciclo de vida do agendamento','Ciclo de vida da oferta de horário'],
-            '22-der-logico.pdf':['Visão 1 — Usuários e autorização','Visão 2 — Perfis e vínculos','Visão 3 — Agenda e atendimento','Visão 4 — Lista e ofertas','Visão 5 — Conversão da oferta','Visão 6 — Auditoria'],
+            '19-maquina-estados.pdf':['Ciclo de vida do agendamento','Ciclo de vida da oferta de horário'],
+            '23-der-logico.pdf':['Visão 1 — Usuários e autorização','Visão 2 — Perfis e vínculos','Visão 3 — Agenda e atendimento','Visão 4 — Lista e ofertas','Visão 5 — Conversão da oferta','Visão 6 — Auditoria'],
         }.get(filename,[])
         story=[Spacer(1,2*mm),para('AV3 · DOSSIÊ DE MODELAGEM','SmallX'),para(escape(title),'CoverTitle'),para(escape(subtitle),'SubTitleX'),Spacer(1,4*mm)]
         for index, figure in enumerate(diagram_pages):
@@ -482,23 +487,23 @@ add_from_source('06-historias-aceite.pdf')
 
 add_from_source('07-especificacoes-casos-uso.pdf')
 
-DIAGRAM_KINDS = {'08-diagrama-contexto.pdf': 'context', '09-diagrama-casos-uso.pdf': 'usecases', '10-diagrama-classes.pdf': 'classes', '11-diagrama-objetos.pdf': 'object', '12-sequencia-autenticacao.pdf': 'seq_login', '13-sequencia-agendamento.pdf': 'seq_agenda', '14-sequencia-lista-espera.pdf': 'seq_waitlist', '16-diagrama-comunicacao.pdf': 'communication', '17-diagrama-atividades.pdf': 'activity', '18-maquina-estados.pdf': 'state', '19-diagrama-pacotes.pdf': 'packages', '20-diagrama-componentes.pdf': 'components', '21-diagrama-implantacao.pdf': 'deployment', '22-der-logico.pdf': 'erd', '15-sequencia-cadastro-cliente.pdf': 'seq_client_registration'}
+DIAGRAM_KINDS = {'08-diagrama-contexto.pdf': 'context', '09-diagrama-casos-uso.pdf': 'usecases', '10-diagrama-classes.pdf': 'classes', '11-diagrama-objetos.pdf': 'object', '12-sequencia-autenticacao.pdf': 'seq_login', '13-sequencia-agendamento.pdf': 'seq_agenda', '14-sequencia-lista-espera.pdf': 'seq_waitlist', '15-sequencia-cadastro-cliente.pdf': 'seq_client_registration', '16-sequencia-gerenciar-contas.pdf': 'seq_account_management', '17-diagrama-comunicacao.pdf': 'communication', '18-diagrama-atividades.pdf': 'activity', '19-maquina-estados.pdf': 'state', '20-diagrama-pacotes.pdf': 'packages', '21-diagrama-componentes.pdf': 'components', '22-diagrama-implantacao.pdf': 'deployment', '23-der-logico.pdf': 'erd'}
 diagram_info = {filename: load_document(filename) for filename in DIAGRAM_KINDS}
 
 for fname,(title,subtitle,sections) in diagram_info.items():
     add(fname,title,subtitle,sections,DIAGRAM_KINDS[fname])
 
 
-add_from_source('23-dicionario-mapeamento.pdf')
+add_from_source('24-dicionario-mapeamento.pdf')
 
-add_from_source('24-matriz-rastreabilidade.pdf')
+add_from_source('25-matriz-rastreabilidade.pdf')
 
-add_from_source('25-qualidade-normas.pdf')
+add_from_source('26-qualidade-normas.pdf')
 
-add_from_source('26-processo-ciclo-vida.pdf')
+add_from_source('27-processo-ciclo-vida.pdf')
 
-add_from_source('27-relatorio-equipe-pitch.pdf')
+add_from_source('28-relatorio-equipe-pitch.pdf')
 
-add_from_source('28-dificuldade-e-decisoes.pdf')
+add_from_source('29-dificuldade-e-decisoes.pdf')
 
 print(f'Gerados {len(DOCS)} PDFs nas respectivas pastas temáticas')

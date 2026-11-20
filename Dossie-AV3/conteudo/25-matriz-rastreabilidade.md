@@ -7,17 +7,17 @@
 | ID | Caso | Classe / interação | Persistência | Referências de validação |
 | --- | --- | --- | --- | --- |
 | RF-001 | UC-01 | Usuario, Autenticacao; sequência 12 | usuario, auditoria | HU-01; RN-001; RNF-001/002 |
-| RF-002 | UC-02 | Usuario; gestão de conta | usuario, auditoria | HU-02; RNF-003 |
-| RF-003 | UC-01 a UC-13 | Cargo; autorização por contexto e vínculo | usuario.cargo_id, cargo; regras na aplicação | RN-002; RNF-001 |
+| RF-002 | UC-02 | Usuario; sequência 16 — gestão de conta | usuario, auditoria | HU-02; RNF-003; fluxo negado e falha sem alteração |
+| RF-003 | UC-01 a UC-13 | Cargo; autorização por contexto e vínculo; sequência 16 | usuario.cargo_id, cargo; regras na aplicação | RN-002; RNF-001 |
 | RF-004 | UC-03 | PerfilPsicologo, AreaAtuacao | psicologo, area_atuacao, psicologo_area | UC-03; validar registro profissional |
 | RF-005 | UC-04 | Cliente, Usuario, Cargo; sequência 15 | cliente, usuario, cargo | UC-04; RNF-002/003; credencial inicial pendente de definição |
-| RF-006 | UC-05 | VinculoProfissional; atividade 17 | vinculo_profissional | RN-002; RNF-001 |
-| RF-007 | UC-06 | Disponibilidade; atividade 17 | disponibilidade | UC-06; RN-004 |
-| RF-008 | UC-07 | Agendamento; sequência 13; estados 18 | agendamento | RN-004/010; HU-04/09 |
+| RF-006 | UC-05 | VinculoProfissional; atividade 18 | vinculo_profissional | RN-002; RNF-001 |
+| RF-007 | UC-06 | Disponibilidade; atividade 18 | disponibilidade | UC-06; RN-004 |
+| RF-008 | UC-07 | Agendamento; sequência 13; estados 19 | agendamento | RN-004/010; HU-04/09 |
 | RF-009 | UC-07 | AgendaService | agendamento | RN-002; RNF-001 |
 | RF-010 | UC-08 | Atendimento | atendimento | RN-007; RNF-002 |
 | RF-011 | UC-09 | RegistroAuditoria | registro_auditoria | RNF-003 |
-| RF-012 | UC-10 | EntradaListaEspera, OfertaHorario; sequência 14, estado 18 | entrada_lista_espera, oferta_horario, agendamento | RN-005/009; HU-06 |
+| RF-012 | UC-10 | EntradaListaEspera, OfertaHorario; sequência 14, estado 19 | entrada_lista_espera, oferta_horario, agendamento | RN-005/009; HU-06 |
 | RF-013 | UC-11 | Painel geral; autorização administrativa | Consulta agregada às entidades existentes; sem tabela clínica | RN-012; definição de indicadores pendente |
 | RF-014 | UC-12 | Atendimento; sequência/consulta autorizada | atendimento, agendamento, vinculo_profissional | RN-011; RNF-001/002 |
 | RF-015 | UC-13 | Cliente, Agendamento; autorização por titularidade | cliente, agendamento | RN-013; HU-11 |
@@ -29,9 +29,9 @@
 | RNF-001 | UC-01 a UC-13; autorização por cargo, contexto e vínculo | usuario.cargo_id; vínculo; fluxos negados | Toda operação verifica autorização; negação padrão |
 | RNF-002 | UC-01/04/08/12; minimização de dados | hash em usuario; atendimento sem texto clínico | Nenhum segredo retornado; histórico contém somente dados operacionais mínimos |
 | RNF-003 | UC-02/05/07/09/12; auditoria | registro_auditoria | Ator, instante, ação, alvo e resultado nos eventos críticos e consultas sensíveis |
-| RNF-004 | Pacotes 19, componentes 20; matriz | fontes UML e IDs | Responsabilidades coesas e dependências rastreáveis |
-| RNF-005 | UC-06/07/10/11/12 e atividade 17 | critérios HU-04/HU-06/HU-08/HU-09/HU-10 | Erro, conflito, estado, confirmação e acesso negado são comunicados |
-| RNF-006 | Estados 18; sequência 13/14 | agendamento e lista de espera | Transição inválida recusada; falha de aviso não altera reserva; remarcação preserva o original, cliente e psicólogo |
+| RNF-004 | Pacotes 20, componentes 21; matriz | fontes UML e IDs | Responsabilidades coesas e dependências rastreáveis |
+| RNF-005 | UC-06/07/10/11/12 e atividade 18 | critérios HU-04/HU-06/HU-08/HU-09/HU-10 | Erro, conflito, estado, confirmação e acesso negado são comunicados |
+| RNF-006 | Estados 19; sequência 13/14 | agendamento e lista de espera | Transição inválida recusada; falha de aviso não altera reserva; remarcação preserva o original, cliente e psicólogo |
 | RNF-007 | UC-03; classe AreaAtuacao; pacote domínio | area_atuacao configurável | Nova área sem nova subclasse |
 
 ## Regras de revisão

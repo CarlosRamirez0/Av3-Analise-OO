@@ -50,7 +50,7 @@ python Dossie-AV3/fontes/gerar_dossie.py --topic 03-Diagramas --only 09-diagrama
 Para atualizar mais de um PDF no mesmo tópico, repita `--only`:
 
 ```powershell
-python Dossie-AV3/fontes/gerar_dossie.py --topic 03-Diagramas --only 09-diagrama-casos-uso.pdf --only 18-maquina-estados.pdf
+python Dossie-AV3/fontes/gerar_dossie.py --topic 03-Diagramas --only 09-diagrama-casos-uso.pdf --only 19-maquina-estados.pdf
 ```
 
 Após uma geração parcial, atualize também o arquivo compilado se quiser que ele inclua as mudanças:
