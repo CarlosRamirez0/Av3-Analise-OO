@@ -1,3 +1,6 @@
 Dossie-AV3/fontes/__pycache__
 Dossie-AV3/fontes/*.png
 Dossie-AV3/diagramas/*.png
+
+# Artefatos temporários do dossiê, em qualquer profundidade.
+Dossie-AV3/tmp/**
