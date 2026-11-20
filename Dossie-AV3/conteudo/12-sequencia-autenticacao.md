@@ -4,7 +4,7 @@
 
 ## Fluxo
 
-Tela entrega credencial ao serviço de autenticação; o serviço consulta conta/verificador, avalia estado e registra tentativa. Credencial inválida e conta bloqueada recebem resposta externa genérica para reduzir enumeração.
+Leia de cima para baixo no eixo do tempo. Cabeçalhos identificam os participantes; linhas verticais tracejadas são suas linhas de vida; setas horizontais numeradas representam chamadas e respostas. A tela encaminha a credencial ao serviço, que busca conta/verificador, avalia estado e registra tentativa. Só após validação de credencial e estado ATIVO é emitida sessão. Credencial inválida e conta bloqueada recebem resposta externa genérica para reduzir enumeração.
 
 ## Segurança
 

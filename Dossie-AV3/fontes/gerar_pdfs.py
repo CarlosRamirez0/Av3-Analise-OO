@@ -13,14 +13,24 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, Table,
                                 TableStyle, PageBreak, KeepTogether, Image)
-from reportlab.graphics.shapes import Drawing, Rect, String, Line, Polygon
+from reportlab.graphics.shapes import Drawing, Rect, String, Line, Polygon, Circle, Ellipse
 from content_loader import load_document
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = Path(os.environ.get('DOSSIE_OUTPUT_DIR', ROOT / 'PDFs'))
+PDF_ROOT = ROOT / 'PDFs'
+TOPIC_DIRS = {
+    '01-proposta-solucao.pdf': '01-Proposta',
+    **{f'{number:02d}-': '02-Visao-e-requisitos' for number in range(2, 8)},
+    **{f'{number:02d}-': '03-Diagramas' for number in range(8, 23)},
+    '23-': '04-Persistencia',
+    **{f'{number:02d}-': '05-Qualidade-e-processo' for number in range(24, 27)},
+    '27-': '06-Entrega',
+    '28-': '05-Qualidade-e-processo',
+}
 SRC = ROOT / 'fontes' / 'diagramas'
-OUT.mkdir(parents=True, exist_ok=True)
 SRC.mkdir(parents=True, exist_ok=True)
+SELECTED_TOPIC = os.environ.get('DOSSIE_TOPIC')
+SELECTED_PDFS = {name.strip() for name in os.environ.get('DOSSIE_ONLY', '').split(',') if name.strip()}
 
 pdfmetrics.registerFont(TTFont('TimesDossie', r'C:\Windows\Fonts\times.ttf'))
 pdfmetrics.registerFont(TTFont('TimesDossie-Bold', r'C:\Windows\Fonts\timesbd.ttf'))
@@ -148,10 +158,10 @@ def diagram(kind):
     graphviz_sources={
         'classes':['10-diagrama-classes-identidade-visao-1.dot', '10-diagrama-classes-identidade-visao-2.dot', '10-diagrama-classes-agenda-visao-1.dot', '10-diagrama-classes-agenda-visao-2.dot'],
         'object':['11-diagrama-objetos.dot'],
-        'communication':['15-diagrama-comunicacao.dot'],
-        'components':['19-diagrama-componentes.dot'],
-        'deployment':['20-diagrama-implantacao.dot'],
-        'erd':['21-der-logico-visao-1.dot', '21-der-logico-visao-2.dot', '21-der-logico-visao-3.dot', '21-der-logico-visao-4.dot', '21-der-logico-visao-5.dot'],
+        'communication':['16-diagrama-comunicacao.dot'],
+        'components':['20-diagrama-componentes.dot'],
+        'deployment':['21-diagrama-implantacao.dot'],
+        'erd':['22-der-logico-visao-1.dot', '22-der-logico-visao-2.dot', '22-der-logico-visao-3.dot', '22-der-logico-visao-4.dot', '22-der-logico-visao-5.dot', '22-der-logico-visao-6.dot'],
     }
     if kind in graphviz_sources:
         renderer=Path(__file__).with_name('render_graphviz.mjs')
@@ -161,7 +171,10 @@ def diagram(kind):
             dot_path=SRC/source_name
             png_path=SRC/(dot_path.stem+'.png')
             subprocess.run([str(node),str(renderer),str(dot_path),str(png_path),'dot'],check=True)
-            images.append(Image(str(png_path),width=440,height=510,kind='proportional'))
+            if kind == 'deployment':
+                images.append(Image(str(png_path),width=690,height=350,kind='proportional'))
+            else:
+                images.append(Image(str(png_path),width=440,height=510,kind='proportional'))
         return images if len(images)>1 else images[0]
     W,H=(640,540) if kind.startswith('seq') else (790,390)
     d=Drawing(W,H)
@@ -172,46 +185,60 @@ def diagram(kind):
         box(d,25,40,145,60,'Atendente',('cadastro restrito',),fill=PALE); edge(d,170,70,300,150,'apoia')
         box(d,610,250,155,65,'Serviço de notificação',('confirma/cancela',),fill=PALE); edge(d,500,225,610,275,'')
         d.add(String(520,230,'envia aviso',fontName='TimesDossie',fontSize=17,fillColor=INK))
-        box(d,610,100,155,65,'Cliente (link de oferta)',('token restrito; sem conta',),fill=PALE); edge(d,500,155,610,135,'')
+        box(d,610,100,155,65,'Cliente (cargo CLIENTE)',('conta autenticada','consulta própria agenda','responde oferta por link'),fill=PALE); edge(d,500,155,610,135,'')
         d.add(String(510,178,'confirma oferta',fontName='TimesDossie',fontSize=17,fillColor=INK))
+        d.add(String(510,160,'consulta próprios agendamentos',fontName='TimesDossie',fontSize=14,fillColor=INK))
     elif kind=='usecases':
-        from reportlab.graphics.shapes import Circle, Ellipse
-        W,H=640,500; d=Drawing(W,H)
-        d.add(Rect(150,42,440,408,fillColor=WHITE,strokeColor=INK,strokeWidth=1.2))
-        d.add(String(345,430,'PPI',fontName='TimesDossie-Bold',fontSize=18,fillColor=INK))
-        usecases=[(175,375,'Gerenciar contas e papéis'),(390,375,'Consultar auditoria'),
-                  (175,310,'Manter perfil profissional'),(390,310,'Gerenciar vínculos'),
-                  (175,245,'Gerenciar disponibilidade'),(390,245,'Gerenciar agendamento'),
-                  (175,180,'Registrar resultado mínimo'),(390,180,'Gerenciar lista de espera'),
-                  (175,115,'Verificar autorização'),(390,115,'Ofertar horário compatível')]
-        centers={}
-        for x,y,label in usecases:
-            d.add(Ellipse(x+94,y+20,94,23,fillColor=WHITE,strokeColor=INK,strokeWidth=1))
-            centered_draw_text(d,x,y+3,188,34,label,font_size=18)
-            centers[label]=(x+94,y+20)
-        actors=[(18,390,'Administrador'),(18,283,'Psicólogo'),(600,286,'Atendente'),(600,148,'Cliente / link'),(600,95,'Notificação')]
-        for x,y,label in actors:
-            cx=x+20
-            d.add(Circle(cx,y+25,6,fillColor=WHITE,strokeColor=INK,strokeWidth=1.1))
-            d.add(Line(cx,y+19,cx,y+2,strokeColor=INK,strokeWidth=1.1)); d.add(Line(cx-9,y+13,cx+9,y+13,strokeColor=INK,strokeWidth=1.1))
-            d.add(Line(cx,y+2,cx-7,y-6,strokeColor=INK,strokeWidth=1.1)); d.add(Line(cx,y+2,cx+7,y-6,strokeColor=INK,strokeWidth=1.1))
-            label_x=630 if x>150 else max(0,x-5)
-            d.add(String(label_x,y+10 if x>150 else y-20,label,fontName='TimesDossie',fontSize=12,fillColor=INK))
-        # UML actor associations are plain lines and end at oval borders.
-        for x1,y1,x2,y2 in [(58,415,175,395),(58,308,175,330),(58,300,175,265),
-                            (620,311,578,310),(620,173,578,200),(620,120,578,135)]:
-            d.add(Line(x1,y1,x2,y2,strokeColor=INK,strokeWidth=.8))
-        # Reusable authorization is included in the appointment use case.
-        # A compatible opening extends the wait-list flow when one exists.
-        d.add(Line(390,265,363,135,strokeColor=INK,strokeWidth=.8,strokeDashArray=[3,2]))
-        d.add(String(300,230,'«include»',fontName='TimesDossie',fontSize=12,fillColor=INK))
-        d.add(Line(484,161,484,180,strokeColor=INK,strokeWidth=.8,strokeDashArray=[3,2]))
-        d.add(Polygon([484,180,480,173,488,173],fillColor=INK,strokeColor=INK))
-        d.add(String(397,165,'«extend»',fontName='TimesDossie',fontSize=12,fillColor=INK))
-        d.scale(.64,.64); d.width=455; d.height=320; return d
+        actor_cases=[
+            ('Administrador', [
+                ('UC-01','Autenticar usuário'),('UC-02','Gerenciar contas e cargos'),
+                ('UC-03','Manter perfil profissional'),('UC-04','Cadastrar cliente'),
+                ('UC-05','Manter vínculo profissional-cliente'),('UC-07','Gerenciar agendamento'),
+                ('UC-09','Consultar auditoria'),('UC-11','Consultar painel geral'),
+                ('UC-12','Consultar histórico mínimo')]),
+            ('Psicólogo', [
+                ('UC-01','Autenticar usuário'),('UC-03','Manter perfil profissional'),
+                ('UC-06','Gerenciar disponibilidade'),('UC-07','Gerenciar agendamento'),
+                ('UC-08','Registrar resultado mínimo'),('UC-12','Consultar histórico mínimo')]),
+            ('Atendente', [
+                ('UC-01','Autenticar usuário'),('UC-04','Cadastrar cliente'),
+                ('UC-07','Gerenciar agendamento'),('UC-10','Registrar preferência e apoiar oferta')]),
+            ('Cliente', [
+                ('UC-01','Autenticar usuário'),('UC-10','Aceitar ou recusar oferta por link'),
+                ('UC-13','Consultar próprios agendamentos')]),
+            ('Serviço de notificação', [('UC-10','Enviar aviso da oferta')]),
+        ]
+        def actor(d,cx,cy,label):
+            d.add(Circle(cx,cy+15,6,fillColor=WHITE,strokeColor=INK,strokeWidth=1.1))
+            d.add(Line(cx,cy+9,cx,cy-8,strokeColor=INK,strokeWidth=1.1))
+            d.add(Line(cx-9,cy+3,cx+9,cy+3,strokeColor=INK,strokeWidth=1.1))
+            d.add(Line(cx,cy-8,cx-7,cy-16,strokeColor=INK,strokeWidth=1.1))
+            d.add(Line(cx,cy-8,cx+7,cy-16,strokeColor=INK,strokeWidth=1.1))
+            d.add(String(cx-55,cy-32,label,fontName='TimesDossie',fontSize=13,fillColor=INK))
+        views=[]
+        for role,cases in actor_cases:
+            d=Drawing(790,540)
+            d.add(Rect(175,35,570,470,fillColor=WHITE,strokeColor=INK,strokeWidth=1.2))
+            d.add(String(445,480,'PPI',fontName='TimesDossie-Bold',fontSize=18,fillColor=INK))
+            actor(d,75,270,role)
+            gap=405/max(len(cases),1)
+            ys=[455-index*gap for index in range(len(cases))]
+            for (_,label),y in zip(cases,ys):
+                d.add(Line(132,270,340,y,strokeColor=INK,strokeWidth=.7))
+            for ((code,label),y) in zip(cases,ys):
+                d.add(Ellipse(470,y,130,14,fillColor=WHITE,strokeColor=INK,strokeWidth=1))
+                centered_draw_text(d,340,y-15,260,30,f'{code} — {label}',font_size=16)
+            note = ('Notificações apenas informam; não decidem nem alteram reservas.'
+                    if role == 'Serviço de notificação'
+                    else 'A autenticação é pré-condição; cada operação verifica cargo e contexto.')
+            d.add(String(195,52,note,
+                        fontName='TimesDossie',fontSize=12,fillColor=INK))
+            d.scale(.60,.60); d.width=474; d.height=324
+            views.append(d)
+        return views
     elif kind=='classes':
-        boxes=[(5,285,'Usuario',['id; email; hashSenha','status; autenticar()']),
-               (163,285,'Papel',['id; nome']), (321,285,'Permissao',['codigo; descricao']),
+        boxes=[(5,285,'Usuario',['id; email; hashSenha','cargo; status; autenticar()']),
+               (163,285,'Cargo',['id; ADMIN/PSI/ATE/CLI']), (321,285,'Autorizacao',['cargo; contexto']),
                (479,285,'PerfilPsicologo',['registro; atualizarPerfil()']), (637,285,'Cliente',['id; status']),
                (5,175,'VinculoProfissional',['inicio; fim; status','encerrar()']), (163,175,'AreaAtuacao',['nome']),
                (321,175,'Disponibilidade',['inicio; fim','validarIntervalo()']), (479,175,'Agendamento',['intervalo; estado','confirmar(); cancelar()']),
@@ -225,8 +252,8 @@ def diagram(kind):
                       ((308,101),(479,175),'disponibilidade'),((479,175),(637,175),'origina 0..1'),
                       ((150,101),(321,101),'audita'),((150,321),(150,247),'1:N'),((235,101),(479,175),'converte em')]: edge(d,*a,*b,l)
     elif kind=='object':
-        specs=[(30,230,'u1:Usuario',['email=ana@ppi.test','status=ATIVO']), (220,230,'p1:PerfilPsicologo',['registro=CRP-fictício']),
-               (420,230,'c1:Cliente',['nome=Pessoa Fictícia']), (220,80,'v1:Vinculo',['status=ATIVO']),
+        specs=[(30,230,'u1:Usuario',['cargo=PSICOLOGO','status=ATIVO']), (220,230,'p1:PerfilPsicologo',['registro=CRP-fictício']),
+               (420,230,'u2:Usuario',['cargo=CLIENTE','status=ATIVO']), (610,230,'c1:Cliente',['perfil de u2']), (220,80,'v1:Vinculo',['status=ATIVO']),
                (420,80,'a1:Agendamento',['status=CONFIRMADO','intervalo=10:00-10:50']),
                (610,80,'l1:EntradaListaEspera',['status=AGUARDANDO'])]
         for x,y,n,ls in specs: box(d,x,y,155,67,n,ls)
@@ -237,9 +264,13 @@ def diagram(kind):
             xs=[25,150,275,400,525]
             messages=[(0,1,'credenciais'),(1,2,'autenticar()'),(2,3,'buscar conta'),(3,2,'conta/hash'),(2,4,'auditar'),(2,1,'resposta')]
         elif kind=='seq_agenda':
-            parts=['Psicologo','AgendaUI','AgendaService','AgendamentoRepo','Notificacao']
+            parts=['Ator autorizado','AgendaUI','AgendaService','AgendamentoRepo','Notificacao']
             xs=[25,150,275,400,525]
-            messages=[(0,1,'solicitar'),(1,2,'validar acesso'),(2,3,'verificar vaga'),(3,2,'resultado'),(2,3,'reservar'),(2,4,'auditar/avisar'),(2,1,'resultado')]
+            messages=[(0,1,'solicitar ação'),(1,2,'autorizar'),(2,3,'ler status'),(3,2,'checar conflito'),(2,3,'salvar ação'),(2,4,'auditar'),(2,1,'retornar status')]
+        elif kind=='seq_client_registration':
+            parts=['Ator','CadastroUI','CadastroService','UsuarioRepo','ClienteRepo','Auditoria']
+            xs=[10,115,220,325,430,535]
+            messages=[(0,1,'dados'),(1,2,'cadastrar'),(2,3,'validar ID'),(3,2,'resultado'),(2,3,'salvar conta'),(2,4,'salvar perfil'),(2,5,'auditar'),(2,1,'concluído')]
         else:
             parts=['Atendente','Cliente','ListaEsperaUI','EsperaService','AgendamentoRepo','Notificacao']
             xs=[10,115,220,325,430,535]
@@ -253,7 +284,8 @@ def diagram(kind):
             edge(d,xs[src]+offset,y,xs[dst]+offset,y-12,m); y-=44
         alt_y=max(25,y-15)
         if kind=='seq_login': alt_text='Alternativa: credencial inválida ou conta bloqueada → resposta genérica; não emitir sessão.'
-        elif kind=='seq_agenda': alt_text='Alternativa: sem permissão, vínculo ou horário livre → recusar; auditar; não reservar.'
+        elif kind=='seq_agenda': alt_text='Alternativa: acesso negado, estado incompatível ou conflito → recusar e não alterar.'
+        elif kind=='seq_client_registration': alt_text='Alternativa: sem autorização, duplicidade ou falha de persistência → não concluir cadastro.'
         else: alt_text='Alternativa: token inválido/expirado, recusa ou vaga ocupada → não converter.'
         d.add(Rect(20,alt_y,600,36,fillColor=PALE,strokeColor=BLUE)); d.add(String(28,alt_y+12,alt_text,fontName='TimesDossie',fontSize=14,fillColor=INK))
     elif kind=='communication':
@@ -261,7 +293,6 @@ def diagram(kind):
         for x,y,n in points: box(d,x,y,115,46,n,(),fill=TEAL)
         for (a,b,l) in [((205,253),(260,323),'1 solicitar'),((375,323),(430,248),'2 validar'),((545,248),(620,323),'3 consultar conflito'),((485,225),(620,146),'4 registrar resultado'),((430,225),(415,126),'5 publicar evento')]: edge(d,*a,*b,l)
     elif kind=='activity':
-        from reportlab.graphics.shapes import Circle, Ellipse
         d=Drawing(640,720)
         # Three swimlanes name the accountable parties, as requested by the AV3.
         for x,w,label in [(15,185,'Solicitante'),(205,250,'Aplicação / domínio'),(460,165,'Adaptadores')]:
@@ -300,16 +331,49 @@ def diagram(kind):
         flow(100,425,100,42); flow(100,302,100,42)
         d.scale(.64,.64); d.width=410; d.height=460; return d
     elif kind=='state':
+        appointment=Drawing(790,390)
+        appointment.add(Circle(180,310,7,fillColor=INK,strokeColor=INK))
+        box(appointment,205,285,150,50,'AGENDADO',(),fill=TEAL)
+        box(appointment,435,285,150,50,'CONFIRMADO',(),fill=TEAL)
+        box(appointment,105,85,150,50,'CANCELADO',(),fill=PALE)
+        box(appointment,535,85,150,50,'REMARCADO',(),fill=PALE)
+        edge(appointment,187,310,205,310,'')
+        edge(appointment,355,310,435,310,'')
+        appointment.add(String(375,322,'confirmar',fontName='TimesDossie',fontSize=14,fillColor=INK))
+        # Cancelar e remarcar têm rotas próprias para não cruzar nem cobrir os estados.
+        for a,b in [((260,285),(245,260)),((245,260),(80,260)),((80,260),(80,110)),((80,110),(105,110))]:
+            appointment.add(Line(a[0],a[1],b[0],b[1],strokeColor=INK,strokeWidth=.8))
+        edge(appointment,80,110,105,110,'')
+        appointment.add(String(87,190,'cancelar',fontName='TimesDossie',fontSize=14,fillColor=INK))
+        for a,b in [((320,335),(320,365)),((320,365),(710,365)),((710,365),(710,110)),((710,110),(685,110))]:
+            appointment.add(Line(a[0],a[1],b[0],b[1],strokeColor=INK,strokeWidth=.8))
+        edge(appointment,710,110,685,110,'')
+        appointment.add(String(600,373,'remarcar',fontName='TimesDossie',fontSize=14,fillColor=INK))
+        # Route the cancellation from CONFIRMADO around the lower edge and
+        # terminate it on CANCELADO's right border.
+        for a,b in [((475,285),(475,160)),((475,160),(255,160)),((255,160),(255,110))]:
+            appointment.add(Line(a[0],a[1],b[0],b[1],strokeColor=INK,strokeWidth=.8))
+        edge(appointment,255,160,255,110,'')
+        appointment.add(String(390,202,'cancelar',fontName='TimesDossie',fontSize=14,fillColor=INK))
+        edge(appointment,535,285,610,135,'')
+        appointment.add(String(555,202,'remarcar',fontName='TimesDossie',fontSize=14,fillColor=INK))
+        appointment.add(String(70,35,'Remarcar encerra o original e cria outro registro ligado a ele.',fontName='TimesDossie',fontSize=13,fillColor=INK))
+        appointment.add(String(70,18,'Atendimento é separado: resultado REALIZADO ou NAO_REALIZADO.',fontName='TimesDossie',fontSize=12,fillColor=INK))
+        appointment.scale(.58,.58); appointment.width=458; appointment.height=226
+
+        offer=Drawing(790,390)
         states=[(25,170,'CRIADA'),(165,170,'ENVIADA'),(305,170,'OFERTADA'),(445,170,'ACEITA'),(585,170,'CONVERTIDA')]
         for x,y,n in states:
-            d.add(Rect(x,y,115,48,rx=0,ry=0,fillColor=TEAL,strokeColor=BLUE)); d.add(String(x+10,y+13,n,fontName='TimesDossie-Bold',fontSize=21,fillColor=INK))
-        for i in range(4): edge(d,states[i][0]+115,194,states[i+1][0],194,'')
+            offer.add(Rect(x,y,115,48,rx=0,ry=0,fillColor=TEAL,strokeColor=BLUE)); offer.add(String(x+10,y+13,n,fontName='TimesDossie-Bold',fontSize=21,fillColor=INK))
+        for i in range(4): edge(offer,states[i][0]+115,194,states[i+1][0],194,'')
         for x,label in [(130,'criar'),(270,'enviar'),(410,'aceitar'),(552,'converter')]:
-            d.add(String(x,230,label,fontName='TimesDossie',fontSize=13,fillColor=INK))
-        box(d,120,60,135,45,'EXPIRADA',(),fill=PALE); box(d,325,60,135,45,'RECUSADA',(),fill=PALE); box(d,530,60,135,45,'CANCELADA',(),fill=PALE)
-        edge(d,365,170,190,105,''); edge(d,365,170,392,105,''); edge(d,220,170,597,105,'')
+            offer.add(String(x,230,label,fontName='TimesDossie',fontSize=13,fillColor=INK))
+        box(offer,120,60,135,45,'EXPIRADA',(),fill=PALE); box(offer,325,60,135,45,'RECUSADA',(),fill=PALE); box(offer,530,60,135,45,'CANCELADA',(),fill=PALE)
+        edge(offer,365,170,190,105,''); edge(offer,365,170,392,105,''); edge(offer,220,170,597,105,'')
         for x,label in [(140,'prazo'),(350,'recusa'),(475,'vaga retirada')]:
-            d.add(String(x,122,label,fontName='TimesDossie',fontSize=13,fillColor=INK))
+            offer.add(String(x,122,label,fontName='TimesDossie',fontSize=13,fillColor=INK))
+        offer.scale(.58,.58); offer.width=458; offer.height=226
+        return [appointment,offer]
     elif kind=='packages':
         box(d,55,265,175,75,'apresentacao',['interfaces e controladores'],fill=PALE)
         box(d,300,265,190,75,'aplicacao',['casos de uso e orquestração'],fill=TEAL)
@@ -327,15 +391,14 @@ def diagram(kind):
         box(d,345,50,210,80,'Serviço externo',['Gateway de notificação','canal autenticado'],fill=PALE)
         edge(d,240,275,295,275,'TLS'); edge(d,515,275,570,275,'canal privado'); edge(d,405,205,445,130,'HTTPS/API')
     elif kind=='erd':
-        specs=[(15,290,'USUARIO',['PK usuario_id','email UQ; hash; status']), (185,290,'USUARIO_PAPEL',['PK/FK usuario_id','PK/FK papel_id']), (355,290,'PAPEL',['PK papel_id; codigo UQ']), (525,290,'PAPEL_PERMISSAO',['PK/FK papel_id','PK/FK permissao_id']),
-               (15,200,'PSICOLOGO',['PK/FK usuario_id','registro UQ*']), (185,200,'PSICOLOGO_AREA',['PK/FK usuario_id','PK/FK area_id']), (355,200,'AREA_ATUACAO',['PK area_id','nome UQ']), (525,200,'PERMISSAO',['PK permissao_id','codigo UQ']),
-               (15,110,'VINCULO',['PK vinculo_id','FK psicologo, cliente','inicio, fim, status']), (185,110,'CLIENTE',['PK cliente_id','nome, status']), (355,110,'DISPONIBILIDADE',['PK disponibilidade_id','FK psicologo; início/fim']), (525,110,'AGENDAMENTO',['PK agendamento_id','FK psicologo/cliente','início/fim/status']),
-                (15,20,'AUDITORIA',['PK auditoria_id','FK ator; ação/alvo']), (185,20,'LISTA_ESPERA',['PK entrada_id','FK cliente; estado']), (355,20,'ATENDIMENTO',['PK atendimento_id','FK agendamento UQ']), (525,20,'OFERTA_HORARIO',['PK oferta_id','FK entrada, psicólogo','intervalo, token hash, expira'])]
+        specs=[(15,290,'CARGO',['PK cargo_id','nome UQ; quatro valores fixos']), (185,290,'USUARIO',['PK usuario_id','FK cargo_id NOT NULL','email UQ; hash; status']), (355,290,'PSICOLOGO',['PK/FK usuario_id','registro UQ*']), (525,290,'PSICOLOGO_AREA',['PK/FK usuario_id','PK/FK area_id']),
+               (15,200,'AREA_ATUACAO',['PK area_id','nome UQ']), (185,200,'VINCULO',['PK vinculo_id','FK psicologo, cliente','inicio, fim, status']), (355,200,'CLIENTE',['PK cliente_id','nome, status']), (525,200,'DISPONIBILIDADE',['PK disponibilidade_id','FK psicologo; início/fim']),
+               (15,110,'AGENDAMENTO',['PK agendamento_id','FK psicologo/cliente','início/fim/status']), (185,110,'AUDITORIA',['PK auditoria_id','FK ator; ação/alvo']), (355,110,'LISTA_ESPERA',['PK entrada_id','FK cliente; estado']), (525,110,'ATENDIMENTO',['PK atendimento_id','FK agendamento UQ']),
+                (15,20,'OFERTA_HORARIO',['PK oferta_id','FK entrada, psicólogo','intervalo, token hash, expira']), (185,20,'NOTA',['Autorização','tipo + contexto']), (355,20,'NOTA2',['Sem catálogo de','permissões persistidas']), (525,20,'NOTA3',['Vínculo e titularidade','também são verificados'])]
         for x,y,n,ls in specs: box(d,x,y,145,65,n,ls)
-        for a,b,l in [((160,322),(185,322),'1:N'),((330,322),(355,322),'N:1'),((500,322),(525,322),'1:N'),((597,290),(597,265),'N:1'),
-                      ((87,290),(87,265),'1:0..1'),((160,232),(185,232),'1:N'),((330,232),(355,232),'N:1'),((87,200),(87,175),'1:N'),
-                      ((160,142),(185,142),'N:1'),((87,200),(87,175),'1:N'),((160,142),(185,142),'N:1'),((330,142),(355,142),'1:N'),
-                      ((500,142),(525,142),'1:N'),((597,110),(427,65),'1:0..1'),((257,110),(257,65),'1:N'),((87,110),(87,65),'1:N'),((330,52),(525,52),'aceita'),((612,200),(597,85),'psicólogo')]: edge(d,*a,*b,l)
+        for a,b,l in [((160,322),(185,322),'1:N'),((330,322),(355,322),'1:0..1'),((500,322),(525,322),'N:M'),((87,290),(87,265),'1:N'),
+                      ((232,290),(232,265),'1:N'),((402,290),(402,265),'N:1'),((572,290),(572,265),'1:N'),((87,200),(87,175),'N:1'),
+                      ((257,200),(257,175),'1:N'),((427,200),(427,175),'1:0..1'),((597,200),(597,175),'1:N'),((87,110),(87,85),'1:N'),((257,110),(257,85),'1:N'),((427,110),(427,85),'1:0..1')]: edge(d,*a,*b,l)
     if kind.startswith('seq'):
         d.scale(.68,.68); d.width=435; d.height=367
     else:
@@ -344,7 +407,11 @@ def diagram(kind):
 
 def make_pdf(filename, title, subtitle, sections, diag=None, landscape_page=False):
     pagesize=landscape(A4) if landscape_page else A4
-    path=OUT/filename
+    folder = next((value for prefix, value in TOPIC_DIRS.items() if filename.startswith(prefix)), None)
+    if folder is None:
+        raise ValueError(f'PDF sem pasta temática definida: {filename}')
+    path=PDF_ROOT/folder/filename
+    path.parent.mkdir(parents=True, exist_ok=True)
     doc=SimpleDocTemplate(str(path),pagesize=pagesize,rightMargin=20*mm,leftMargin=30*mm,
                           topMargin=30*mm,bottomMargin=20*mm,title=title,author='Grupo AV3 · PPI')
     if diag:
@@ -354,8 +421,10 @@ def make_pdf(filename, title, subtitle, sections, diag=None, landscape_page=Fals
         from reportlab.platypus import Table as LayoutTable, TableStyle as LayoutTableStyle
         diagram_pages=diag if isinstance(diag,list) else [diag]
         view_titles={
+            '09-diagrama-casos-uso.pdf':['Administrador','Psicólogo','Atendente','Cliente','Serviço de notificação'],
             '10-diagrama-classes.pdf':['Visão 1 — Identidade e papéis','Visão 2 — Perfis, vínculos e auditoria','Visão 3 — Agenda e atendimento','Visão 4 — Lista de espera e oferta'],
-            '21-der-logico.pdf':['Visão 1 — Usuários e autorização','Visão 2 — Perfis e vínculos','Visão 3 — Agenda e atendimento','Visão 4 — Lista e conversão de oferta','Visão 5 — Auditoria'],
+            '18-maquina-estados.pdf':['Ciclo de vida do agendamento','Ciclo de vida da oferta de horário'],
+            '22-der-logico.pdf':['Visão 1 — Usuários e autorização','Visão 2 — Perfis e vínculos','Visão 3 — Agenda e atendimento','Visão 4 — Lista e ofertas','Visão 5 — Conversão da oferta','Visão 6 — Auditoria'],
         }.get(filename,[])
         story=[Spacer(1,2*mm),para('AV3 · DOSSIÊ DE MODELAGEM','SmallX'),para(escape(title),'CoverTitle'),para(escape(subtitle),'SubTitleX'),Spacer(1,4*mm)]
         for index, figure in enumerate(diagram_pages):
@@ -381,10 +450,17 @@ def make_pdf(filename, title, subtitle, sections, diag=None, landscape_page=Fals
 
 def D(h, rows): return ('table', [h]+rows)
 
+def topic_for(filename):
+    return next((value for prefix, value in TOPIC_DIRS.items() if filename.startswith(prefix)), None)
+
 DOCS=[]
 def add(name,title,subtitle,sections,kind=None):
+    if SELECTED_TOPIC and topic_for(name) != SELECTED_TOPIC:
+        return
+    if SELECTED_PDFS and name not in SELECTED_PDFS:
+        return
     diag=diagram(kind) if kind else None
-    path=make_pdf(name,title,subtitle,sections,diag,False)
+    path=make_pdf(name,title,subtitle,sections,diag,kind=='deployment')
     DOCS.append(path)
 
 
@@ -392,37 +468,37 @@ def add_from_source(name, kind=None):
     title, subtitle, sections = load_document(name)
     add(name, title, subtitle, sections, kind)
 
-add_from_source('00-proposta-solucao.pdf')
+add_from_source('01-proposta-solucao.pdf')
 
-add_from_source('01-visao-escopo.pdf')
+add_from_source('02-visao-escopo.pdf')
 
-add_from_source('02-glossario-atores.pdf')
+add_from_source('03-glossario-atores.pdf')
 
-add_from_source('03-requisitos.pdf')
+add_from_source('04-requisitos.pdf')
 
-add_from_source('04-regras-negocio.pdf')
+add_from_source('05-regras-negocio.pdf')
 
-add_from_source('05-historias-aceite.pdf')
+add_from_source('06-historias-aceite.pdf')
 
-add_from_source('06-especificacoes-casos-uso.pdf')
+add_from_source('07-especificacoes-casos-uso.pdf')
 
-DIAGRAM_KINDS = {'08-diagrama-contexto.pdf': 'context', '09-diagrama-casos-uso.pdf': 'usecases', '10-diagrama-classes.pdf': 'classes', '11-diagrama-objetos.pdf': 'object', '12-sequencia-autenticacao.pdf': 'seq_login', '13-sequencia-agendamento.pdf': 'seq_agenda', '14-sequencia-lista-espera.pdf': 'seq_waitlist', '15-diagrama-comunicacao.pdf': 'communication', '16-diagrama-atividades.pdf': 'activity', '17-maquina-estados.pdf': 'state', '18-diagrama-pacotes.pdf': 'packages', '19-diagrama-componentes.pdf': 'components', '20-diagrama-implantacao.pdf': 'deployment', '21-der-logico.pdf': 'erd'}
+DIAGRAM_KINDS = {'08-diagrama-contexto.pdf': 'context', '09-diagrama-casos-uso.pdf': 'usecases', '10-diagrama-classes.pdf': 'classes', '11-diagrama-objetos.pdf': 'object', '12-sequencia-autenticacao.pdf': 'seq_login', '13-sequencia-agendamento.pdf': 'seq_agenda', '14-sequencia-lista-espera.pdf': 'seq_waitlist', '16-diagrama-comunicacao.pdf': 'communication', '17-diagrama-atividades.pdf': 'activity', '18-maquina-estados.pdf': 'state', '19-diagrama-pacotes.pdf': 'packages', '20-diagrama-componentes.pdf': 'components', '21-diagrama-implantacao.pdf': 'deployment', '22-der-logico.pdf': 'erd', '15-sequencia-cadastro-cliente.pdf': 'seq_client_registration'}
 diagram_info = {filename: load_document(filename) for filename in DIAGRAM_KINDS}
 
 for fname,(title,subtitle,sections) in diagram_info.items():
     add(fname,title,subtitle,sections,DIAGRAM_KINDS[fname])
 
 
-add_from_source('22-dicionario-mapeamento.pdf')
+add_from_source('23-dicionario-mapeamento.pdf')
 
-add_from_source('23-matriz-rastreabilidade.pdf')
+add_from_source('24-matriz-rastreabilidade.pdf')
 
-add_from_source('24-qualidade-normas.pdf')
+add_from_source('25-qualidade-normas.pdf')
 
-add_from_source('25-processo-ciclo-vida.pdf')
+add_from_source('26-processo-ciclo-vida.pdf')
 
-add_from_source('26-relatorio-equipe-pitch.pdf')
+add_from_source('27-relatorio-equipe-pitch.pdf')
 
-add_from_source('27-dificuldade-e-decisoes.pdf')
+add_from_source('28-dificuldade-e-decisoes.pdf')
 
-print(f'Gerados {len(DOCS)} PDFs em {OUT}')
+print(f'Gerados {len(DOCS)} PDFs nas respectivas pastas temáticas')

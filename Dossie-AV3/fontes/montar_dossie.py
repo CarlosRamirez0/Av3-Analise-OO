@@ -90,7 +90,7 @@ def make_closing() -> bytes:
         topMargin=30 * mm, bottomMargin=20 * mm, title="Conclusão e referências",
         author="Equipe AV3",
     )
-    _, _, sections = load_document("28-conclusao-referencias.md")
+    _, _, sections = load_document("29-conclusao-referencias.md")
     story = []
     for heading, content in sections:
         story.append(Paragraph(heading, STYLES["heading"]))
@@ -109,45 +109,48 @@ def make_closing() -> bytes:
 # estruturais e comportamentais aparecem em blocos próprios.
 SECTIONS = [
     ("Contexto, problema, escopo e premissas", [
-        "01-visao-escopo.pdf", "08-diagrama-contexto.pdf", "00-proposta-solucao.pdf",
+        "02-visao-escopo.pdf", "08-diagrama-contexto.pdf", "01-proposta-solucao.pdf",
     ]),
     ("Stakeholders, atores, requisitos e regras", [
-        "02-glossario-atores.pdf", "03-requisitos.pdf", "04-regras-negocio.pdf",
-        "05-historias-aceite.pdf",
+        "03-glossario-atores.pdf", "04-requisitos.pdf", "05-regras-negocio.pdf",
+        "06-historias-aceite.pdf",
     ]),
     ("Casos de uso e especificações textuais", [
-        "09-diagrama-casos-uso.pdf", "06-especificacoes-casos-uso.pdf",
+        "09-diagrama-casos-uso.pdf", "07-especificacoes-casos-uso.pdf",
     ]),
     ("Modelo de domínio e diagramas estruturais", [
         "10-diagrama-classes.pdf", "11-diagrama-objetos.pdf",
     ]),
     ("Diagramas comportamentais e justificativas", [
         "12-sequencia-autenticacao.pdf", "13-sequencia-agendamento.pdf",
-        "14-sequencia-lista-espera.pdf", "15-diagrama-comunicacao.pdf",
-        "16-diagrama-atividades.pdf", "17-maquina-estados.pdf",
+        "14-sequencia-lista-espera.pdf", "15-sequencia-cadastro-cliente.pdf",
+        "16-diagrama-comunicacao.pdf",
+        "17-diagrama-atividades.pdf", "18-maquina-estados.pdf",
     ]),
     ("Arquitetura, pacotes, componentes e implantação", [
-        "18-diagrama-pacotes.pdf", "19-diagrama-componentes.pdf",
-        "20-diagrama-implantacao.pdf",
+        "19-diagrama-pacotes.pdf", "20-diagrama-componentes.pdf",
+        "21-diagrama-implantacao.pdf",
     ]),
     ("Persistência, DER, dicionário e mapeamento objeto-relacional", [
-        "21-der-logico.pdf", "22-dicionario-mapeamento.pdf",
+        "22-der-logico.pdf", "23-dicionario-mapeamento.pdf",
     ]),
-    ("Plano de qualidade e aplicação das normas", ["24-qualidade-normas.pdf"]),
+    ("Plano de qualidade e aplicação das normas", ["25-qualidade-normas.pdf"]),
     ("Matriz de rastreabilidade e verificação de consistência", [
-        "23-matriz-rastreabilidade.pdf",
+        "24-matriz-rastreabilidade.pdf",
     ]),
-    ("Autoavaliação do processo e melhorias", ["25-processo-ciclo-vida.pdf"]),
+    ("Autoavaliação do processo e melhorias", ["26-processo-ciclo-vida.pdf"]),
 ]
 # O relatório individual e o roteiro do pitch são entregáveis da AV3,
 # mas não fazem parte do dossiê técnico compilado. A discussão de dificuldade
 # e decisões permanece como anexo de modelagem.
-ANNEXES = ["27-dificuldade-e-decisoes.pdf"]
+ANNEXES = ["28-dificuldade-e-decisoes.pdf"]
 
 
 def locate_pdf(filename: str) -> Path:
     matches = list(PDF_ROOT.rglob(filename))
-    matches = [path for path in matches if path.resolve() != OUTPUT.resolve()]
+    matches = [path for path in matches
+               if path.resolve() != OUTPUT.resolve()
+               and path.parent.resolve() != PDF_ROOT.resolve()]
     if len(matches) != 1:
         raise FileNotFoundError(
             f"Esperado exatamente um PDF chamado {filename}; encontrados: {len(matches)}"

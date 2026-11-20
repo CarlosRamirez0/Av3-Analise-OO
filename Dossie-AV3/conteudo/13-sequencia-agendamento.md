@@ -1,15 +1,15 @@
 # Sequência — agendamento
 
-> Autorização, conflito e persistência
+> Criar, confirmar, cancelar ou remarcar com autorização
 
 ## Fluxo
 
-A interface solicita reserva; serviço confere identidade, papel e vínculo; consulta disponibilidade e conflitos; persiste estado; registra auditoria e publica aviso. A figura apresenta a sequência feliz e a alternativa resumida.
+Leia de cima para baixo no tempo. O ator autorizado solicita uma ação; a aplicação valida tipo da conta e vínculo; o repositório carrega estado e intervalo atuais; o serviço valida transição e conflitos, grava a mudança e solicita auditoria/notificação. Na criação, o estado inicial é AGENDADO; confirmação leva a CONFIRMADO; cancelamento leva a CANCELADO; remarcação mantém o cliente e psicólogo, encerra o registro anterior como REMARCADO e cria um novo registro ligado a ele. A alternativa destacada representa tipo/contexto sem autorização, estado incompatível ou conflito: recusar sem alteração. Falha de notificação não reverte estado persistido.
 
 ## Concorrência
 
-A verificação e gravação precisam ser protegidas como operação consistente na implementação futura. Duas reservas simultâneas não podem ultrapassar RN-004; a transação/restrição técnica será definida no projeto de implementação.
+Revalidar e gravar precisam ser uma operação consistente na implementação futura. Duas reservas simultâneas não podem ultrapassar RN-004; remarcação preserva o antigo e cria o novo de modo atômico. A transação/restrição técnica será definida no projeto de implementação.
 
 ## Rastreabilidade
 
-UC-07, RF-006/008, RN-002/004 e RNF-001/006.
+UC-07, RF-008/009, RN-002/004/010 e RNF-001/005/006.

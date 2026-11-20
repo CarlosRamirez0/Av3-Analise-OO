@@ -55,14 +55,18 @@ análise orientada a objetos; modelagem; agenda; privacidade; lista de espera.
 | Rastreabilidade | Relação documentada entre necessidades, requisitos, modelos, dados e critérios de verificação. |
 | CRUD | Criar, consultar, atualizar e excluir registros; neste modelo, dados históricos são encerrados/inativados em vez de apagados fisicamente. |
 | Conta/usuário | Identidade de autenticação, credenciais e estado de acesso. |
-| Papel | Conjunto nomeado de permissões atribuível a uma conta. |
-| Permissão | Autorização para uma ação sobre um recurso. |
+| Cargo | Referência fixa associada a cada conta: Administrador, Psicólogo, Atendente ou Cliente. |
+| Permissão | Regra interna da aplicação que autoriza ação conforme cargo, contexto e vínculo; não é cadastro delegável no modelo. |
 | Psicólogo | Perfil profissional associado a uma conta de usuário. |
-| Cliente | Registro administrativo da pessoa atendida. |
+| Cliente | Perfil da pessoa atendida associado a uma conta de cargo CLIENTE. |
 | Vínculo profissional | Relação temporal entre psicólogo e cliente que delimita o acesso. |
 | Disponibilidade | Intervalo em que o psicólogo aceita agendamentos. |
 | Agendamento | Reserva de intervalo para psicólogo e cliente. |
 | Atendimento | Registro mínimo de realização associado a um agendamento. |
+| Histórico mínimo de atendimento | Consulta a datas, situação e resultado operacional mínimo, protegida por vínculo profissional ou regra administrativa explícita. |
+| Painel geral | Visão agregada para administração, baseada em dados existentes e sem conteúdo clínico. |
+| Remarcação | Encerramento do agendamento anterior e criação de outro registro ligado a ele. |
+| Estado do agendamento | Situação do registro: AGENDADO, CONFIRMADO, CANCELADO ou REMARCADO. |
 | Lista de espera | Preferência por horário futuro liberado, sujeita à confirmação humana. |
 | Oferta de horário | Convite individual, temporário e de uso único para ocupar um horário liberado. |
 | Auditoria | Registro mínimo de ator, ação, instante, alvo e resultado. |
@@ -121,8 +125,8 @@ análise orientada a objetos; modelagem; agenda; privacidade; lista de espera.
 | --- | --- |
 | Autenticação | Verificação da identidade apresentada por uma conta ou mecanismo de acesso. |
 | Autorização | Decisão sobre quais ações uma identidade pode executar em determinado contexto. |
-| Controle por papel e contexto | Autorização que considera papéis e condições da operação, como vínculo profissional ativo. |
-| Negação por padrão | Princípio de recusar uma operação quando não existe permissão explícita aplicável. |
+| Controle por tipo de conta e contexto | Autorização que considera o tipo fixo da conta e condições da operação, como vínculo profissional ativo. |
+| Negação por padrão | Princípio de recusar uma operação quando as regras internas de autorização não permitem a ação. |
 | Privilégio mínimo | Conceder somente o acesso necessário para a responsabilidade atribuída. |
 | Trilha de auditoria | Registro de eventos com ator, instante, ação, alvo e resultado para revisão posterior. |
 | Hash | Resumo criptográfico unidirecional usado para verificar um segredo sem armazená-lo em forma recuperável. |

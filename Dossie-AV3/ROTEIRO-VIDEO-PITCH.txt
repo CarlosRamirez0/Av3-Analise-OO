@@ -23,10 +23,10 @@ INTEGRANTE 1:
 INTEGRANTE 2:
 “Nosso objetivo foi produzir uma especificação coerente que possa orientar uma futura equipe de desenvolvimento. Por isso, conectamos requisitos, casos de uso, classes, interações, estados, arquitetura e persistência, em vez de tratar cada diagrama como uma peça isolada.”
 
-[Mostrar: 01-visao-escopo.pdf ou 00-proposta-solucao.pdf.]
+[Mostrar: 02-visao-escopo.pdf ou 01-proposta-solucao.pdf.]
 
 2. CONTEXTO, ATORES E LIMITES — 0:35 a 1:10
-[Mostrar: 08-diagrama-contexto.pdf e 02-glossario-atores.pdf.]
+[Mostrar: 08-diagrama-contexto.pdf e 03-glossario-atores.pdf.]
 
 INTEGRANTE 1:
 “A PPI organiza a administração de contas e permissões, perfis profissionais, clientes, vínculos, disponibilidade, agendamentos, registro mínimo do atendimento e auditoria. O administrador gerencia as operações autorizadas. O psicólogo acessa sua atuação e os clientes com vínculo ativo. Incluímos um atendente para tarefas cadastrais, sem acesso ao registro de atendimento.”
@@ -35,7 +35,7 @@ INTEGRANTE 2:
 “Nesta proposta, o cliente é um cadastro administrativo e não tem conta. Também delimitamos o dado clínico: o modelo guarda apenas o resultado operacional e os horários do atendimento. Não inclui prontuário, diagnóstico, notas de sessão ou documentos clínicos. Essas são decisões de escopo propostas para a AV3 e precisam ser validadas pelo grupo.”
 
 3. SOLUÇÃO E INOVAÇÃO — 1:10 a 1:45
-[Mostrar: 03-requisitos.pdf, 04-regras-negocio.pdf e 14-sequencia-lista-espera.pdf.]
+[Mostrar: 04-requisitos.pdf, 05-regras-negocio.pdf e 14-sequencia-lista-espera.pdf.]
 
 INTEGRANTE 2:
 “A inovação escolhida é uma lista de espera para horários liberados. Um atendente autorizado registra a preferência da pessoa. Quando surge uma vaga compatível, o sistema cria uma oferta individual com profissional, horário e prazo. A pessoa recebe um link restrito àquela oferta e pode aceitá-la sem criar uma conta.”
@@ -44,10 +44,10 @@ INTEGRANTE 1:
 “O link usa um token imprevisível, guardado como hash, com validade e uso único. Ao aceitar, o sistema confere novamente o prazo, o estado e a disponibilidade. Só então converte a oferta em agendamento. Isso evita prometer uma vaga que tenha sido ocupada e não dá acesso ao cadastro ou ao histórico do cliente.”
 
 4. MODELOS E COERÊNCIA — 1:45 a 2:55
-[Mostrar brevemente: 09-diagrama-casos-uso.pdf, 10-diagrama-classes.pdf e 17-maquina-estados.pdf.]
+[Mostrar brevemente: 09-diagrama-casos-uso.pdf, 10-diagrama-classes.pdf e 18-maquina-estados.pdf.]
 
 INTEGRANTE 1:
-“Os casos de uso representam objetivos dos atores e são ligados aos requisitos identificados. No domínio, separamos Usuario e PerfilPsicologo: a conta concentra identidade e acesso, enquanto o perfil guarda os dados profissionais. Papéis e permissões representam autorização. O vínculo profissional é temporal, para preservar histórico e controlar acesso atual.”
+“Os casos de uso representam objetivos dos atores e são ligados aos requisitos identificados. No domínio, separamos Usuario e PerfilPsicologo: a conta concentra identidade, tipo fixo e acesso, enquanto o perfil guarda os dados profissionais. A aplicação implementa a autorização conforme o tipo de conta e o contexto; o vínculo profissional é temporal, para preservar histórico e controlar acesso atual.”
 
 INTEGRANTE 2:
 “Também separamos Agendamento de Atendimento. A entrada da lista de espera guarda a preferência; cada OfertaHorario guarda uma oportunidade concreta. A máquina de estados mostra o ciclo da oferta, incluindo aceite, recusa, expiração e cancelamento. Uma oferta aceita ainda precisa passar pela revalidação antes de virar agendamento.”
@@ -58,7 +58,7 @@ INTEGRANTE 1:
 “As três sequências detalham situações críticas: autenticação, reserva de horário e confirmação de oferta. Elas mostram as responsabilidades entre interface, serviços e repositórios. Em particular, credenciais não são devolvidas à tela; uma operação negada ou com conflito não cria reserva.”
 
 5. PERSISTÊNCIA E ARQUITETURA — 2:55 a 3:35
-[Mostrar: 18-diagrama-pacotes.pdf, 19-diagrama-componentes.pdf, 20-diagrama-implantacao.pdf e 21-der-logico.pdf.]
+[Mostrar: 19-diagrama-pacotes.pdf, 20-diagrama-componentes.pdf, 21-diagrama-implantacao.pdf e 22-der-logico.pdf.]
 
 INTEGRANTE 2:
 “A arquitetura separa apresentação, aplicação, domínio e infraestrutura. Persistência, auditoria e notificação aparecem como responsabilidades distintas, com dependências mediadas por contratos. O desenho de implantação é conceitual: ele mostra navegador, aplicação, banco e serviço de notificação, sem fixar fornecedor ou dimensionamento.”
@@ -67,7 +67,7 @@ INTEGRANTE 1:
 “O DER e o dicionário derivam do domínio. Associações muitos-para-muitos usam tabelas associativas, e vínculos e ofertas têm entidades próprias para preservar seus estados e períodos. Regras temporais, como evitar sobreposição de agenda, exigem validação além de chaves estrangeiras.”
 
 6. QUALIDADE, PROCESSO E DECISÕES — 3:35 a 4:20
-[Mostrar: 23-matriz-rastreabilidade.pdf, 24-qualidade-normas.pdf, 25-processo-ciclo-vida.pdf e 27-dificuldade-e-decisoes.pdf.]
+[Mostrar: 24-matriz-rastreabilidade.pdf, 25-qualidade-normas.pdf, 26-processo-ciclo-vida.pdf e 28-dificuldade-e-decisoes.pdf.]
 
 INTEGRANTE 2:
 “A matriz relaciona requisitos a casos, modelos, persistência e critérios de validação. O plano de qualidade aplica características da ISO/IEC 25010:2023 ao modelo, como segurança, confiabilidade, manutenibilidade e flexibilidade. A ISO/IEC 25019:2023 orienta a discussão de qualidade em uso; não afirmamos resultados de uma avaliação que ainda não foi feita.”

@@ -4,7 +4,7 @@
 
 ## Fluxo
 
-Atendente registra a preferência. Uma vaga compatível cria uma OfertaHorario com profissional, intervalo, validade e hash do token. O cliente recebe um link que só abre aquela oferta, sem sessão ou acesso ao cadastro. O serviço valida token, estado e prazo; revalida conflitos e grava a conversão atomicamente.
+Leia de cima para baixo no tempo e siga as mensagens entre as linhas de vida. O atendente autenticado registra a preferência; o serviço persiste a entrada, localiza compatibilidade e cria uma OfertaHorario com profissional, intervalo, prazo e hash do token. O adaptador envia o link; o cliente, que possui conta na plataforma, pode aceitar/recusar somente aquela oferta pelo token de uso único. O serviço valida hash, escopo, uso e prazo, revalida disponibilidade e conflitos e somente então cria o agendamento e invalida o token. Essa resposta operacional não permite iniciar contato nem enviar mensagens ao psicólogo. O link também não substitui a autenticação para as demais funções da conta.
 
 ## Alternativas
 

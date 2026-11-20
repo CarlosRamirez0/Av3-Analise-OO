@@ -1,19 +1,25 @@
 digraph Objetos {
-  graph [rankdir=TB, bgcolor="white", pad="0.18", nodesep="0.45", ranksep="0.6", splines=polyline, fontname="Times New Roman", fontsize=14, labelloc=t, label="CENÁRIO FICTÍCIO — VÍNCULO, AGENDA E ESPERA"];
+  graph [rankdir=TB, bgcolor="white", pad="0.18", nodesep="0.45", ranksep="0.6", splines=polyline, fontname="Times New Roman", fontsize=14, labelloc=t, label="CENÁRIO FICTÍCIO — VÍNCULO, AGENDA E OFERTA"];
   node [shape=plain, fontname="Times New Roman"];
   edge [color="#222222", fontname="Times New Roman", fontsize=11, arrowsize=0.7, penwidth=0.9];
-  u1 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#E5E5E5"><B>u1: Usuario</B></TD></TR><HR/><TR><TD ALIGN="LEFT">status = ATIVO<BR ALIGN="LEFT"/>email = teste@ppi.invalid</TD></TR></TABLE>>];
+  u1 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#E5E5E5"><B>u1: Usuario</B></TD></TR><HR/><TR><TD ALIGN="LEFT">cargo = PSICOLOGO<BR ALIGN="LEFT"/>status = ATIVO<BR ALIGN="LEFT"/>email = teste@ppi.invalid</TD></TR></TABLE>>];
+  u2 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#E5E5E5"><B>u2: Usuario</B></TD></TR><HR/><TR><TD ALIGN="LEFT">cargo = CLIENTE<BR ALIGN="LEFT"/>status = ATIVO<BR ALIGN="LEFT"/>email = cliente@ppi.invalid</TD></TR></TABLE>>];
   p1 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#E5E5E5"><B>p1: PerfilPsicologo</B></TD></TR><HR/><TR><TD ALIGN="LEFT">registro = CRP-FICTICIO</TD></TR></TABLE>>];
   c1 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#E5E5E5"><B>c1: Cliente</B></TD></TR><HR/><TR><TD ALIGN="LEFT">status = ATIVO<BR ALIGN="LEFT"/>dados = fictícios</TD></TR></TABLE>>];
   v1 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#E5E5E5"><B>v1: VinculoProfissional</B></TD></TR><HR/><TR><TD ALIGN="LEFT">status = ATIVO<BR ALIGN="LEFT"/>inicio = 2026-01-10</TD></TR></TABLE>>];
   a1 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#E5E5E5"><B>a1: Agendamento</B></TD></TR><HR/><TR><TD ALIGN="LEFT">status = CONFIRMADO<BR ALIGN="LEFT"/>intervalo = 10:00–10:50</TD></TR></TABLE>>];
   l1 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#E5E5E5"><B>l1: EntradaListaEspera</B></TD></TR><HR/><TR><TD ALIGN="LEFT">status = AGUARDANDO<BR ALIGN="LEFT"/>preferencia = manhã</TD></TR></TABLE>>];
-  {rank=same; u1; p1; c1;}
+  o1 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#E5E5E5"><B>o1: OfertaHorario</B></TD></TR><HR/><TR><TD ALIGN="LEFT">status = OFERTADA<BR ALIGN="LEFT"/>token = hash fictício<BR ALIGN="LEFT"/>escopo = esta oferta</TD></TR></TABLE>>];
+  {rank=same; u1; p1; u2; c1;}
   {rank=same; v1; a1; l1;}
+  {rank=same; o1;}
   u1 -> p1 [label="perfil", dir=none];
+  u2 -> c1 [label="perfil cliente", dir=none];
   p1 -> v1 [label="profissional", dir=none];
   c1 -> v1 [label="cliente", dir=none];
   p1 -> a1 [label="profissional", dir=none];
   c1 -> a1 [label="cliente", dir=none];
   c1 -> l1 [label="cliente", dir=none];
+  l1 -> o1 [label="oferta específica", dir=none];
+  p1 -> o1 [label="profissional / horário", dir=none];
 }

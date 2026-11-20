@@ -1,0 +1,13 @@
+digraph ERD {
+  graph [rankdir=LR, bgcolor="white", pad="0.18", nodesep="0.55", ranksep="0.75", splines=ortho, fontname="Times New Roman", fontsize=14, labelloc=t, label="DER LÓGICO — LISTA E OFERTAS — VISÃO 4"];
+  node [shape=plain, fontname="Times New Roman", fontsize=11];
+  edge [color="#222222", fontname="Times New Roman", fontsize=10, arrowsize=0.65, penwidth=0.8, dir=forward];
+  {rank=same; CLIENTE; PSICOLOGO;}
+  CLIENTE [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5E5E5"><B>CLIENTE</B></TD></TR><HR/><TR><TD ALIGN="LEFT">PK cliente_id<BR ALIGN="LEFT"/>UQ/FK usuario_id<BR ALIGN="LEFT"/>nome, status</TD></TR></TABLE>>];
+  PSICOLOGO [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5E5E5"><B>PSICOLOGO</B></TD></TR><HR/><TR><TD ALIGN="LEFT">PK/FK usuario_id<BR ALIGN="LEFT"/>UQ registro</TD></TR></TABLE>>];
+  ENTRADA [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5E5E5"><B>ENTRADA_LISTA_ESPERA</B></TD></TR><HR/><TR><TD ALIGN="LEFT">PK entrada_id<BR ALIGN="LEFT"/>FK cliente_id<BR ALIGN="LEFT"/>preferencia_inicio/fim, status</TD></TR></TABLE>>];
+  OFERTA [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5E5E5"><B>OFERTA_HORARIO</B></TD></TR><HR/><TR><TD ALIGN="LEFT">PK oferta_id<BR ALIGN="LEFT"/>FK entrada_id, psicologo_id<BR ALIGN="LEFT"/>UQ/FK agendamento_id (opcional)<BR ALIGN="LEFT"/>intervalo, status, hash_token, expira_em</TD></TR></TABLE>>];
+  CLIENTE -> ENTRADA [label="1 : 0..*"];
+  ENTRADA -> OFERTA [label="1 : 0..*"];
+  PSICOLOGO -> OFERTA [label="1 : 0..*"];
+}

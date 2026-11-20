@@ -1,0 +1,8 @@
+digraph ERD {
+  graph [rankdir=LR, bgcolor="white", pad="0.18", nodesep="0.7", ranksep="0.9", splines=ortho, fontname="Times New Roman", fontsize=14, labelloc=t, label="DER LÓGICO — CONVERSÃO DA OFERTA — VISÃO 5"];
+  node [shape=plain, fontname="Times New Roman", fontsize=11];
+  edge [color="#222222", fontname="Times New Roman", fontsize=10, arrowsize=0.65, penwidth=0.8, dir=forward];
+  AGENDAMENTO [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5E5E5"><B>AGENDAMENTO</B></TD></TR><HR/><TR><TD ALIGN="LEFT">PK agendamento_id<BR ALIGN="LEFT"/>FK psicologo_id, cliente_id<BR ALIGN="LEFT"/>inicio, fim, status</TD></TR></TABLE>>];
+  OFERTA [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5E5E5"><B>OFERTA_HORARIO</B></TD></TR><HR/><TR><TD ALIGN="LEFT">PK oferta_id<BR ALIGN="LEFT"/>UQ/FK agendamento_id (opcional)<BR ALIGN="LEFT"/>status, expira_em, hash_token</TD></TR></TABLE>>];
+  AGENDAMENTO -> OFERTA [label="0..1 : 0..1"];
+}

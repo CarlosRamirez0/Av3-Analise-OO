@@ -1,0 +1,13 @@
+digraph ERD {
+  graph [rankdir=TB, bgcolor="white", pad="0.10", nodesep="0.16", ranksep="0.25", splines=ortho, fontname="Times New Roman", fontsize=14, labelloc=t, label="DER LÓGICO — ENTIDADES E CARDINALIDADES — VISÃO 1"];
+  node [shape=plain, fontname="Times New Roman", fontsize=10];
+  edge [color="#222222", fontname="Times New Roman", fontsize=9, arrowsize=0.6, penwidth=0.8, dir=forward];
+  {rank=same; CARGO; USUARIO;}
+  USUARIO [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD BGCOLOR="#E5E5E5"><B>USUARIO</B></TD></TR><HR/><TR><TD ALIGN="LEFT">PK usuario_id: UUID<BR ALIGN="LEFT"/>FK cargo_id NOT NULL<BR ALIGN="LEFT"/>UQ email; hash_senha; status</TD></TR></TABLE>>];
+  CARGO [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD BGCOLOR="#E5E5E5"><B>CARGO</B></TD></TR><HR/><TR><TD ALIGN="LEFT">PK cargo_id<BR ALIGN="LEFT"/>UQ nome</TD></TR></TABLE>>];
+  PERFIL_PSICOLOGO [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD BGCOLOR="#E5E5E5"><B>PSICOLOGO</B></TD></TR><HR/><TR><TD ALIGN="LEFT">PK/FK usuario_id<BR ALIGN="LEFT"/>registro_profissional UQ</TD></TR></TABLE>>];
+  REGRA_AUTORIZACAO [shape=note, label="Cargos fixos: Administrador / Psicólogo / Atendente / Cliente\nCada usuário possui exatamente um cargo\nPerfil Psicólogo: USUARIO (1) : PSICOLOGO (0..1)\nPermissões ficam na lógica da aplicação + contexto"];
+  CARGO -> USUARIO [label="1 : 0..*"];
+  USUARIO -> PERFIL_PSICOLOGO;
+  USUARIO -> REGRA_AUTORIZACAO [style=dashed, arrowhead=none, label="avaliado pela aplicação"];
+}

@@ -5,7 +5,7 @@ Centro Universitário Jorge Amado · Modelagem Orientada a Objetos · AV3
 
 ## Solução em uma frase
 
-A **Plataforma Psicologia Integrada (PPI)** centraliza a administração de contas e permissões, perfis de psicólogos, cadastro administrativo de clientes, vínculos profissionais, disponibilidade, agendamentos e o registro mínimo de realização do atendimento, com acesso limitado por papel e vínculo, trilha de auditoria e proteção das credenciais.
+A **Plataforma Psicologia Integrada (PPI)** centraliza a administração de contas, perfis de psicólogos, cadastro administrativo de clientes, vínculos profissionais, disponibilidade, agendamentos e o registro mínimo de realização do atendimento, com autorização definida por tipo fixo de conta e contexto, trilha de auditoria e proteção das credenciais.
 
 ## Problema que resolve
 
@@ -13,47 +13,54 @@ A organização mantém cadastros, permissões, atendimentos e agenda em ferrame
 
 ## Usuários e responsabilidades
 
-- **Administrador:** administra contas, papéis, permissões, profissionais, clientes e auditoria. Acesso administrativo não permite visualizar senhas nem conteúdo clínico que não seja necessário à operação.
+- **Administrador:** administra contas, profissionais, clientes e auditoria e consulta o painel geral. Os indicadores específicos serão validados; o painel não exibe conteúdo clínico.
 - **Psicólogo:** administra seu perfil e disponibilidade, consulta clientes com vínculo ativo e acompanha os próprios agendamentos.
 - **Atendente (opcional no enunciado, incluído nesta proposta):** realiza cadastros administrativos autorizados; não acessa conteúdo de atendimento.
-- **Cliente/paciente:** não recebe conta nesta primeira versão conceitual; seu cadastro é administrativo. A equipe pode registrar sua preferência de horário. Para responder a uma oferta da lista de espera, recebe um link de uso único, restrito àquela oferta e com validade; esse acesso não permite consultar cadastro, agenda ou histórico.
+- **Cliente/paciente:** tem conta com cargo Cliente e perfil próprio, criados por administrador ou atendente autorizado; autocadastro não está no escopo. Só consegue entrar após a conta existir e estar ativa. A política segura de entrega/ativação da credencial inicial ainda precisa ser definida. Consulta somente seus agendamentos e pode responder a uma oferta da lista de espera por link de uso único, restrito àquela oferta; o link não dá acesso à conta, agenda geral ou histórico. Não há canal para iniciar contato ou trocar mensagens com o psicólogo pela PPI.
 - **Serviço externo de notificação:** envia aviso de confirmação/cancelamento por uma interface substituível. Falha externa não muda o estado confirmado no sistema.
 
 ## Escopo incluído
 
-1. Autenticar conta ativa e aplicar autorização por papel e contexto.
-2. Administrar usuários, papéis e permissões.
+1. Autenticar conta ativa e aplicar autorização pelo cargo da conta e pelo contexto.
+2. Administrar usuários e seus cargos; as regras de autorização ficam na lógica da aplicação.
 3. Manter perfil profissional, registro e áreas de atuação.
 4. Cadastrar cliente e manter vínculos profissionais com histórico.
 5. Registrar disponibilidade e gerenciar agendamentos, sem sobreposição do psicólogo ou cliente.
-6. Registrar somente o estado e os horários do atendimento (realizado, não realizado ou cancelado), sem prontuário clínico, diagnóstico, nota de sessão ou documento clínico.
+6. Registrar somente o resultado operacional mínimo do atendimento (realizado ou não realizado) e seus horários; cancelamento é estado do agendamento. Não há prontuário, diagnóstico, nota de sessão ou documento clínico.
 7. Auditar alterações administrativas e operações de acesso sensíveis, minimizando os dados registrados.
 8. **Inovação escolhida:** lista de espera para encaixe em horários liberados. Preferências podem ser registradas por atendente autorizado. Quando surgir vaga compatível, o sistema sinaliza a oportunidade por notificação; a pessoa confirma por link de uso único. A confirmação revalida a vaga e exige ação humana; o sistema não confirma automaticamente consulta nem toma decisão clínica.
+9. Consultar painel geral administrativo, com indicadores agregados a definir e sem conteúdo clínico.
+10. Consultar histórico mínimo de atendimentos com vínculo ativo para psicólogo e conforme regra administrativa fixa para administrador; atendente não acessa.
+11. Permitir que cliente autenticado consulte somente os próprios agendamentos.
 
 ## Fora de escopo
 
 - Prontuário eletrônico, diagnóstico, evolução clínica e conteúdo de sessão.
 - Teleatendimento, cobrança, convênio, prescrição e decisão clínica automatizada.
-- Aplicativo/portal de cliente e credencial do cliente nesta versão.
+- Funções de cliente além de autenticar, consultar os próprios agendamentos e responder a uma oferta por link restrito.
+- Canal de contato ou troca de mensagens entre cliente e psicólogo dentro da plataforma; isso não foi especificado na orientação e não faz parte desta proposta.
 - Sincronização bidirecional com calendários externos.
 - Implementação executável, API, banco físico e DDL. Este trabalho é modelagem e documentação.
 
 ## Premissas e decisões de modelagem
 
-- Uma conta (`Usuario`) pode receber vários papéis. `Psicologo` é um perfil ligado à conta, não uma identidade de autenticação separada. Administrador e atendente são papéis, não subclasses.
-- `Cliente` é um registro administrativo sem conta nesta versão. Atendente autorizado registra preferências em nome do cliente. A confirmação de oferta usa token de escopo único, validade definida e uso único; não equivale a uma conta.
+- Cada conta (`Usuario`) tem exatamente um `Cargo`: Psicólogo, Administrador, Atendente ou Cliente. CARGO é uma tabela de referência com quatro registros fixos; cada usuário aponta para um cargo por FK direta. A aplicação define operações e verifica contexto/vínculo, sem tabela de permissões delegáveis. `Psicologo` e `Cliente` são perfis associados às respectivas contas.
+- Atendente autorizado pode registrar preferências em nome do cliente. A confirmação de oferta usa token de escopo único, validade definida e uso único; esse link continua restrito à resposta da oferta e não substitui a conta do cliente.
 - `VinculoProfissional` é entidade associativa temporal; encerra acesso profissional novo quando inativo, sem apagar histórico.
 - `Agendamento` e `Atendimento` são conceitos separados. Um agendamento pode originar no máximo um registro mínimo de atendimento. Atendimento sem agendamento fica fora do escopo inicial.
+- Agendamento segue estados AGENDADO, CONFIRMADO, CANCELADO ou REMARCADO. Remarcar encerra o original e cria novo registro ligado a ele; não sobrescreve histórico. Atendimento guarda apenas resultado operacional e horários.
+- Psicólogo consulta o histórico mínimo somente de clientes com vínculo ativo; administrador segue regra fixa e finalidade administrativa explícita. A definição dos indicadores do painel geral permanece pendente de validação.
 - O horário é armazenado como instante com fuso/offset explícito e apresentado no fuso configurado da organização. A política de fuso precisa ser confirmada.
 - Sobreposição é proibida para o psicólogo e para o cliente. Regras de tolerância, duração, antecedência, remarcação e cancelamento são configuráveis após validação da organização.
 - A entrada da lista de espera registra preferência e situação. Cada oportunidade enviada é uma `OfertaHorario` separada, com profissional, intervalo, estado, validade e hash do token; a confirmação aceita ou encerra aquela oferta, não a conta do cliente.
+- O link da lista de espera serve somente para aceitar/recusar uma oferta operacional; ele não é chat, canal de contato com o psicólogo nem acesso geral à plataforma. A orientação não define como cliente e psicólogo iniciariam comunicação.
 - Senhas nunca são armazenadas ou exibidas em texto puro; o modelo registra apenas um verificador seguro. Detalhes criptográficos pertencem ao projeto técnico futuro.
 - Auditoria registra ator, instante, ação, alvo e resultado, sem segredo ou narrativa clínica.
 
 ## Regras centrais propostas
 
 - **RN-001:** apenas contas ativas com credenciais válidas iniciam sessão.
-- **RN-002:** toda operação requer permissão; dados de cliente também requerem vínculo profissional ativo, salvo operação administrativa explicitamente autorizada.
+- **RN-002:** a aplicação autoriza conforme cargo e contexto; dados de cliente também requerem vínculo profissional ativo, salvo regra administrativa explicitamente definida.
 - **RN-003:** senha em texto puro nunca é persistida, consultada ou auditada.
 - **RN-004:** não pode haver sobreposição de agendamentos ativos para o mesmo psicólogo ou cliente.
 - **RN-005:** confirmar vaga da lista de espera revalida disponibilidade e conflitos antes de criar o agendamento.
@@ -61,12 +68,16 @@ A organização mantém cadastros, permissões, atendimentos e agenda em ferrame
 - **RN-007:** o atendente não acessa o registro de atendimento.
 - **RN-008:** toda demonstração usa dados inteiramente fictícios.
 - **RN-009:** token de confirmação de oferta é imprevisível, armazenado somente como hash, restrito à oferta, expirável e de uso único; não autoriza consulta a cadastro, agenda ou histórico.
+- **RN-010:** agendamento só transita entre estados permitidos; cancelados e remarcados permanecem no histórico; remarcação mantém o mesmo cliente e psicólogo e cria novo registro ligado ao anterior.
+- **RN-011:** histórico de atendimento só é consultado por psicólogo com vínculo ativo ou administrador conforme regra administrativa explícita; atendente não acessa.
+- **RN-012:** painel geral contém resumo administrativo autorizado; indicadores serão validados e conteúdo clínico é excluído.
+- **RN-013:** cliente autenticado consulta somente agendamentos do próprio perfil; não consulta histórico de atendimento nem dados de outro cliente.
 
 Estas são decisões de modelagem propostas pelo grupo, pois o enunciado não detalha todos esses comportamentos. Validar com a equipe/docente e identificar no dossiê o que mudar.
 
 ## Visão de domínio resumida
 
-`Usuario` recebe `Papel`; `Papel` concede `Permissao`. Uma conta pode estar associada a um `PerfilPsicologo`; o perfil tem áreas de atuação, disponibilidades e vínculos com clientes. `VinculoProfissional` liga psicólogo e cliente por período e situação. `Agendamento` associa psicólogo e cliente a um intervalo; pode gerar um `Atendimento` mínimo. `RegistroAuditoria` referencia o ator e a operação. `EntradaListaEspera` pertence a um cliente e define disponibilidade/preferências. Cada `OfertaHorario` pertence a uma entrada e referencia um intervalo de um psicólogo; tem estado, validade e hash do token de confirmação. Uma oferta aceita só vira agendamento após revalidar a vaga. O token não concede acesso à conta ou ao histórico do cliente.
+`Usuario` referencia exatamente um registro de `Cargo`: Psicólogo, Administrador, Atendente ou Cliente. A aplicação decide a autorização segundo o cargo e o contexto da operação; não há associação Cargo-Permissao nem delegação individual de direitos. As contas de Psicólogo e Cliente têm perfis próprios; o perfil do psicólogo tem áreas de atuação, disponibilidades e vínculos com clientes. `VinculoProfissional` liga psicólogo e cliente por período e situação. `Agendamento` associa psicólogo e cliente a um intervalo e preserva o estado de cada reserva; a remarcação liga o novo registro ao anterior. Pode gerar um `Atendimento` mínimo consultável conforme autorização. `RegistroAuditoria` referencia o ator e a operação. O painel geral lê dados administrativos existentes, sem tabela de conteúdo clínico. `EntradaListaEspera` pertence a um cliente e define disponibilidade/preferências. Cada `OfertaHorario` pertence a uma entrada e referencia um intervalo de um psicólogo; tem estado, validade e hash do token. O token só permite responder àquela oferta; as demais funções do cliente exigem sua conta e seguem as regras de acesso do sistema.
 
 ## Critérios de sucesso do modelo
 
@@ -74,7 +85,8 @@ Estas são decisões de modelagem propostas pelo grupo, pois o enunciado não de
 - Cada caso de uso tem requisito e critério de aceite; cada operação modelada tem responsável conhecido.
 - Mensagens de sequência e transições de estado correspondem a operações e regras do domínio.
 - Multiplicidades, FKs e tabelas associativas correspondem ao domínio temporal.
-- O acesso por papel e vínculo é visível nos casos críticos, inclusive em fluxo negado.
+- O acesso por tipo fixo de conta, contexto e vínculo é visível nos casos críticos, inclusive em fluxo negado.
+- RF-001 a RF-015, incluindo painel administrativo, consulta restrita ao histórico e consulta de agendamentos pelo cliente, possuem casos, critérios de aceite e rastreabilidade.
 - Cinco ou mais características de qualidade da ISO/IEC 25010:2023 têm critérios/evidências verificáveis; a autoavaliação de processo indica situação e melhoria, sem fingir certificação.
 - Diagramas são legíveis, possuem arquivo-fonte editável e explicação no respectivo PDF.
 
@@ -84,19 +96,19 @@ Estas são decisões de modelagem propostas pelo grupo, pois o enunciado não de
 
 ## Organização dos PDFs
 
-Cada artefato obrigatório ou grupo documental explicitamente ligado no enunciado recebe PDF independente. Cada tipo de diagrama recebe PDF próprio com propósito, leitura, decisões e relação com os demais modelos. Este README continua sendo a fonte externa de referência da solução; `00-proposta-solucao.pdf` é sua versão de apresentação. Fontes editáveis dos diagramas acompanham os PDFs em `fontes/diagramas/`.
+Cada artefato obrigatório ou grupo documental explicitamente ligado no enunciado recebe PDF independente. Cada tipo de diagrama recebe PDF próprio com propósito, leitura, decisões e relação com os demais modelos. Este README continua sendo a fonte externa de referência da solução; `01-proposta-solucao.pdf` é sua versão de apresentação. Fontes editáveis dos diagramas acompanham os PDFs em `fontes/diagramas/`.
 
 ### Índice dos PDFs
 
 - `PDFs/00-Elementos-pre-textuais/00-elementos-pre-textuais.pdf` — capa, folha de rosto (contracapa), resumo, sumário e glossário técnico em arquivo independente; o glossário abrange domínio/requisitos, UML/arquitetura, persistência e segurança/qualidade/normas.
 - `PDFs/Dossie-AV3-completo.pdf` — versão compilada com os elementos pré-textuais acima no início, seguida dos tópicos na ordem da seção 16 do enunciado. Para remontar após atualizar os PDFs individuais, executar `python Dossie-AV3/fontes/montar_dossie.py` a partir da raiz do projeto.
 
-- `00-proposta-solucao.pdf` — solução definida.
-- `01-visao-escopo.pdf`, `02-glossario-atores.pdf` — visão, stakeholders e atores. O glossário aparece nos elementos pré-textuais.
-- `03-requisitos.pdf`, `04-regras-negocio.pdf`, `05-historias-aceite.pdf`, `06-especificacoes-casos-uso.pdf` — requisitos, regras, histórias e especificações.
-- `08-diagrama-contexto.pdf` até `21-der-logico.pdf` — um PDF por diagrama; sequências de autenticação, agendamento e lista de espera estão separadas.
-- `22-dicionario-mapeamento.pdf`, `23-matriz-rastreabilidade.pdf`, `24-qualidade-normas.pdf`, `25-processo-ciclo-vida.pdf` — persistência, rastreabilidade, qualidade, normas e processo.
-- `26-relatorio-equipe-pitch.pdf`, `27-dificuldade-e-decisoes.pdf` — campos do relatório da equipe, roteiro de pitch e discussão crítica.
+- `01-proposta-solucao.pdf` — solução definida.
+- `02-visao-escopo.pdf`, `03-glossario-atores.pdf` — visão, stakeholders e atores. O glossário aparece nos elementos pré-textuais.
+- `04-requisitos.pdf`, `05-regras-negocio.pdf`, `06-historias-aceite.pdf`, `07-especificacoes-casos-uso.pdf` — requisitos, regras, histórias e especificações.
+- `08-diagrama-contexto.pdf` até `22-der-logico.pdf` — um PDF por diagrama; as sequências 12 a 15 cobrem autenticação, agendamento, lista de espera e cadastro de cliente, cada uma em documento próprio.
+- `23-dicionario-mapeamento.pdf`, `24-matriz-rastreabilidade.pdf`, `25-qualidade-normas.pdf`, `26-processo-ciclo-vida.pdf` — persistência, rastreabilidade, qualidade, normas e processo.
+- `27-relatorio-equipe-pitch.pdf`, `28-dificuldade-e-decisoes.pdf` — campos do relatório da equipe, roteiro de pitch e discussão crítica.
 - `ROTEIRO-VIDEO-PITCH.txt` — roteiro falado para duas pessoas, com indicações de tela e checklist de gravação; preencher nomes e identificação da equipe antes de gravar.
 
 ## Padrão gráfico
@@ -105,6 +117,8 @@ Todos os PDFs seguem o padrão acadêmico do exemplo de capa fornecido: A4; marg
 
 ## Onde editar o conteúdo dos PDFs
 
-O texto de cada PDF está em um arquivo Markdown com o mesmo nome-base dentro de [`conteudo/`](conteudo/). Por exemplo, os textos do dicionário ficam em [`conteudo/22-dicionario-mapeamento.md`](conteudo/22-dicionario-mapeamento.md), enquanto os elementos pré-textuais e a conclusão têm arquivos próprios. Edite esses arquivos para revisar o conteúdo; o gerador lê deles os títulos, subtítulos, parágrafos, listas e tabelas.
+O texto de cada PDF está em um arquivo Markdown com o mesmo nome-base dentro de [`conteudo/`](conteudo/). Por exemplo, os textos do dicionário ficam em [`conteudo/23-dicionario-mapeamento.md`](conteudo/23-dicionario-mapeamento.md), enquanto os elementos pré-textuais e a conclusão têm arquivos próprios. Edite esses arquivos para revisar o conteúdo; o gerador lê deles os títulos, subtítulos, parágrafos, listas e tabelas.
 
-As fontes DOT realmente usadas para classes, objetos, comunicação, componentes, implantação e DER ficam em `fontes/diagramas/`. Os demais desenhos são construídos pela função `diagram()` em `fontes/gerar_pdfs.py`. Mantemos somente a fonte ativa de cada figura para evitar versões paralelas que possam divergir. Para gerar os PDFs temáticos, execute `python Dossie-AV3/fontes/gerar_pdfs.py`; depois compile o dossiê com `python Dossie-AV3/fontes/montar_dossie.py`.
+As fontes DOT realmente usadas para classes, objetos, comunicação, componentes, implantação e DER ficam em `fontes/diagramas/`. Os demais desenhos são construídos por `fontes/gerar_pdfs.py`. Os scripts temáticos em `fontes/geradores/` chamam esse gerador com escopo limitado à pasta correspondente, e todos os PDFs são gravados diretamente em sua pasta temática.
+
+Para gerar todos os tópicos e recompilar o dossiê, execute `python Dossie-AV3/fontes/gerar_dossie.py`. Para gerar uma pasta específica, execute o respectivo script em `fontes/geradores/`; por exemplo, `python Dossie-AV3/fontes/geradores/gerar_diagramas.py`. Para atualizar apenas um PDF e recompilar depois, use `python Dossie-AV3/fontes/gerar_dossie.py --topic 03-Diagramas --only 09-diagrama-casos-uso.pdf` e então `python Dossie-AV3/fontes/montar_dossie.py`. A opção `--only` pode ser repetida para mais de um PDF no mesmo tópico.

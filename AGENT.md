@@ -8,6 +8,8 @@ A solução de referência passa a ser a **Plataforma Psicologia Integrada (PPI)
 
 Usar o padrão acadêmico do PDF de referência fornecido: papel A4; margens superior/esquerda de 3 cm e inferior/direita de 2 cm; Times New Roman 12 pt no corpo; entrelinha 1,5; parágrafos justificados com recuo de primeira linha; títulos em preto, negrito e caixa alta; tabelas e diagramas monocromáticos em preto/cinza. Capa com instituição, curso, autores, título, natureza do trabalho, cidade e ano centralizados; não imprimir número na capa. Páginas internas com numeração no alto à direita, sem faixa colorida, tarja ou rodapé decorativo. Manter o mesmo padrão em todos os PDFs. Não reduzir fonte para acomodar conteúdo; quebrar em páginas ou reorganizar o diagrama.
 
+Antes de regenerar qualquer PDF, leia `Dossie-AV3/fontes/README.md` e siga os comandos e o escopo indicados ali. Para uma alteração pontual, gere somente o PDF afetado; não execute a geração de todos os tópicos. Grave PDFs individuais apenas dentro da pasta temática correspondente. Recompile o dossiê completo somente quando a alteração precisar aparecer nele.
+
 ## Finalidade e limite
 
 Este arquivo orienta o trabalho a partir do enunciado `AV3-AOO.pdf`. A AV3 pede um **dossiê completo e rastreável de modelagem** para uma plataforma de apoio a psicólogos de diversas áreas. O produto é uma especificação capaz de orientar uma implementação futura por outra equipe.
@@ -23,9 +25,10 @@ O dossiê deve manter um único produto coerente através de requisitos, casos d
 ## Escopo funcional inicial
 
 - Identidade e acesso: autenticação, usuários, perfis, permissões, ativação e bloqueio.
-- Administração: gestão de usuários, profissionais, clientes/pacientes e consulta de auditoria.
+- Administração: painel geral (indicadores a validar), gestão de usuários, profissionais, clientes/pacientes e consulta de auditoria.
 - Psicólogos: perfil profissional, áreas de atuação e vínculos com clientes/pacientes.
 - Clientes/pacientes: cadastro administrativo, situação e vínculo com psicólogo.
+- Cliente/paciente possui conta de cargo CLIENTE e perfil próprio. Não inicia contato ou troca mensagens com psicólogo pela plataforma; o enunciado não especifica esse canal. O link da inovação serve somente para aceitar/recusar uma oferta de horário.
 - Agenda: disponibilidade, agendamento, confirmação, cancelamento e situação.
 - Atendimento: registro conceitual e histórico; usar somente exemplos fictícios.
 - Inovação: definir uma função adicional de baixo risco e modelá-la integralmente. Sugestão inicial: lista de espera para horários liberados, sem automatizar decisões clínicas.
@@ -39,10 +42,10 @@ Atendente e cliente/paciente como usuários do sistema são opcionais no enuncia
 | Administrador | Gerencia usuários, perfis, permissões, profissionais e clientes; consulta auditoria; só executa ações autorizadas. Nunca lê senha em texto puro. |
 | Psicólogo | Mantém o perfil e acessa apenas clientes vinculados e funções profissionais autorizadas. |
 | Atendente (opcional) | Apoia cadastros e consultas administrativas sem acesso a informação restrita. |
-| Cliente/paciente (opcional) | Acessa somente conteúdo explicitamente disponibilizado a si próprio. |
+| Cliente/paciente | Conta com cargo CLIENTE; responde à oferta por link restrito; sem canal de contato/mensagens com psicólogo. |
 | Serviço externo (opcional) | Envia notificações ou integra agenda, por interface definida. |
 
-Não confundir ator com papel de autorização: uma pessoa pode ter uma conta e um ou mais papéis, conforme regra a definir. O Administrador ter poderes operacionais não elimina autorização, auditoria ou minimização de acesso.
+Não modelar associação cargo-permissão delegável quando os cargos forem finitos. Manter `cargo` como entidade de referência com os quatro valores fixos (ADMINISTRADOR, PSICOLOGO, ATENDENTE, CLIENTE) e FK obrigatória `usuario.cargo_id`, sem tabela de junção. Implementar autorização na lógica da aplicação, verificando cargo, operação e contexto/vínculo. Psicólogo e Cliente têm perfil 1:0..1 da conta. O Administrador ter poderes operacionais não elimina auditoria ou minimização de acesso.
 
 ## Modelo conceitual inicial
 
@@ -59,19 +62,20 @@ class Usuario {
   -email: String
   -hashSenha: String
   -status: StatusUsuario
+  -cargo: Cargo
   +autenticar(credencial)
   +ativar()
   +bloquear(motivo)
 }
-class Papel { -id: UUID; -nome: String }
-class Permissao { -id: UUID; -codigo: String; -descricao: String }
+class Cargo { -id: UUID; -nome: CargoConta }
+class ServicoAutorizacao { +autorizar(conta, operacao, contexto): Boolean }
 class Psicologo {
   -registroProfissional: String
   +atualizarPerfil()
   +vincularCliente(cliente)
 }
 class AreaAtuacao { -id: UUID; -nome: String }
-class Cliente { -id: UUID; -nome: String; -status: StatusCliente }
+class Cliente { -id: UUID; -usuario: Usuario; -status: StatusCliente }
 class VinculoProfissional {
   -id: UUID
   -inicio: Date
@@ -84,9 +88,10 @@ class Agendamento {
   -inicio: DateTime
   -fim: DateTime
   -status: StatusAgendamento
+  -substituiAgendamento: Agendamento [0..1]
   +confirmar()
   +cancelar(motivo)
-  +concluir()
+  +remarcar(intervalo)
 }
 class Atendimento {
   -id: UUID
@@ -119,9 +124,10 @@ class RegistroAuditoria {
   -referenciaAlvo: String
 }
 
-Usuario "1" -- "0..*" Papel : recebe
-Papel "*" -- "*" Permissao : concede
-Usuario <|-- Psicologo
+Usuario "1" -- "0..1" Psicologo : perfil
+Cargo "1" -- "0..*" Usuario : classifica
+Usuario "1" -- "0..1" Cliente : perfil
+Usuario --> ServicoAutorizacao : valida cargo e contexto
 Psicologo "*" -- "*" AreaAtuacao
 Psicologo "1" -- "0..*" VinculoProfissional
 Cliente "1" -- "0..*" VinculoProfissional
@@ -138,11 +144,11 @@ Usuario "1" -- "0..*" RegistroAuditoria : executa
 
 ### Decisões e questões a resolver antes de fechar os diagramas
 
-1. **Conta e perfis de domínio:** o esboço usa `Psicologo` como especialização de `Usuario`. Confirmar se clientes terão conta; se não, `Cliente` não deve herdar de `Usuario`. Definir se atendente e administrador são papéis, subtipos ou ambos. Preferir composição de papéis quando uma conta puder acumular funções.
+1. **Conta e perfis de domínio:** `Usuario` tem um `Cargo` fixo entre Administrador, Psicólogo, Atendente e Cliente. `Psicologo` e `Cliente` são perfis 1:0..1 associados à conta do mesmo cargo; não há herança de identidade ou junção de cargos.
 2. **Relacionamento profissional-cliente:** usar entidade associativa `VinculoProfissional`, não uma FK direta, para representar início/fim, situação e histórico. Definir se vários profissionais podem acompanhar a mesma pessoa e as regras de acesso quando o vínculo termina.
 3. **Agendamento e atendimento:** manter conceitos distintos. Definir transições, conflitos de horário, fuso, duração, remarcação e se atendimento pode existir sem agendamento.
 4. **Dados clínicos e documentos:** o enunciado exige registro conceitual, não prontuário detalhado. Não modelar notas clínicas, diagnósticos ou documentos sensíveis sem necessidade explícita e regra de acesso/retensão aprovada pelo grupo.
-5. **Inovação:** a solução definida usa lista de espera com confirmação por link de uso único, escopo limitado à oferta e expiração. O cliente não tem conta; o atendente registra sua preferência. Modelar `EntradaListaEspera` e `OfertaHorario` separadamente; a oferta identifica profissional/horário, estado, validade e hash do token. Propagar essa decisão a requisitos, casos, classes, sequências, máquina de estados e persistência.
+5. **Inovação:** a solução definida usa lista de espera com confirmação por link de uso único, escopo limitado à oferta e expiração. O atendente registra a preferência; o cliente possui conta, e o link serve somente para responder à oferta. Modelar `EntradaListaEspera` e `OfertaHorario` separadamente; a oferta identifica profissional/horário, estado, validade e hash do token. Propagar essa decisão a requisitos, casos, classes, sequências, máquina de estados e persistência.
 6. **Acesso e auditoria:** distinguir autenticação, autorização e auditoria. Definir negação padrão, checagem do vínculo, registro de consultas/alterações sensíveis, campos auditados e política de retenção. Hash de senha não é senha recuperável.
 
 As perguntas acima são lacunas do enunciado, não fatos. Registrar as respostas e premissas no dossiê; não apresentar suposições como regras fornecidas pela organização.
@@ -155,7 +161,7 @@ IDs são uma proposta inicial; revisar e completar com critérios de aceite test
 
 - RF-001 — O sistema deve autenticar usuários ativos sem armazenar nem exibir senha em texto puro.
 - RF-002 — O administrador deve criar, consultar, atualizar, ativar e bloquear usuários conforme permissões.
-- RF-003 — O administrador deve atribuir papéis e permissões; operações não autorizadas devem ser negadas.
+- RF-003 — O sistema deve autorizar operações conforme tipo fixo da conta e contexto; operações não autorizadas devem ser negadas.
 - RF-004 — O administrador deve cadastrar e manter perfis profissionais e áreas de atuação.
 - RF-005 — Usuário administrativo autorizado deve cadastrar clientes e manter sua situação.
 - RF-006 — O sistema deve criar, encerrar e consultar vínculos entre psicólogos e clientes, mantendo histórico.
@@ -165,10 +171,12 @@ IDs são uma proposta inicial; revisar e completar com critérios de aceite test
 - RF-010 — O psicólogo deve registrar a realização ou não realização do atendimento ligado ao agendamento, conforme regra acordada.
 - RF-011 — O sistema deve registrar eventos administrativos e de acesso relevantes para auditoria sem incluir segredos.
 - RF-012 — O sistema deve registrar preferências de espera, ofertar horários compatíveis e permitir confirmação por link de uso único.
+- RF-013 — O administrador autorizado deve consultar painel geral com resumo administrativo, sem conteúdo clínico; indicadores ficam sujeitos a validação.
+- RF-014 — O psicólogo com vínculo ativo ou administrador segundo regra fixa da aplicação pode consultar histórico mínimo de atendimentos; atendente não acessa.
 
 ### Não funcionais candidatos
 
-- RNF-001 — Segurança: controle de acesso por papel e contexto de vínculo, com negação por padrão.
+- RNF-001 — Segurança: controle de acesso por tipo fixo de conta e contexto de vínculo, com negação por padrão.
 - RNF-002 — Proteção de dados: exibir apenas dados necessários à função autorizada; credenciais nunca são recuperáveis em texto puro.
 - RNF-003 — Auditabilidade: ações críticas identificam ator, instante, ação, alvo e resultado, sem registrar credenciais ou conteúdo clínico desnecessário.
 - RNF-004 — Manutenibilidade: módulos e responsabilidades têm baixo acoplamento e rastreabilidade entre requisitos e modelos.
@@ -184,36 +192,42 @@ Os RNFs precisam de métricas/limiares acordados pelo grupo quando aplicável (p
 - RN-002 — Toda operação exige permissão compatível e, para dados de cliente, vínculo profissional ativo ou autorização administrativa explicitamente definida.
 - RN-003 — Nenhum perfil pode consultar senha em texto puro; armazenar somente verificador/hash apropriado.
 - RN-004 — Um psicólogo não pode ter dois agendamentos sobrepostos em sua agenda; definir também conflito por cliente e disponibilidade.
-- RN-005 — Agendamento só pode ser confirmado se estiver em estado elegível e não houver conflito.
+- RN-005 — Oferta da lista de espera revalida vaga e conflitos antes da confirmação.
 - RN-006 — Cancelamento, conclusão e bloqueio devem preservar histórico e ator responsável; não apagar evidência auditável.
 - RN-007 — Encerrar vínculo impede novo acesso profissional ao cliente conforme política definida, preservando histórico e auditoria.
 - RN-008 — Usar dados fictícios nos exemplos e demonstrações; dados reais de pacientes são proibidos.
 - RN-009 — Token de confirmação de oferta é imprevisível, armazenado apenas como hash, restrito a uma oferta, expirável, de uso único e invalidado após uso; nunca permite consultar cadastro, agenda ou histórico.
+- RN-010 — Agendamento só transita entre estados permitidos; cancelados/remarcados permanecem no histórico; remarcação mantém cliente e psicólogo, preserva o anterior como REMARCADO e cria novo registro ligado a ele.
+- RN-011 — Histórico mínimo só é consultado por psicólogo com vínculo ativo ou administrador conforme regra fixa; atendente não acessa.
+- RN-012 — Painel geral exibe resumo administrativo autorizado, sem conteúdo clínico; indicadores precisam de validação.
 
 Especificar exceções, limites e política de retenção antes de tratar essas regras como definitivas.
 
 ## Casos de uso para especificar
 
 1. UC-01 Autenticar usuário (ator: usuário; exceções: credencial inválida, conta bloqueada).
-2. UC-02 Gerenciar contas, papéis e permissões (administrador).
+2. UC-02 Gerenciar contas e atribuir um dos quatro cargos fixos (administrador).
 3. UC-03 Gerenciar perfil e área de atuação (psicólogo/administrador, conforme regra).
 4. UC-04 Cadastrar cliente (administrador ou atendente autorizado).
 5. UC-05 Manter vínculo profissional-cliente (administrador e/ou psicólogo autorizado).
 6. UC-06 Gerenciar disponibilidade (psicólogo).
 7. UC-07 Criar/confirmar/remarcar/cancelar agendamento (atores a definir).
 8. UC-08 Registrar resultado do atendimento (psicólogo vinculado).
-9. UC-09 Consultar auditoria (administrador com permissão específica).
+9. UC-09 Consultar auditoria (administrador, conforme regra fixa da aplicação).
 10. UC-10 Usar inovação escolhida.
+11. UC-11 Consultar painel geral administrativo.
+12. UC-12 Consultar histórico mínimo de atendimentos com controle por vínculo/regra administrativa.
+13. UC-13 Cliente consultar os próprios agendamentos.
 
 Cada especificação textual deve conter objetivo, atores, pré-condições, pós-condições, fluxo principal, alternativos e exceções. Produzir pelo menos três diagramas de sequência para casos críticos (sugestão: autenticação/autorização, agendamento sem conflito, encerramento do vínculo e acesso negado).
 
 ## Persistência conceitual inicial
 
-Tabelas candidatas: `usuario`, `papel`, `permissao`, `usuario_papel`, `papel_permissao`, `psicologo` (perfil associado a usuário), `area_atuacao`, `psicologo_area`, `cliente`, `vinculo_profissional`, `disponibilidade`, `agendamento`, `atendimento`, `entrada_lista_espera`, `oferta_horario`, `registro_auditoria`. `oferta_horario` guarda a oportunidade individual, seu estado, prazo e hash de token; esses dados não pertencem à entrada permanente da fila.
+Tabelas candidatas: `cargo` (quatro valores fixos), `usuario` (FK `cargo_id` obrigatória), `psicologo` e `cliente` (perfis associados a usuário), `area_atuacao`, `psicologo_area`, `vinculo_profissional`, `disponibilidade`, `agendamento` (inclui FK autorreferente opcional para remarcação), `atendimento`, `entrada_lista_espera`, `oferta_horario`, `registro_auditoria`. Não criar tabelas `permissao` ou `cargo_permissao`: autorização é lógica da aplicação, combinada a contexto/vínculo. `oferta_horario` guarda a oportunidade individual, seu estado, prazo e hash de token; esses dados não pertencem à entrada permanente da fila. Painel geral é consulta agregada sem tabela clínica própria.
 
 - PKs estáveis; FKs correspondem às multiplicidades UML.
 - Restrições `UNIQUE` para e-mail/login e identificador profissional no escopo correto; `NOT NULL` para campos essenciais.
-- Relações muitos-para-muitos têm tabelas associativas (`usuario_papel`, `papel_permissao`, `psicologo_area`).
+- Relações muitos-para-muitos configuráveis têm tabelas associativas (`psicologo_area`); cargo é referência fixa associada por FK direta, sem tabela de junção.
 - `vinculo_profissional` mantém datas/status e não é substituído por associação direta simples.
 - Preferir inativação/encerramento a exclusão física de registros com histórico; declarar política e exceções.
 - Dicionário precisa registrar tipo, nulabilidade, domínio, regra, origem e dado sensível para cada campo.
@@ -230,7 +244,7 @@ O dossiê deve prever todos estes itens, com fontes editáveis e exportações l
 - Requisitos RF/RNF, regras RN, histórias ou especificações equivalentes, critérios de aceite verificáveis.
 - Diagrama de contexto; casos de uso; especificações textuais dos casos.
 - Classes de domínio (atributos, operações, visibilidade, tipos, relações, multiplicidades); diagrama de objetos.
-- Sequência para pelo menos três casos críticos; comunicação; atividades; máquina de estados.
+- Sequência para pelo menos três casos críticos; incluir cadastro de cliente/conta e autenticação; comunicação; atividades; máquina de estados.
 - Pacotes, componentes/interfaces e implantação.
 - DER lógico, modelo relacional, dicionário de dados, mapeamento objeto-relacional, integridade e normalização.
 - Matriz de rastreabilidade entre problema, requisito, caso, classe, interação, persistência, qualidade e validação.
