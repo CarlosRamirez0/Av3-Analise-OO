@@ -4,3 +4,6 @@ Dossie-AV3/diagramas/*.png
 
 # Artefatos temporários do dossiê, em qualquer profundidade.
 Dossie-AV3/tmp/**
+!Dossie-AV3/tmp/**/
+!Dossie-AV3/tmp/**/*.md
+!Dossie-AV3/tmp/**/.gitkeep
