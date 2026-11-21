@@ -16,7 +16,7 @@
 | RN-008 | Dados demonstrativos são fictícios | Todos os exemplos e pitch |
 | RN-010 | Agendamento só transita entre estados permitidos; cancelados/remarcados permanecem no histórico; remarcação preserva cliente e psicólogo e cria novo registro ligado ao anterior como REMARCADO | UC-07, classe, sequência, estados e DER |
 | RN-011 | Histórico de atendimento só é consultado por psicólogo com vínculo ativo; administrador pode consultar segundo regra administrativa explícita; atendente não acessa | UC-12, autorização e auditoria |
-| RN-012 | Painel geral mostra apenas resumo administrativo autorizado; indicadores detalhados serão validados e conteúdo clínico é excluído | UC-11, RF-013 |
+| RN-012 | Painel geral é acessível ao administrador autorizado e mostra, em totais agregados, registros de agendamento com início marcado no período selecionado (independentemente do estado), atendimentos realizados ligados a esses registros e registros em estado CANCELADO no período; não identifica clientes nem exibe conteúdo clínico | UC-11, RF-013 |
 | RN-013 | Cliente autenticado consulta somente agendamentos associados ao próprio perfil; não consulta histórico mínimo de atendimento nem dados de outro cliente | UC-13, autorização por titularidade |
 
 ## Invariantes

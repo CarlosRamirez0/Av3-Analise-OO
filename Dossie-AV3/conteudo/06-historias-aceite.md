@@ -13,7 +13,7 @@
 | HU-05 | Como psicólogo, quero registrar realização do encontro | Estado mínimo e horários salvos sem campo de narrativa clínica |
 | HU-06 | Como atendente autorizado, quero registrar a preferência de horário informada pelo cliente | Vaga compatível cria oferta; o cliente com cargo CLIENTE pode aceitar/recusar aquela oferta pelo link restrito; nenhuma reserva ocorre antes do aceite explícito |
 | HU-07 | Como administrador, quero consultar ações relevantes | Evento mostra ator, instante, ação, alvo e resultado, sem credencial |
-| HU-08 | Como administrador, quero consultar o painel geral | Visão resumida respeita a regra fixa de acesso e não exibe conteúdo clínico; indicadores finais ficam sujeitos à validação |
+| HU-08 | Como administrador, quero consultar o painel geral | Vejo totais de registros de agendamento com início marcado no período, atendimentos realizados ligados a eles e registros cancelados no período; somente totais agregados, sem identificação de clientes ou conteúdo clínico |
 | HU-09 | Como ator autorizado, quero confirmar, cancelar ou remarcar agendamento | Estado elegível é validado; cancelamento/remarcação preserva o registro anterior e audita a ação |
 | HU-10 | Como psicólogo vinculado ou administrador autorizado, quero consultar histórico mínimo | Psicólogo vê apenas clientes com vínculo ativo; administrador segue regra administrativa explícita; atendente não tem acesso |
 | HU-11 | Como cliente, quero consultar meus agendamentos | Conta CLIENTE vê apenas reservas associadas ao próprio perfil; não altera dados nem acessa histórico de atendimento |

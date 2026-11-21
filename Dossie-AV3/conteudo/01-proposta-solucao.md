@@ -16,7 +16,7 @@ Não modelar prontuário, diagnóstico, notas de sessão ou documentos clínicos
 
 ## Atores e acesso
 
-Administrador gerencia contas, cadastros e auditoria e consulta o painel geral. Psicólogo acessa perfil, agenda e histórico mínimo de clientes com vínculo ativo. Atendente tem acesso restrito a cadastros e não acessa atendimento. Cliente tem conta e perfil próprios, criados por ator autorizado, e consulta somente seus agendamentos após autenticar. Cada Usuario referencia exatamente um Cargo (ADMINISTRADOR, PSICOLOGO, ATENDENTE ou CLIENTE); a aplicação define internamente as operações de cada cargo e verifica vínculo/contexto, sem cadastro Cargo-Permissao. Os indicadores do painel serão validados; não há conteúdo clínico. Serviço externo apenas envia avisos operacionais; ele não cria canal de conversa entre cliente e psicólogo.
+Administrador gerencia contas, cadastros e auditoria e consulta o painel geral. O painel apresenta a quantidade de agendamentos no período selecionado, os atendimentos realizados e os agendamentos cancelados em totais agregados, sem nomes, identificadores de clientes ou conteúdo clínico. Psicólogo acessa perfil, agenda e histórico mínimo de clientes com vínculo ativo. Atendente tem acesso restrito a cadastros e não acessa atendimento. Cliente tem conta e perfil próprios, criados por ator autorizado, e consulta somente seus agendamentos após autenticar. Cada Usuario referencia exatamente um Cargo (ADMINISTRADOR, PSICOLOGO, ATENDENTE ou CLIENTE); a aplicação define internamente as operações de cada cargo e verifica vínculo/contexto, sem cadastro Cargo-Permissao. Serviço externo apenas envia avisos operacionais; ele não cria canal de conversa entre cliente e psicólogo.
 
 ## Premissas centrais
 

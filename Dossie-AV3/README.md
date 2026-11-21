@@ -13,7 +13,7 @@ A organização mantém cadastros, permissões, atendimentos e agenda em ferrame
 
 ## Usuários e responsabilidades
 
-- **Administrador:** administra contas, profissionais, clientes e auditoria e consulta o painel geral. Os indicadores específicos serão validados; o painel não exibe conteúdo clínico.
+- **Administrador:** administra contas, profissionais, clientes e auditoria e consulta o painel geral. O painel apresenta, de forma agregada, a quantidade de agendamentos no período selecionado, os atendimentos realizados e os agendamentos cancelados; não exibe conteúdo clínico nem identificação de clientes.
 - **Psicólogo:** administra seu perfil e disponibilidade, consulta clientes com vínculo ativo e acompanha os próprios agendamentos.
 - **Atendente (opcional no enunciado, incluído nesta proposta):** realiza cadastros administrativos autorizados; não acessa conteúdo de atendimento.
 - **Cliente/paciente:** tem conta com cargo Cliente e perfil próprio, criados por administrador ou atendente autorizado; autocadastro não está no escopo. Só consegue entrar após a conta existir e estar ativa. A política segura de entrega/ativação da credencial inicial ainda precisa ser definida. Consulta somente seus agendamentos e pode responder a uma oferta da lista de espera por link de uso único, restrito àquela oferta; o link não dá acesso à conta, agenda geral ou histórico. Não há canal para iniciar contato ou trocar mensagens com o psicólogo pela PPI.
@@ -29,7 +29,7 @@ A organização mantém cadastros, permissões, atendimentos e agenda em ferrame
 6. Registrar somente o resultado operacional mínimo do atendimento (realizado ou não realizado) e seus horários; cancelamento é estado do agendamento. Não há prontuário, diagnóstico, nota de sessão ou documento clínico.
 7. Auditar alterações administrativas e operações de acesso sensíveis, minimizando os dados registrados.
 8. **Inovação escolhida:** lista de espera para encaixe em horários liberados. Preferências podem ser registradas por atendente autorizado. Quando surgir vaga compatível, o sistema sinaliza a oportunidade por notificação; a pessoa confirma por link de uso único. A confirmação revalida a vaga e exige ação humana; o sistema não confirma automaticamente consulta nem toma decisão clínica.
-9. Consultar painel geral administrativo, com indicadores agregados a definir e sem conteúdo clínico.
+9. Consultar painel geral administrativo com três totais agregados: quantidade de agendamentos no período selecionado, atendimentos realizados e agendamentos cancelados. A consulta não apresenta nomes, identificadores de clientes nem conteúdo clínico.
 10. Consultar histórico mínimo de atendimentos com vínculo ativo para psicólogo e conforme regra administrativa fixa para administrador; atendente não acessa.
 11. Permitir que cliente autenticado consulte somente os próprios agendamentos.
 
@@ -49,7 +49,7 @@ A organização mantém cadastros, permissões, atendimentos e agenda em ferrame
 - `VinculoProfissional` é entidade associativa temporal; encerra acesso profissional novo quando inativo, sem apagar histórico.
 - `Agendamento` e `Atendimento` são conceitos separados. Um agendamento pode originar no máximo um registro mínimo de atendimento. Atendimento sem agendamento fica fora do escopo inicial.
 - Agendamento segue estados AGENDADO, CONFIRMADO, CANCELADO ou REMARCADO. Remarcar encerra o original e cria novo registro ligado a ele; não sobrescreve histórico. Atendimento guarda apenas resultado operacional e horários.
-- Psicólogo consulta o histórico mínimo somente de clientes com vínculo ativo; administrador segue regra fixa e finalidade administrativa explícita. A definição dos indicadores do painel geral permanece pendente de validação.
+- Psicólogo consulta o histórico mínimo somente de clientes com vínculo ativo; administrador segue regra fixa e finalidade administrativa explícita. O painel administrativo mostra totais agregados de agendamentos no período selecionado, atendimentos realizados e agendamentos cancelados, sem identificar clientes nem exibir conteúdo clínico.
 - O horário é armazenado como instante com fuso/offset explícito e apresentado no fuso configurado da organização. A política de fuso precisa ser confirmada.
 - Sobreposição é proibida para o psicólogo e para o cliente. Regras de tolerância, duração, antecedência, remarcação e cancelamento são configuráveis após validação da organização.
 - A entrada da lista de espera registra preferência e situação. Cada oportunidade enviada é uma `OfertaHorario` separada, com profissional, intervalo, estado, validade e hash do token; a confirmação aceita ou encerra aquela oferta, não a conta do cliente.
@@ -70,7 +70,7 @@ A organização mantém cadastros, permissões, atendimentos e agenda em ferrame
 - **RN-009:** token de confirmação de oferta é imprevisível, armazenado somente como hash, restrito à oferta, expirável e de uso único; não autoriza consulta a cadastro, agenda ou histórico.
 - **RN-010:** agendamento só transita entre estados permitidos; cancelados e remarcados permanecem no histórico; remarcação mantém o mesmo cliente e psicólogo e cria novo registro ligado ao anterior.
 - **RN-011:** histórico de atendimento só é consultado por psicólogo com vínculo ativo ou administrador conforme regra administrativa explícita; atendente não acessa.
-- **RN-012:** painel geral contém resumo administrativo autorizado; indicadores serão validados e conteúdo clínico é excluído.
+- **RN-012:** painel geral é acessível apenas ao administrador autorizado e apresenta a quantidade de agendamentos no período selecionado, atendimentos realizados e agendamentos cancelados em totais agregados, sem identificar clientes nem exibir conteúdo clínico.
 - **RN-013:** cliente autenticado consulta somente agendamentos do próprio perfil; não consulta histórico de atendimento nem dados de outro cliente.
 
 Estas são decisões de modelagem propostas pelo grupo, pois o enunciado não detalha todos esses comportamentos. Validar com a equipe/docente e identificar no dossiê o que mudar.

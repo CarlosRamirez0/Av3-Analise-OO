@@ -18,7 +18,7 @@
 | RF-010 | Registrar resultado mínimo | Atendimento registra realizado/não realizado e horários, sem narrativa clínica |
 | RF-011 | Consultar auditoria | Administrador consulta eventos relevantes conforme regra fixa da aplicação |
 | RF-012 | Gerenciar lista de espera | Vaga compatível gera oferta; confirmação revalida conflito antes da reserva |
-| RF-013 | Consultar painel geral | Administrador autorizado consulta resumo administrativo; indicadores exatos serão validados e não incluem conteúdo clínico |
+| RF-013 | Consultar painel geral | Administrador autorizado consulta totais agregados de registros de agendamento com início marcado no período selecionado, atendimentos realizados ligados a esses registros e agendamentos cancelados nesse período; nenhum cliente é identificado e nenhum conteúdo clínico é exibido |
 | RF-014 | Consultar histórico mínimo de atendimentos | Psicólogo com vínculo ativo ou administrador segundo regra administrativa explícita consulta registros operacionais mínimos; atendente não acessa |
 | RF-015 | Consultar próprios agendamentos | Cliente autenticado consulta somente seus agendamentos; não altera estado nem vê dados de outros clientes |
 

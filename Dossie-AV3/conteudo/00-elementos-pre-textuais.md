@@ -64,7 +64,7 @@ análise orientada a objetos; modelagem; agenda; privacidade; lista de espera.
 | Agendamento | Reserva de intervalo para psicólogo e cliente. |
 | Atendimento | Registro mínimo de realização associado a um agendamento. |
 | Histórico mínimo de atendimento | Consulta a datas, situação e resultado operacional mínimo, protegida por vínculo profissional ou regra administrativa explícita. |
-| Painel geral | Visão agregada para administração, baseada em dados existentes e sem conteúdo clínico. |
+| Painel geral | Visão administrativa com totais agregados de agendamentos no período selecionado, atendimentos realizados e agendamentos cancelados; não identifica clientes nem exibe conteúdo clínico. |
 | Remarcação | Encerramento do agendamento anterior e criação de outro registro ligado a ele. |
 | Estado do agendamento | Situação do registro: AGENDADO, CONFIRMADO, CANCELADO ou REMARCADO. |
 | Lista de espera | Preferência por horário futuro liberado, sujeita à confirmação humana. |

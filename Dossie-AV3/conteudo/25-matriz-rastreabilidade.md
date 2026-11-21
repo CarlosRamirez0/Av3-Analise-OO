@@ -18,7 +18,7 @@
 | RF-010 | UC-08 | Atendimento | atendimento | RN-007; RNF-002 | TCF-010 |
 | RF-011 | UC-09 | RegistroAuditoria | registro_auditoria | RNF-003 | TCF-011 |
 | RF-012 | UC-10 | EntradaListaEspera, OfertaHorario; sequência 14, estado 19 | entrada_lista_espera, oferta_horario, agendamento | RN-005/009; HU-06 | TCF-012 |
-| RF-013 | UC-11 | Painel geral; autorização administrativa | Consulta agregada às entidades existentes; sem tabela clínica | RN-012; definição de indicadores pendente | TCF-013 |
+| RF-013 | UC-11 | Painel geral; autorização administrativa | Totais agregados por data/hora marcada de início: registros de agendamento, atendimentos realizados associados e agendamentos cancelados; sem identificação de clientes ou dados clínicos | RN-012; HU-08 | TCF-013 |
 | RF-014 | UC-12 | Atendimento; sequência/consulta autorizada | atendimento, agendamento, vinculo_profissional | RN-011; RNF-001/002 | TCF-014 |
 | RF-015 | UC-13 | Cliente, Agendamento; autorização por titularidade | cliente, agendamento | RN-013; HU-11 | TCF-015 |
 
@@ -52,7 +52,7 @@ Os cenários abaixo são roteiros previstos para inspeção do modelo e para tes
 | TCF-010 | Psicólogo vinculado registra resultado e horários; tentar incluir narrativa clínica ou ator sem vínculo. | Apenas dados operacionais mínimos são aceitos; conteúdo clínico e acesso não autorizado são recusados. |
 | TCF-011 | Administrador autorizado filtra auditoria; tentar consultar credenciais ou conteúdo clínico. | Apenas metadados necessários são retornados e a consulta sensível é auditada. |
 | TCF-012 | Criar preferência, ofertar horário, aceitar oferta válida, expirada e disputar duas confirmações. | Oferta válida revalida vaga e converte uma vez; expirada ou concorrente não cria duplicidade. |
-| TCF-013 | Administrador e atendente consultam painel com registros fictícios. | Apenas administrador autorizado vê indicadores agregados; conteúdo clínico não aparece. |
+| TCF-013 | Administrador seleciona um período e consulta o painel com registros fictícios. | Apenas administrador autorizado vê os totais de agendamentos com início marcado no período, atendimentos realizados associados e agendamentos cancelados; cliente não é identificado e conteúdo clínico não aparece. |
 | TCF-014 | Psicólogo com vínculo ativo, psicólogo sem vínculo, administrador conforme finalidade e atendente consultam histórico. | Acesso segue a regra administrativa e o vínculo; atendente e psicólogo sem vínculo são negados. |
 | TCF-015 | Cliente autenticado consulta agenda própria e solicita agenda de outro cliente. | Somente agendamentos próprios são exibidos; não há alteração de estado nem dados de terceiros. |
 | TCQ-001 | Aplicar a matriz de permissões a cada operação e contexto modelados. | Nenhuma operação protegida fica sem decisão explícita; caso não permitido é negado. |

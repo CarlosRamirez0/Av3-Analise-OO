@@ -135,12 +135,12 @@
 
 | Elemento | Especificação |
 |---|---|
-| Objetivo | Apresentar visão resumida dos indicadores administrativos. |
+| Objetivo | Apresentar totais administrativos agregados de agenda e realização de atendimentos. |
 | Ator | Administrador. |
 | Pré-condições | Sessão ativa e tipo de conta autorizado pela regra fixa do painel. |
 | Pós-condições | Visão resumida apresentada sem alteração de registros. |
-| Fluxo principal | Solicitar painel; validar tipo e escopo; reunir indicadores administrativos dos módulos existentes; exibir dados agregados mínimos. |
-| Regras | Lista e definição dos indicadores serão validadas pelo grupo/organização. Nenhuma informação clínica ou segredo é exibido. |
+| Fluxo principal | Administrador seleciona o período; sistema valida tipo e escopo de acesso; calcula e exibe três totais agregados: registros de agendamento com início marcado no período, independentemente do estado; atendimentos com resultado REALIZADO associados a esses agendamentos; e agendamentos em estado CANCELADO cujo início marcado está no período. |
+| Regras | O período é aplicado à data/hora marcada para início do agendamento, inclusive para atendimentos realizados e agendamentos cancelados. Cancelamento é estado do agendamento, não resultado do atendimento. Não exibe nomes, identificadores de clientes ou conteúdo clínico. |
 | Exceções | Acesso negado; indisponibilidade parcial. |
 
 ## UC-12 — Consultar histórico mínimo de atendimentos

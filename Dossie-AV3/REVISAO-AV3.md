@@ -24,7 +24,7 @@ Os principais artefatos de modelagem estão presentes e descrevem a PPI de forma
 | Relatório de participação | Pendente da equipe | O relatório está anexado ao PDF, mas nomes nas linhas, funções, atividades, contribuição, datas e evidências devem refletir a participação real. |
 | Autoavaliação do processo | Pendente da equipe | Planejamento, configuração, validação e melhoria ainda têm estados a preencher/comprovar com evidências, responsáveis e datas reais. |
 | Vídeo-pitch | Pendente da equipe | Não há arquivo de vídeo no repositório. A equipe precisa gravar com pelo menos dois alunos, substituir os placeholders e alinhar a fala à versão final. |
-| Validação das premissas operacionais | Pendente da equipe/organização | Fuso, duração/tolerância, cancelamento, retenção, canal/prazo da oferta, indicadores do painel e metas quantitativas de qualidade não foram fornecidos pela situação-problema. |
+| Validação das premissas operacionais | Pendente da equipe/organização | Fuso, duração/tolerância, cancelamento, retenção, canal/prazo da oferta e metas quantitativas de qualidade não foram fornecidos pela situação-problema. O painel foi especificado com totais agregados de agenda e atendimentos. |
 
 ## Correções documentais aplicadas nesta revisão
 
