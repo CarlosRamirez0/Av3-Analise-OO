@@ -28,6 +28,32 @@ TOPIC_DIRS = {
     '29-': '05-Qualidade-e-processo',
 }
 SRC = ROOT / 'fontes' / 'diagramas'
+
+class CroppedDiagram(Image):
+    """Show an overlapping horizontal slice of a wide deployment diagram."""
+    def __init__(self, filename, left, right, width=690):
+        from PIL import Image as PILImage
+        with PILImage.open(filename) as source:
+            source_width, source_height = source.size
+        self.slice_left = left
+        self.slice_right = right
+        self.source_width = source_width
+        scale = width / (source_width * (right - left))
+        self.full_width = source_width * scale
+        height = source_height * scale
+        super().__init__(str(filename), width=width, height=height)
+
+    def draw(self):
+        canvas = self.canv
+        canvas.saveState()
+        canvas.rect(0, 0, self.drawWidth, self.drawHeight, stroke=0, fill=0)
+        clip = canvas.beginPath()
+        clip.rect(0, 0, self.drawWidth, self.drawHeight)
+        canvas.clipPath(clip, stroke=0, fill=0)
+        x_offset = self.slice_left * self.full_width
+        canvas.drawImage(self.filename, -x_offset, 0, width=self.full_width,
+                         height=self.drawHeight, preserveAspectRatio=False, mask='auto')
+        canvas.restoreState()
 SRC.mkdir(parents=True, exist_ok=True)
 SELECTED_TOPIC = os.environ.get('DOSSIE_TOPIC')
 SELECTED_PDFS = {name.strip() for name in os.environ.get('DOSSIE_ONLY', '').split(',') if name.strip()}
@@ -172,7 +198,11 @@ def diagram(kind):
             png_path=SRC/(dot_path.stem+'.png')
             subprocess.run([str(node),str(renderer),str(dot_path),str(png_path),'dot'],check=True)
             if kind == 'deployment':
-                images.append(Image(str(png_path),width=690,height=350,kind='proportional'))
+                images.extend([
+                    CroppedDiagram(png_path, 0.00, 0.55),
+                    CroppedDiagram(png_path, 0.28, 0.72),
+                    CroppedDiagram(png_path, 0.55, 1.00),
+                ])
             else:
                 images.append(Image(str(png_path),width=440,height=510,kind='proportional'))
         return images if len(images)>1 else images[0]
@@ -429,15 +459,19 @@ def make_pdf(filename, title, subtitle, sections, diag=None, landscape_page=Fals
             '09-diagrama-casos-uso.pdf':['Administrador','Psicólogo','Atendente','Cliente','Serviço de notificação'],
             '10-diagrama-classes.pdf':['Visão 1 — Identidade e papéis','Visão 2 — Perfis, vínculos e auditoria','Visão 3 — Agenda e atendimento','Visão 4 — Lista de espera e oferta'],
             '19-maquina-estados.pdf':['Ciclo de vida do agendamento','Ciclo de vida da oferta de horário'],
+            '22-diagrama-implantacao.pdf':['Acesso à aplicação','Serviços e persistência','Dados e integração externa'],
             '23-der-logico.pdf':['Visão 1 — Usuários e autorização','Visão 2 — Perfis e vínculos','Visão 3 — Agenda e atendimento','Visão 4 — Lista e ofertas','Visão 5 — Conversão da oferta','Visão 6 — Auditoria'],
         }.get(filename,[])
-        story=[Spacer(1,2*mm),para('AV3 · DOSSIÊ DE MODELAGEM','SmallX'),para(escape(title),'CoverTitle'),para(escape(subtitle),'SubTitleX'),Spacer(1,4*mm)]
+        story=[] if filename == '22-diagrama-implantacao.pdf' else [Spacer(1,2*mm),para('AV3 · DOSSIÊ DE MODELAGEM','SmallX'),para(escape(title),'CoverTitle'),para(escape(subtitle),'SubTitleX'),Spacer(1,4*mm)]
         for index, figure in enumerate(diagram_pages):
             if index:
                 story.append(PageBreak())
-                story += [Spacer(1,2*mm),para('AV3 · DOSSIÊ DE MODELAGEM','SmallX'),para(escape(title),'CoverTitle'),para(escape(subtitle),'SubTitleX'),Spacer(1,2*mm)]
+                if filename == '22-diagrama-implantacao.pdf':
+                    story.append(Spacer(1,4*mm))
+                else:
+                    story += [Spacer(1,2*mm),para('AV3 · DOSSIÊ DE MODELAGEM','SmallX'),para(escape(title),'CoverTitle'),para(escape(subtitle),'SubTitleX'),Spacer(1,2*mm)]
             if index < len(view_titles):
-                story.append(para(escape(view_titles[index]),'H2X'))
+                story.append(para(escape(view_titles[index]),'CoverTitle' if filename == '22-diagrama-implantacao.pdf' else 'H2X'))
             story.append(figure)
         story.append(PageBreak())
     else:
