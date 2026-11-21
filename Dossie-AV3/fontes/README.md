@@ -14,7 +14,7 @@ python Dossie-AV3/fontes/montar_dossie.py
 
 Para regenerar um PDF temático, use o comando `gerar_dossie.py --topic ... --only ...` descrito abaixo e, quando a mudança precisar constar no arquivo compilado, execute também `montar_dossie.py`.
 
-Execute os comandos a partir da raiz do projeto (`D:\Arquivos\GitHub\Av3-Analise-OO`) ou informe o caminho completo do script. Os PDFs individuais são gravados diretamente na pasta temática correspondente dentro de `Dossie-AV3/PDFs/`.
+Execute os comandos a partir da raiz do projeto  ou informe o caminho completo do script. Os PDFs individuais são gravados diretamente na pasta temática correspondente dentro de `Dossie-AV3/PDFs/`.
 
 ## Gerar todos os tópicos e o dossiê completo
 
