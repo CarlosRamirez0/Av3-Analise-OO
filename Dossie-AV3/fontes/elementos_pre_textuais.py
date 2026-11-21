@@ -82,7 +82,6 @@ def gerar(destino: Path, sumario: list[tuple[str, int]]) -> bytes:
 
     story = [
         Spacer(1, 25 * mm),
-        Paragraph("FOLHA DE ROSTO (CONTRACAPA)", heading),
         Paragraph(title_page["Instituição"], heading),
         Paragraph(title_page["Curso / unidade curricular"], centered),
         Spacer(1, 30 * mm),
