@@ -30,9 +30,7 @@
 
 ## Resumo
 
-Este dossiê apresenta a modelagem de uma plataforma para apoiar a administração de contas, perfis profissionais, clientes, vínculos, disponibilidade, agendamentos e registros operacionais mínimos de atendimento. A proposta integra requisitos, regras de negócio, casos de uso, modelos UML, arquitetura, persistência e critérios de qualidade, mantendo rastreabilidade entre as decisões.
-
-A inovação modelada é uma lista de espera para horários liberados, com ofertas individuais e confirmação humana por link restrito, expirável e de uso único. O escopo exclui prontuário, diagnóstico e conteúdo clínico. Trata-se de uma especificação conceitual para orientar implementação futura; não representa software implantado.
+Este dossiê apresenta a análise e a modelagem orientada a objetos da Plataforma Psicologia Integrada (PPI), proposta para organizar contas, cadastros, vínculos profissionais, disponibilidade, agendamentos e registros operacionais em uma organização que reúne psicólogos de diferentes áreas. A modelagem estabelece quatro cargos fixos — administrador, psicólogo, atendente e cliente — e define controles de acesso por cargo, contexto e vínculo ativo. Inclui cadastro administrativo de clientes, gestão do ciclo dos agendamentos, registro mínimo de atendimento e um painel administrativo com totais agregados de agendamentos por período, atendimentos realizados e agendamentos cancelados. Como inovação, propõe uma lista de espera que oferece horários liberados ao cliente por um link individual, temporário e de uso único, com confirmação humana e revalidação da disponibilidade. Requisitos, regras, casos de uso, diagramas UML, modelo de persistência, rastreabilidade e critérios de qualidade compõem a especificação. O trabalho é conceitual, orienta uma implementação futura e não inclui prontuário, diagnóstico ou conteúdo clínico.
 
 ## Palavras-chave
 
