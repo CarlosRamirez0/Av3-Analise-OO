@@ -1,14 +1,14 @@
 # Relatório de participação e roteiro do pitch
 
-> Campos do grupo para completar antes da entrega
+> Participação informada pelo grupo; vídeo-pitch a anexar ao pacote final
 
 ## Relatório de participação — obrigatório
 
-| Integrante | Função acordada | Atividades realizadas | Artefatos/contribuição | Evidência/versão |
+| Integrante | Função acordada | Atuação no projeto | Artefatos/contribuição | Evidência/versão |
 | --- | --- | --- | --- | --- |
-| Carlos Ramirez Copque da Silva | A informar pela equipe | A informar pela equipe | A informar pela equipe | A informar pela equipe |
-| Kauan Mendonça Cunha | A informar pela equipe | A informar pela equipe | A informar pela equipe | A informar pela equipe |
-| Leonardo Severo Ramos de Almeida | A informar pela equipe | A informar pela equipe | A informar pela equipe | A informar pela equipe |
+| Carlos Ramirez Copque da Silva | Versionamento e documentação do trabalho | Participou da leitura, revisão e avaliação das tabelas e diagramas; ficou responsável pelo versionamento e documentação do trabalho. | Versionamento do repositório e documentação do dossiê. | Histórico de versões do repositório e documentos do dossiê. |
+| Kauan Mendonça Cunha | Criação do roteiro e produção do vídeo-pitch, em conjunto com Leonardo | Participou da leitura, revisão e avaliação das tabelas e diagramas; compartilhou com Leonardo a responsabilidade pelo roteiro e pela produção do vídeo-pitch. | Responsabilidade conjunta pelo roteiro e pela produção audiovisual. | ROTEIRO-VIDEO-PITCH.txt; arquivo do vídeo-pitch a anexar ao pacote final. |
+| Leonardo Severo Ramos de Almeida | Criação do roteiro e produção do vídeo-pitch, em conjunto com Kauan | Participou da leitura, revisão e avaliação das tabelas e diagramas; compartilhou com Kauan a responsabilidade pelo roteiro e pela produção do vídeo-pitch. | Responsabilidade conjunta pelo roteiro e pela produção audiovisual. | ROTEIRO-VIDEO-PITCH.txt; arquivo do vídeo-pitch a anexar ao pacote final. |
 
 ## Roteiro do vídeo-pitch
 
@@ -32,4 +32,4 @@
 
 ## Limite desta versão
 
-Nomes, distribuição real de tarefas, evidências de processo, datas e gravação não foram fornecidos; por isso o PDF contém campos para preenchimento, não declarações inventadas.
+As funções e atuações descritas foram informadas pelo grupo. O arquivo do vídeo-pitch deve ser anexado ao pacote final; datas e eventuais referências específicas de versão podem ser acrescentadas pela equipe junto às evidências.
