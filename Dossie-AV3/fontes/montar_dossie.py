@@ -140,9 +140,9 @@ SECTIONS = [
     ]),
     ("Autoavaliação do processo e melhorias", ["27-processo-ciclo-vida.pdf"]),
 ]
-# O relatório de participação integra o pacote único do dossiê como anexo.
-# O roteiro do pitch permanece em arquivo de apoio à gravação.
-ANNEXES = ["28-relatorio-equipe-pitch.pdf", "29-dificuldade-e-decisoes.pdf"]
+# Somente o relatório de participação integra o dossiê como anexo.
+# O roteiro do pitch é um PDF de apoio separado.
+ANNEXES = ["28-relatorio-equipe.pdf", "29-dificuldade-e-decisoes.pdf"]
 
 
 def locate_pdf(filename: str) -> Path:
@@ -194,7 +194,7 @@ def main() -> None:
         closing_pages = len(PdfReader(BytesIO(make_closing())).pages)
         toc_rows.append(("Conclusão, limitações e referências", next_printed_page))
         next_printed_page += closing_pages
-        report_pages = len(PdfReader(str(locate_pdf("28-relatorio-equipe-pitch.pdf"))).pages)
+        report_pages = len(PdfReader(str(locate_pdf("28-relatorio-equipe.pdf"))).pages)
         toc_rows.append(("Anexo — relatório de participação", next_printed_page))
         next_printed_page += report_pages
         toc_rows.append(("Anexo — dificuldade, riscos e decisões", next_printed_page))

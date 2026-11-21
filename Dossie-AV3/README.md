@@ -101,15 +101,17 @@ Cada artefato obrigatório ou grupo documental explicitamente ligado no enunciad
 ### Índice dos PDFs
 
 - `PDFs/00-Elementos-pre-textuais/00-elementos-pre-textuais.pdf` — capa, folha de rosto (contracapa), resumo, sumário e glossário técnico em arquivo independente; o glossário abrange domínio/requisitos, UML/arquitetura, persistência e segurança/qualidade/normas.
-- `PDFs/Dossie-AV3-completo.pdf` — versão compilada com os elementos pré-textuais acima no início, seguida dos tópicos na ordem da seção 16 do enunciado e dos anexos de relatório de participação e decisões/dificuldades. Para remontar após atualizar os PDFs individuais, executar `python Dossie-AV3/fontes/montar_dossie.py` a partir da raiz do projeto.
+- `PDFs/Dossie-AV3-completo.pdf` — versão compilada com os elementos pré-textuais acima no início, seguida dos tópicos na ordem da seção 16 do enunciado e dos anexos de relatório de participação e decisões/dificuldades. O PDF separado do roteiro do pitch não integra o dossiê compilado. Para remontar após atualizar os PDFs individuais, executar `python Dossie-AV3/fontes/montar_dossie.py` a partir da raiz do projeto.
 
 - `01-proposta-solucao.pdf` — solução definida.
 - `02-visao-escopo.pdf`, `03-glossario-atores.pdf` — visão, stakeholders e atores. O glossário aparece nos elementos pré-textuais.
 - `04-requisitos.pdf`, `05-regras-negocio.pdf`, `06-historias-aceite.pdf`, `07-especificacoes-casos-uso.pdf` — requisitos, regras, histórias e especificações.
 - `08-diagrama-contexto.pdf` até `23-der-logico.pdf` — um PDF por diagrama; as sequências 12 a 16 cobrem autenticação, agendamento, lista de espera, cadastro de cliente e gerenciamento de contas, cada uma em documento próprio.
 - `24-dicionario-mapeamento.pdf`, `25-matriz-rastreabilidade.pdf`, `26-qualidade-normas.pdf`, `27-processo-ciclo-vida.pdf` — persistência, rastreabilidade, qualidade, normas e processo.
-- `28-relatorio-equipe-pitch.pdf`, `29-dificuldade-e-decisoes.pdf` — campos do relatório da equipe, roteiro de pitch e discussão crítica.
-- `ROTEIRO-VIDEO-PITCH.txt` — roteiro falado para duas pessoas, com indicações de tela e checklist de gravação; preencher nomes e identificação da equipe antes de gravar.
+- `28-relatorio-equipe.pdf` — relatório de participação da equipe; incluído como anexo no dossiê compilado.
+- `29-dificuldade-e-decisoes.pdf` — discussão crítica, riscos e decisões.
+- `30-roteiro-video-pitch.pdf` — divisão sugerida da apresentação e checklist de gravação, em PDF separado e fora do dossiê compilado.
+- `ROTEIRO-VIDEO-PITCH.txt` — roteiro falado detalhado de apoio à gravação; preencher nomes e identificação da equipe antes de gravar.
 
 ## Padrão gráfico
 

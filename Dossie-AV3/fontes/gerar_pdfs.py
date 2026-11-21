@@ -25,6 +25,7 @@ TOPIC_DIRS = {
     '24-': '04-Persistencia',
     **{f'{number:02d}-': '05-Qualidade-e-processo' for number in range(25, 28)},
     '28-': '06-Entrega',
+    '30-': '06-Entrega',
     '29-': '05-Qualidade-e-processo',
 }
 SRC = ROOT / 'fontes' / 'diagramas'
@@ -551,7 +552,9 @@ add_from_source('26-qualidade-normas.pdf')
 
 add_from_source('27-processo-ciclo-vida.pdf')
 
-add_from_source('28-relatorio-equipe-pitch.pdf')
+add_from_source('28-relatorio-equipe.pdf')
+
+add_from_source('30-roteiro-video-pitch.pdf')
 
 add_from_source('29-dificuldade-e-decisoes.pdf')
 
