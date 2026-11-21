@@ -22,7 +22,7 @@
 
 ## Dicionário de dados — identidade e vínculos
 
-Origem indica o papel ou processo que fornece o valor; sensibilidade é uma classificação operacional proposta para orientar minimização e acesso, não uma categorização jurídica. Os canais e políticas de retenção ainda precisam ser validados.
+Origem indica o papel ou processo que fornece o valor; sensibilidade é uma classificação operacional proposta para orientar minimização e acesso, não uma categorização jurídica. O enunciado não define canais de contato nem políticas de retenção.
 
 | Tabela.campo | Tipo lógico | Obrigatório | Regra / observação | Origem / sensibilidade |
 | --- | --- | --- | --- |
@@ -75,7 +75,7 @@ Origem indica o papel ou processo que fornece o valor; sensibilidade é uma clas
 
 ## Domínios e nulabilidade
 
-UUID para identificadores; timestamps com fuso definido; status como domínio enumerado controlado; hashes como valor não retornável. Fim do vínculo nulo enquanto ativo. Campo clínico livre é deliberadamente ausente. Os campos cadastrais mínimos de contato e retenção devem ser aprovados pelo grupo; isso não implica um canal de mensagens entre cliente e psicólogo, que não está no escopo atual.
+UUID para identificadores; timestamps com fuso definido; status como domínio enumerado controlado; hashes como valor não retornável. Fim do vínculo nulo enquanto ativo. Campo clínico livre é deliberadamente ausente. Os campos cadastrais mínimos de contato e a política de retenção não estão definidos no enunciado; isso não implica um canal de mensagens entre cliente e psicólogo, que não está no escopo atual.
 
 ## Integridade e normalização
 

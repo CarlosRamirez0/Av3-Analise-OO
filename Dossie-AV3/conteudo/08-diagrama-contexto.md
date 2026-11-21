@@ -8,7 +8,7 @@ O retângulo central é a fronteira da PPI; as caixas ao redor representam pesso
 
 ## Decisão
 
-Atendente e notificação são opções tornadas explícitas nesta proposta. O cliente não tem canal direto com o psicólogo pela PPI; o link é exclusivo à resposta da oferta. O contexto deve ser revisto se o grupo aprovar portal ou comunicação direta em versão futura.
+Atendente e notificação são opções tornadas explícitas nesta proposta. O cliente não tem canal direto com o psicólogo pela PPI; o link é exclusivo à resposta da oferta. Portal ou comunicação direta não fazem parte do escopo modelado e dependeriam de decisão em uma versão futura.
 
 ## Rastreabilidade
 

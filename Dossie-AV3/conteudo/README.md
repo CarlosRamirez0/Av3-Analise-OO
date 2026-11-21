@@ -37,5 +37,5 @@ Edite os arquivos Markdown desta pasta. O gerador usa estes arquivos para compor
 - [26-qualidade-normas — Plano de qualidade e aplicação das referências](26-qualidade-normas.md)
 - [27-processo-ciclo-vida — Processo, ciclo de vida e autoavaliação](27-processo-ciclo-vida.md)
 - [28-relatorio-equipe — Relatório de participação](28-relatorio-equipe.md)
-- [30-roteiro-video-pitch — Roteiro e checklist do vídeo-pitch](30-roteiro-video-pitch.md)
+- [30-roteiro-video-pitch — Divisão das falas do vídeo-pitch](30-roteiro-video-pitch.md)
 - [29-dificuldade-e-decisoes — Discussão de dificuldade, riscos e decisões](29-dificuldade-e-decisoes.md)

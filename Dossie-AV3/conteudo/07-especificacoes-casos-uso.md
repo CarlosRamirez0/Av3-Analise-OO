@@ -38,7 +38,7 @@
 | Fluxo principal | Consultar perfil; editar dados profissionais; associar áreas existentes; validar registro e duplicidade; salvar e auditar. |
 | Alternativas | Remover área que não está mais ativa. |
 | Exceções | Registro inválido/duplicado; tentativa de editar perfil alheio sem permissão; dado obrigatório ausente. |
-| Regra/parâmetro pendente | Confirmar política de formato e validação do registro profissional. |
+| Regra ou premissa em aberto | O enunciado não especifica o formato nem o procedimento de validação do registro profissional. |
 
 ## UC-04 — Cadastrar cliente
 
@@ -78,7 +78,7 @@
 | Fluxo principal | Informar início/fim; validar fuso, ordem, sobreposição com disponibilidade própria e agendamentos; salvar; auditar. |
 | Alternativas | Editar ou retirar intervalo sem reservas incompatíveis. |
 | Exceções | Fim anterior ao início; conflito com reserva existente; perfil inativo. |
-| Regra/parâmetro pendente | Política de antecedência e duração é parâmetro pendente. |
+| Regra ou premissa em aberto | O enunciado não especifica antecedência nem duração padrão para os horários. |
 
 ## UC-07 — Gerenciar agendamento
 
@@ -93,7 +93,7 @@
 | Fluxo principal — cancelar | Validar estado elegível; guardar instante, ator e motivo administrativo mínimo; transitar a CANCELADO; auditar e solicitar aviso. |
 | Fluxo principal — remarcar | Preservar cliente e psicólogo; validar novo intervalo e conflitos; encerrar registro anterior como REMARCADO; criar novo agendamento ligado ao anterior, sem sobrescrevê-lo. |
 | Exceções | Acesso negado; vínculo encerrado; estado incompatível; intervalo inválido; conflito; falha de persistência. Falha de notificação não reverte mudança persistida. |
-| Regras/parâmetros pendentes | Duração, antecedência e política detalhada de cancelamento/remarcação dependem de validação. |
+| Regras ou premissas em aberto | O enunciado não especifica duração, antecedência nem políticas detalhadas de cancelamento e remarcação; o modelo trata esses valores como configuráveis. |
 
 ## UC-08 — Registrar resultado mínimo
 

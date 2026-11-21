@@ -30,9 +30,9 @@
 - uma oferta expirada/cancelada não pode originar agendamento.
 - atendimento liga-se a no máximo um agendamento; não existe atendimento independente nesta versão.
 
-## Pontos para validação
+## Parâmetros operacionais não definidos
 
-Definir duração padrão, tolerância entre sessões, antecedência, política de cancelamento, fuso organizacional, múltiplos vínculos simultâneos e prazo da oferta. São parâmetros de negócio pendentes; os diagramas os tratam como configuráveis, não como valores assumidos.
+O enunciado não estabelece duração padrão, tolerância entre sessões, antecedência, política de cancelamento, fuso organizacional, múltiplos vínculos simultâneos ou prazo da oferta. O modelo trata esses parâmetros como configuráveis e não presume valores.
 
 ## RN-009 — Token de confirmação
 

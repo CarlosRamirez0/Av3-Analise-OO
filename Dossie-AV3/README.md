@@ -110,8 +110,8 @@ Cada artefato obrigatório ou grupo documental explicitamente ligado no enunciad
 - `24-dicionario-mapeamento.pdf`, `25-matriz-rastreabilidade.pdf`, `26-qualidade-normas.pdf`, `27-processo-ciclo-vida.pdf` — persistência, rastreabilidade, qualidade, normas e processo.
 - `28-relatorio-equipe.pdf` — relatório de participação da equipe; incluído como anexo no dossiê compilado.
 - `29-dificuldade-e-decisoes.pdf` — discussão crítica, riscos e decisões.
-- `30-roteiro-video-pitch.pdf` — divisão sugerida da apresentação e checklist de gravação, em PDF separado e fora do dossiê compilado.
-- `ROTEIRO-VIDEO-PITCH.txt` — roteiro falado detalhado de apoio à gravação; preencher nomes e identificação da equipe antes de gravar.
+- `30-roteiro-video-pitch.pdf` — divisão das falas da apresentação, em PDF separado e fora do dossiê compilado.
+- `ROTEIRO-VIDEO-PITCH.txt` — roteiro falado detalhado da apresentação.
 
 ## Padrão gráfico
 

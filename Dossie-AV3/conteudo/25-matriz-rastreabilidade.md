@@ -43,7 +43,7 @@ Os cenários abaixo são roteiros previstos para inspeção do modelo e para tes
 | TCF-001 | Conta ativa tenta entrar com credencial válida; repetir com credencial inválida e conta bloqueada. | Apenas a tentativa válida cria sessão; as recusas são genéricas e auditadas, sem revelar segredo. |
 | TCF-002 | Administrador autorizado cria/edita/bloqueia conta; repetir ação com perfil sem autorização e com email duplicado. | Operação válida persiste e audita; tentativas inválidas são negadas sem alteração indevida. |
 | TCF-003 | Percorrer operações de cada cargo com e sem vínculo/contexto exigido. | Cada operação permitida respeita cargo/contexto; acesso sem autorização é negado por padrão. |
-| TCF-004 | Administrador atualiza perfil, associa área configurada e submete registro inválido ou duplicado. | Dados válidos são associados; registro inválido/duplicado é recusado conforme a política a confirmar. |
+| TCF-004 | Administrador atualiza perfil, associa área configurada e submete registro inválido ou duplicado. | Dados válidos são associados; registro inválido/duplicado é recusado conforme política de validação ainda não especificada. |
 | TCF-005 | Atendente autorizado cadastra conta e perfil CLIENTE; tentar obter a credencial em texto puro. | Conta e perfil ficam ligados e auditados; segredo não é exibido nem registrado em claro. |
 | TCF-006 | Criar vínculo, consultar com ele ativo, encerrá-lo e tentar novo acesso profissional. | Histórico do vínculo permanece; novo acesso profissional após encerramento é negado. |
 | TCF-007 | Registrar intervalo válido, sobreposto e com fim anterior ao início. | Intervalo válido é aceito; intervalos inválidos/conflitantes são recusados sem reserva. |
@@ -74,8 +74,8 @@ Os cenários abaixo são roteiros previstos para inspeção do modelo e para tes
 
 ## Controle de consistência
 
-Regras RN-001 a RN-013 são ligadas aos fluxos de autenticação, autorização, conflito, auditoria, token, ciclo de vida do agendamento, painel, consulta do histórico e autosserviço do cliente. Para a revisão final, conferir cada linha contra os respectivos modelos, registrar responsável, data e versão, e não deixar requisito, ator, classe, tabela ou critério significativo órfão.
+Regras RN-001 a RN-013 estão ligadas aos fluxos de autenticação, autorização, conflito, auditoria, token, ciclo de vida do agendamento, painel, consulta do histórico e autosserviço do cliente. A matriz apresenta os vínculos entre requisitos, atores, classes, tabelas, critérios de aceite e cenários conceituais.
 
 ## Limite deliberado do escopo
 
-A orientação não exige nem especifica contato ou troca de mensagens entre cliente e psicólogo pela plataforma. Por isso, não há RF, caso de uso, componente ou tabela de chat/mensageria. Cliente possui conta e perfil; o link da lista de espera continua restrito a aceitar/recusar uma oferta de horário, e as demais funções autenticadas de autosserviço ainda precisam ser definidas pelo grupo.
+A orientação não exige nem especifica contato ou troca de mensagens entre cliente e psicólogo pela plataforma. Por isso, não há RF, caso de uso, componente ou tabela de chat/mensageria. Cliente possui conta e perfil; o link da lista de espera continua restrito a aceitar/recusar uma oferta de horário, e outras funções autenticadas de autosserviço não fazem parte do escopo modelado.

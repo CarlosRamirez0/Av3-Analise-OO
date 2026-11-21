@@ -20,7 +20,7 @@ Administrador gerencia contas, cadastros e auditoria e consulta o painel geral. 
 
 ## Premissas centrais
 
-Cada conta referencia exatamente um Cargo fixo: Administrador, Psicólogo, Atendente ou Cliente. Cargo fica em entidade própria de referência; não existe associação com permissões. Psicólogo e Cliente têm perfis vinculados à conta. As regras de autorização ficam na lógica da aplicação e consideram cargo, operação, titularidade e vínculo profissional ativo. VinculoProfissional é temporal e preserva histórico. Agendamento e Atendimento são entidades distintas. Remarcação encerra o agendamento anterior e cria novo registro ligado a ele; confirmação, cancelamento e estados são modelados separadamente do resultado do atendimento. Sobreposição para psicólogo e cliente é proibida. Horário/fuso, política detalhada de cancelamento, retenção e duração precisam ser confirmados pelo grupo.
+Cada conta referencia exatamente um Cargo fixo: Administrador, Psicólogo, Atendente ou Cliente. Cargo fica em entidade própria de referência; não existe associação com permissões. Psicólogo e Cliente têm perfis vinculados à conta. As regras de autorização ficam na lógica da aplicação e consideram cargo, operação, titularidade e vínculo profissional ativo. VinculoProfissional é temporal e preserva histórico. Agendamento e Atendimento são entidades distintas. Remarcação encerra o agendamento anterior e cria novo registro ligado a ele; confirmação, cancelamento e estados são modelados separadamente do resultado do atendimento. Sobreposição para psicólogo e cliente é proibida. O enunciado não define horário/fuso, política detalhada de cancelamento, retenção ou duração; esses parâmetros permanecem em aberto para uma implementação futura.
 
 ## Por que esta solução
 
