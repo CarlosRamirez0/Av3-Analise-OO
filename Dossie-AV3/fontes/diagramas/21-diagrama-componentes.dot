@@ -15,7 +15,7 @@ digraph Componentes {
   IConsulta [shape=ellipse, style="", label="IConsulta"];
   IRepositorio [shape=ellipse, style="", label="IRepositorio"];
   IAuditoria [shape=ellipse, style="", label="IAuditoria"];
-  IEvento [shape=ellipse, style="", label="IEvento"];
+  IEvento [shape=ellipse, style="", label="IEvento\npublicar(evento): ResultadoEnvio"];
   {rank=same; Portal; API;}
   {rank=same; Acesso; Agenda; Consultas;}
   {rank=same; IRepositorio; IAuditoria; IEvento;}

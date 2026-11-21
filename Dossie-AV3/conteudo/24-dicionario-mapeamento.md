@@ -22,54 +22,56 @@
 
 ## Dicionário de dados — identidade e vínculos
 
-| Tabela.campo | Tipo lógico | Obrigatório | Regra / observação |
+Origem indica o papel ou processo que fornece o valor; sensibilidade é uma classificação operacional proposta para orientar minimização e acesso, não uma categorização jurídica. Os canais e políticas de retenção ainda precisam ser validados.
+
+| Tabela.campo | Tipo lógico | Obrigatório | Regra / observação | Origem / sensibilidade |
 | --- | --- | --- | --- |
-| usuario.usuario_id | UUID | Sim, PK | Identificador interno |
-| usuario.nome | VARCHAR(200) | Sim | Nome da pessoa/usuário; também exibido nos perfis Cliente e Psicólogo |
-| usuario.email | VARCHAR(254) | Sim, UQ | Login; normalizar caixa/forma segundo política |
-| usuario.hash_senha | VARCHAR(255) | Sim | Segredo derivado; nunca retornar em consulta |
-| usuario.status | ENUM StatusUsuario | Sim | PENDENTE, ATIVO ou BLOQUEADO conforme política |
-| usuario.cargo_id | UUID | Sim, FK | Cargo único da conta; referencia cargo.cargo_id |
-| usuario.criado_em | TIMESTAMP TZ | Sim | Auditoria temporal da conta |
-| cargo.cargo_id | UUID | Sim, PK | Identificador interno do cargo |
-| cargo.nome | VARCHAR(40) | Sim, UQ | Um dos quatro registros fixos: PSICOLOGO, ADMINISTRADOR, ATENDENTE ou CLIENTE |
-| psicologo.usuario_id | UUID | Sim, PK/FK | Perfil 1:0..1 da conta |
-| psicologo.registro_profissional | VARCHAR(80) | Sim, UQ* | Unicidade/validação conforme jurisdição confirmada |
-| area_atuacao.area_id | UUID | Sim, PK | Identificador interno |
-| area_atuacao.nome | VARCHAR(100) | Sim, UQ | Vocabulário configurável |
-| psicologo_area.usuario_id / area_id | UUID / UUID | Sim, PK/FK | Associação N:M |
-| cliente.cliente_id | UUID | Sim, PK | Identificador do perfil cliente |
-| cliente.usuario_id | UUID | Sim, UQ/FK | Conta correspondente; o usuario.cargo_id deve indicar CLIENTE |
-| cliente.status | ENUM StatusCliente | Sim | Estado cadastral |
-| vinculo_profissional.vinculo_id | UUID | Sim, PK | Identificador interno |
-| vinculo_profissional.psicologo_id / cliente_id | UUID / UUID | Sim, FK | Extremos do vínculo temporal; psicologo_id referencia psicologo.usuario_id |
-| vinculo_profissional.inicio / fim | TIMESTAMP TZ | início sim; fim não | Fim nulo enquanto ativo; início < fim |
-| vinculo_profissional.status | ENUM EstadoVinculo | Sim | ATIVO ou ENCERRADO |
+| usuario.usuario_id | UUID | Sim, PK | Identificador interno | Sistema / Identificador interno |
+| usuario.nome | VARCHAR(200) | Sim | Nome da pessoa/usuário; também exibido nos perfis Cliente e Psicólogo | Titular ou agente autorizado / Identificação pessoal |
+| usuario.email | VARCHAR(254) | Sim, UQ | Login; normalizar caixa/forma segundo política | Titular ou agente autorizado / Identificação pessoal |
+| usuario.hash_senha | VARCHAR(255) | Sim | Segredo derivado; nunca retornar em consulta | Sistema a partir de credencial / Credencial crítica |
+| usuario.status | ENUM StatusUsuario | Sim | PENDENTE, ATIVO ou BLOQUEADO conforme política | Sistema e administrador / Estado de acesso |
+| usuario.cargo_id | UUID | Sim, FK | Cargo único da conta; referencia cargo.cargo_id | Administrador autorizado / Controle de acesso |
+| usuario.criado_em | TIMESTAMP TZ | Sim | Auditoria temporal da conta | Sistema / Metadado de conta |
+| cargo.cargo_id | UUID | Sim, PK | Identificador interno do cargo | Sistema / Identificador interno |
+| cargo.nome | VARCHAR(40) | Sim, UQ | Um dos quatro registros fixos: PSICOLOGO, ADMINISTRADOR, ATENDENTE ou CLIENTE | Catálogo fixo do sistema / Referência de acesso |
+| psicologo.usuario_id | UUID | Sim, PK/FK | Perfil 1:0..1 da conta | Sistema / Identificador interno |
+| psicologo.registro_profissional | VARCHAR(80) | Sim, UQ* | Unicidade/validação conforme jurisdição confirmada | Psicólogo / Identificação profissional |
+| area_atuacao.area_id | UUID | Sim, PK | Identificador interno | Sistema / Identificador interno |
+| area_atuacao.nome | VARCHAR(100) | Sim, UQ | Vocabulário configurável | Administrador autorizado / Catálogo profissional |
+| psicologo_area.usuario_id / area_id | UUID / UUID | Sim, PK/FK | Associação N:M | Administrador ou psicólogo / Associação profissional |
+| cliente.cliente_id | UUID | Sim, PK | Identificador do perfil cliente | Sistema / Identificador interno |
+| cliente.usuario_id | UUID | Sim, UQ/FK | Conta correspondente; o usuario.cargo_id deve indicar CLIENTE | Sistema ao criar perfil / Vínculo de conta pessoal |
+| cliente.status | ENUM StatusCliente | Sim | Estado cadastral | Ator administrativo autorizado / Estado cadastral |
+| vinculo_profissional.vinculo_id | UUID | Sim, PK | Identificador interno | Sistema / Identificador interno |
+| vinculo_profissional.psicologo_id / cliente_id | UUID / UUID | Sim, FK | Extremos do vínculo temporal; psicologo_id referencia psicologo.usuario_id | Administrador autorizado / Relação profissional confidencial |
+| vinculo_profissional.inicio / fim | TIMESTAMP TZ | início sim; fim não | Fim nulo enquanto ativo; início < fim | Administrador e sistema / Histórico de vínculo restrito |
+| vinculo_profissional.status | ENUM EstadoVinculo | Sim | ATIVO ou ENCERRADO | Sistema a partir das transições / Estado de vínculo restrito |
 
 ## Dicionário de dados — agenda, inovação e auditoria
 
-| Tabela.campo | Tipo lógico | Obrigatório | Regra / observação |
+| Tabela.campo | Tipo lógico | Obrigatório | Regra / observação | Origem / sensibilidade |
 | --- | --- | --- | --- |
-| disponibilidade.disponibilidade_id | UUID | Sim, PK | Identificador interno |
-| disponibilidade.psicologo_id | UUID | Sim, FK | Referencia psicologo.usuario_id; perfil dono do intervalo |
-| disponibilidade.inicio / fim | TIMESTAMP TZ | Sim | Início < fim; validar sobreposição |
-| agendamento.agendamento_id | UUID | Sim, PK | Identificador interno |
-| agendamento.psicologo_id / cliente_id | UUID | Sim, FK | Participantes da reserva; psicologo_id referencia psicologo.usuario_id |
-| agendamento.inicio / fim | TIMESTAMP TZ | Sim | Início < fim; sem conflito ativo |
-| agendamento.status | ENUM EstadoAgendamento | Sim | AGENDADO, CONFIRMADO, CANCELADO ou REMARCADO; transições conforme máquina de estados |
-| agendamento.substitui_agendamento_id | UUID | Não, FK UQ | No novo registro de remarcação, referencia o agendamento anterior; deve preservar o mesmo cliente e psicólogo; o registro anterior não é sobrescrito. Regra requer validação do domínio ou chave composta |
-| atendimento.atendimento_id | UUID | Sim, PK | Identificador interno |
-| atendimento.agendamento_id | UUID | Sim, FK UQ | No máximo um atendimento por agendamento |
-| atendimento.resultado | ENUM Resultado | Sim | REALIZADO ou NÃO_REALIZADO; sem texto clínico |
-| atendimento.inicio_real / fim_real | TIMESTAMP TZ | Não | Horários efetivos, se conhecidos |
-| entrada_lista_espera.entrada_id | UUID | Sim, PK | Identificador interno |
-| entrada_lista_espera.cliente_id | UUID | Sim, FK | Perfil cliente associado à conta de cargo CLIENTE |
-| entrada_lista_espera.preferencia_inicio / fim | TIMESTAMP TZ | Sim | Janela desejada pelo cliente |
-| entrada_lista_espera.status | ENUM EstadoListaEspera | Sim | AGUARDANDO, CONCLUIDA ou CANCELADA |
-| registro_auditoria.auditoria_id | UUID | Sim, PK | Identificador interno |
-| registro_auditoria.ator_id | UUID | Condicional, FK | Obrigatório para ação humana; nulo somente em evento automático. Desativar usuário em vez de apagar conta preserva o vínculo de auditoria |
-| registro_auditoria.instante | TIMESTAMP TZ | Sim | Instante da operação |
-| registro_auditoria.acao / alvo / resultado | VARCHAR/TEXT | Sim | Metadados mínimos; sem segredo ou narrativa clínica |
+| disponibilidade.disponibilidade_id | UUID | Sim, PK | Identificador interno | Sistema / Identificador interno |
+| disponibilidade.psicologo_id | UUID | Sim, FK | Referencia psicologo.usuario_id; perfil dono do intervalo | Psicólogo titular / Associação profissional |
+| disponibilidade.inicio / fim | TIMESTAMP TZ | Sim | Início < fim; validar sobreposição | Psicólogo titular / Agenda profissional |
+| agendamento.agendamento_id | UUID | Sim, PK | Identificador interno | Sistema / Identificador interno |
+| agendamento.psicologo_id / cliente_id | UUID | Sim, FK | Participantes da reserva; psicologo_id referencia psicologo.usuario_id | Ator autorizado / Relação de agenda restrita |
+| agendamento.inicio / fim | TIMESTAMP TZ | Sim | Início < fim; sem conflito ativo | Ator autorizado / Agenda restrita |
+| agendamento.status | ENUM EstadoAgendamento | Sim | AGENDADO, CONFIRMADO, CANCELADO ou REMARCADO; transições conforme máquina de estados | Ator autorizado e sistema / Estado de agenda restrito |
+| agendamento.substitui_agendamento_id | UUID | Não, FK UQ | No novo registro de remarcação, referencia o agendamento anterior; deve preservar o mesmo cliente e psicólogo; o registro anterior não é sobrescrito. Regra requer validação do domínio ou chave composta | Sistema ao remarcar / Histórico de agenda restrito |
+| atendimento.atendimento_id | UUID | Sim, PK | Identificador interno | Sistema / Identificador interno |
+| atendimento.agendamento_id | UUID | Sim, FK UQ | No máximo um atendimento por agendamento | Sistema / Relação operacional restrita |
+| atendimento.resultado | ENUM Resultado | Sim | REALIZADO ou NÃO_REALIZADO; sem texto clínico | Psicólogo vinculado / Resultado operacional restrito |
+| atendimento.inicio_real / fim_real | TIMESTAMP TZ | Não | Horários efetivos, se conhecidos | Psicólogo vinculado / Registro operacional restrito |
+| entrada_lista_espera.entrada_id | UUID | Sim, PK | Identificador interno | Sistema / Identificador interno |
+| entrada_lista_espera.cliente_id | UUID | Sim, FK | Perfil cliente associado à conta de cargo CLIENTE | Sistema e atendente autorizado / Relação de agenda restrita |
+| entrada_lista_espera.preferencia_inicio / fim | TIMESTAMP TZ | Sim | Janela desejada pelo cliente | Cliente ou atendente autorizado / Preferência de agenda |
+| entrada_lista_espera.status | ENUM EstadoListaEspera | Sim | AGUARDANDO, CONCLUIDA ou CANCELADA | Ator autorizado e sistema / Estado de fila |
+| registro_auditoria.auditoria_id | UUID | Sim, PK | Identificador interno | Sistema / Identificador interno |
+| registro_auditoria.ator_id | UUID | Condicional, FK | Obrigatório para ação humana; nulo somente em evento automático. Desativar usuário em vez de apagar conta preserva o vínculo de auditoria | Sessão ou sistema / Identidade em auditoria restrita |
+| registro_auditoria.instante | TIMESTAMP TZ | Sim | Instante da operação | Sistema / Metadado de auditoria restrita |
+| registro_auditoria.acao / alvo / resultado | VARCHAR/TEXT | Sim | Metadados mínimos; sem segredo ou narrativa clínica | Sistema e ator da operação / Metadado de auditoria restrita |
 
 ## Domínios e nulabilidade
 
@@ -85,12 +87,12 @@ Não há herança relacional entre usuário, psicólogo e cliente. Cargo é uma 
 
 ## Dicionário complementar de OfertaHorario
 
-| Tabela.campo | Tipo lógico | Obrigatório | Regra / observação |
+| Tabela.campo | Tipo lógico | Obrigatório | Regra / observação | Origem / sensibilidade |
 | --- | --- | --- | --- |
-| oferta_horario.oferta_id | UUID | Sim, PK | Identificador de oportunidade individual |
-| oferta_horario.entrada_id / psicologo_id | UUID | Sim, FK | Entrada e profissional que oferece a vaga |
-| oferta_horario.agendamento_id | UUID | Não, FK UNIQUE | Nulo até a conversão; associa cada oferta convertida a no máximo um agendamento |
-| oferta_horario.inicio / fim | TIMESTAMP TZ | Sim | Intervalo oferecido; início < fim |
-| oferta_horario.status | ENUM EstadoOferta | Sim | CRIADA, ENVIADA, OFERTADA, ACEITA, CONVERTIDA, EXPIRADA, RECUSADA ou CANCELADA |
-| oferta_horario.hash_token | VARCHAR(255) | Sim | Hash do token de uso único; sem valor original persistido |
-| oferta_horario.expira_em | TIMESTAMP TZ | Sim | Prazo final para aceitar a oferta |
+| oferta_horario.oferta_id | UUID | Sim, PK | Identificador de oportunidade individual | Sistema / Identificador interno |
+| oferta_horario.entrada_id / psicologo_id | UUID | Sim, FK | Entrada e profissional que oferece a vaga | Sistema por compatibilidade / Relação de agenda restrita |
+| oferta_horario.agendamento_id | UUID | Não, FK UNIQUE | Nulo até a conversão; associa cada oferta convertida a no máximo um agendamento | Sistema na conversão / Relação de agenda restrita |
+| oferta_horario.inicio / fim | TIMESTAMP TZ | Sim | Intervalo oferecido; início < fim | Disponibilidade profissional via sistema / Horário de oferta restrito |
+| oferta_horario.status | ENUM EstadoOferta | Sim | CRIADA, ENVIADA, OFERTADA, ACEITA, CONVERTIDA, EXPIRADA, RECUSADA ou CANCELADA | Cliente e sistema / Estado de oferta restrito |
+| oferta_horario.hash_token | VARCHAR(255) | Sim | Hash do token de uso único; sem valor original persistido; a transição para estado terminal impede reutilização, embora o hash possa ser retido para auditoria | Sistema / Verificador secreto |
+| oferta_horario.expira_em | TIMESTAMP TZ | Sim | Prazo final para aceitar a oferta | Sistema conforme prazo configurado / Metadado de oferta |

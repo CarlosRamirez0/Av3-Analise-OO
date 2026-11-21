@@ -6,10 +6,9 @@
 
 | Integrante | Função acordada | Atividades realizadas | Artefatos/contribuição | Evidência/versão |
 | --- | --- | --- | --- | --- |
-| [Nome 1] | [papel] | [descrever] | [IDs/modelos] | [evidência] |
-| [Nome 2] | [papel] | [descrever] | [IDs/modelos] | [evidência] |
-| [Nome 3] | [papel] | [descrever] | [IDs/modelos] | [evidência] |
-| [Adicionar linhas conforme grupo] |  |  |  |  |
+| Carlos Ramirez Copque da Silva | A informar pela equipe | A informar pela equipe | A informar pela equipe | A informar pela equipe |
+| Kauan Mendonça Cunha | A informar pela equipe | A informar pela equipe | A informar pela equipe | A informar pela equipe |
+| Leonardo Severo Ramos de Almeida | A informar pela equipe | A informar pela equipe | A informar pela equipe | A informar pela equipe |
 
 ## Roteiro do vídeo-pitch
 

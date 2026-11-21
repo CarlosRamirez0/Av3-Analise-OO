@@ -8,4 +8,4 @@ Cada retângulo é um pacote e seu texto descreve responsabilidades internas. As
 
 ## Princípios
 
-Coesão por responsabilidade, acoplamento direcionado e substituição de adaptadores suportam manutenibilidade. Ajustar interfaces ao modelo de classes e componentes.
+Coesão por responsabilidade, acoplamento direcionado e substituição de adaptadores suportam manutenibilidade. A aplicação depende de contratos (`IAuth`, `IAgenda`, `IConsulta`, `IRepositorio`, `IAuditoria` e `IEvento`), enquanto componentes de infraestrutura os oferecem; assim, as regras centrais não dependem de banco ou provedor concreto. `IEvento` é o ponto de substituição do serviço de notificação. A proposta define o contrato, mas deixa provedores e canais concretos para decisão futura, pois não foram especificados.

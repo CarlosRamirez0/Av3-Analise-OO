@@ -101,7 +101,7 @@ Cada artefato obrigatório ou grupo documental explicitamente ligado no enunciad
 ### Índice dos PDFs
 
 - `PDFs/00-Elementos-pre-textuais/00-elementos-pre-textuais.pdf` — capa, folha de rosto (contracapa), resumo, sumário e glossário técnico em arquivo independente; o glossário abrange domínio/requisitos, UML/arquitetura, persistência e segurança/qualidade/normas.
-- `PDFs/Dossie-AV3-completo.pdf` — versão compilada com os elementos pré-textuais acima no início, seguida dos tópicos na ordem da seção 16 do enunciado. Para remontar após atualizar os PDFs individuais, executar `python Dossie-AV3/fontes/montar_dossie.py` a partir da raiz do projeto.
+- `PDFs/Dossie-AV3-completo.pdf` — versão compilada com os elementos pré-textuais acima no início, seguida dos tópicos na ordem da seção 16 do enunciado e dos anexos de relatório de participação e decisões/dificuldades. Para remontar após atualizar os PDFs individuais, executar `python Dossie-AV3/fontes/montar_dossie.py` a partir da raiz do projeto.
 
 - `01-proposta-solucao.pdf` — solução definida.
 - `02-visao-escopo.pdf`, `03-glossario-atores.pdf` — visão, stakeholders e atores. O glossário aparece nos elementos pré-textuais.

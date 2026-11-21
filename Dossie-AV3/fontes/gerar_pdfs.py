@@ -6,7 +6,7 @@ from xml.sax.saxutils import escape
 
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER, TA_LEFT, TA_JUSTIFY
-from reportlab.lib.pagesizes import A4, landscape
+from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
@@ -30,8 +30,8 @@ TOPIC_DIRS = {
 SRC = ROOT / 'fontes' / 'diagramas'
 
 class CroppedDiagram(Image):
-    """Show an overlapping horizontal slice of a wide deployment diagram."""
-    def __init__(self, filename, left, right, width=690):
+    """Show an overlapping horizontal slice of a wide diagram on portrait A4."""
+    def __init__(self, filename, left, right, width=440):
         from PIL import Image as PILImage
         with PILImage.open(filename) as source:
             source_width, source_height = source.size
@@ -196,7 +196,8 @@ def diagram(kind):
         for source_name in graphviz_sources[kind]:
             dot_path=SRC/source_name
             png_path=SRC/(dot_path.stem+'.png')
-            subprocess.run([str(node),str(renderer),str(dot_path),str(png_path),'dot'],check=True)
+            if not png_path.exists() or dot_path.stat().st_mtime_ns > png_path.stat().st_mtime_ns:
+                subprocess.run([str(node),str(renderer),str(dot_path),str(png_path),'dot'],check=True)
             if kind == 'deployment':
                 images.extend([
                     CroppedDiagram(png_path, 0.00, 0.55),
@@ -396,18 +397,32 @@ def diagram(kind):
         appointment.add(String(70,18,'Atendimento é separado: resultado REALIZADO ou NAO_REALIZADO.',fontName='TimesDossie',fontSize=12,fillColor=INK))
         appointment.scale(.58,.58); appointment.width=458; appointment.height=226
 
-        offer=Drawing(790,390)
-        states=[(25,170,'CRIADA'),(165,170,'ENVIADA'),(305,170,'OFERTADA'),(445,170,'ACEITA'),(585,170,'CONVERTIDA')]
-        for x,y,n in states:
-            offer.add(Rect(x,y,115,48,rx=0,ry=0,fillColor=TEAL,strokeColor=BLUE)); offer.add(String(x+10,y+13,n,fontName='TimesDossie-Bold',fontSize=21,fillColor=INK))
-        for i in range(4): edge(offer,states[i][0]+115,194,states[i+1][0],194,'')
-        for x,label in [(130,'criar'),(270,'enviar'),(410,'aceitar'),(552,'converter')]:
-            offer.add(String(x,230,label,fontName='TimesDossie',fontSize=13,fillColor=INK))
-        box(offer,120,60,135,45,'EXPIRADA',(),fill=PALE); box(offer,325,60,135,45,'RECUSADA',(),fill=PALE); box(offer,530,60,135,45,'CANCELADA',(),fill=PALE)
-        edge(offer,365,170,190,105,''); edge(offer,365,170,392,105,''); edge(offer,220,170,597,105,'')
-        for x,label in [(140,'prazo'),(350,'recusa'),(475,'vaga retirada')]:
-            offer.add(String(x,122,label,fontName='TimesDossie',fontSize=13,fillColor=INK))
-        offer.scale(.58,.58); offer.width=458; offer.height=226
+        offer=Drawing(560,760)
+        offer.add(Circle(260,730,6,fillColor=INK,strokeColor=INK))
+        offer_states=[('CRIADA',630),('ENVIADA',520),('OFERTADA',410),('ACEITA',300),('CONVERTIDA',190)]
+        for name,y in offer_states:
+            offer.add(Rect(155,y,210,52,rx=0,ry=0,fillColor=TEAL if name not in ('CONVERTIDA',) else PALE,strokeColor=BLUE))
+            offer.add(String(168,y+18,name,fontName='TimesDossie-Bold',fontSize=18,fillColor=INK))
+        edge(offer,260,724,260,682,'')
+        for i in range(len(offer_states)-1):
+            edge(offer,260,offer_states[i][1],260,offer_states[i+1][1]+52,'')
+        transitions=[
+            (282,700,'gerar hash'),
+            (282,590,'enfileirar aviso'),
+            (282,480,'envio aceito'),
+            (282,370,'aceitar [token válido]'),
+            (282,260,'converter [vaga livre]'),
+        ]
+        for x,y,label in transitions:
+            offer.add(String(x,y,label,fontName='TimesDossie',fontSize=13,fillColor=INK))
+        for name,y,label in [('EXPIRADA',432,'prazo vencido'),('RECUSADA',342,'recusa'),('CANCELADA',252,'cancelar autorizado')]:
+            offer.add(Rect(405,y,145,44,rx=0,ry=0,fillColor=PALE,strokeColor=BLUE))
+            offer.add(String(416,y+15,name,fontName='TimesDossie-Bold',fontSize=14,fillColor=INK))
+            offer.add(String(420,y+50,label,fontName='TimesDossie',fontSize=11,fillColor=INK))
+        edge(offer,365,436,405,454,'')
+        edge(offer,365,436,405,364,'')
+        edge(offer,365,436,405,274,'')
+        offer.scale(.58,.58); offer.width=325; offer.height=441
         return [appointment,offer]
     elif kind=='packages':
         box(d,55,265,175,75,'apresentacao',['interfaces e controladores'],fill=PALE)
@@ -440,8 +455,8 @@ def diagram(kind):
         d.scale(.58,.58); d.width=458; d.height=226
     return d
 
-def make_pdf(filename, title, subtitle, sections, diag=None, landscape_page=False):
-    pagesize=landscape(A4) if landscape_page else A4
+def make_pdf(filename, title, subtitle, sections, diag=None):
+    pagesize=A4
     folder = next((value for prefix, value in TOPIC_DIRS.items() if filename.startswith(prefix)), None)
     if folder is None:
         raise ValueError(f'PDF sem pasta temática definida: {filename}')
@@ -451,8 +466,8 @@ def make_pdf(filename, title, subtitle, sections, diag=None, landscape_page=Fals
                           topMargin=30*mm,bottomMargin=20*mm,title=title,author='Grupo AV3 · PPI')
     if diag:
         # Give diagram sheets the same editorial header, title hierarchy and
-        # 20 mm page inset as the rest of the dossier. Center the figure in
-        # the usable landscape area instead of letting it float at the top.
+        # 20 mm page inset as the rest of the dossier. Keep every sheet in
+        # portrait A4; wide diagrams are split into overlapping readable views.
         from reportlab.platypus import Table as LayoutTable, TableStyle as LayoutTableStyle
         diagram_pages=diag if isinstance(diag,list) else [diag]
         view_titles={
@@ -499,7 +514,7 @@ def add(name,title,subtitle,sections,kind=None):
     if SELECTED_PDFS and name not in SELECTED_PDFS:
         return
     diag=diagram(kind) if kind else None
-    path=make_pdf(name,title,subtitle,sections,diag,kind=='deployment')
+    path=make_pdf(name,title,subtitle,sections,diag)
     DOCS.append(path)
 
 

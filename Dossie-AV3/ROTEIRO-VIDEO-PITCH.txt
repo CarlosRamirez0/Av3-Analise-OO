@@ -18,7 +18,7 @@ Orientação de gravação
 [Tela: título “Plataforma Psicologia Integrada (PPI)”; nomes reais dos integrantes.]
 
 INTEGRANTE 1:
-“Olá, somos [nome do projeto ou equipe]. Neste trabalho, modelamos a Plataforma Psicologia Integrada, ou PPI. A situação apresentada na AV3 é a de uma organização que mantém cadastros, permissões, atendimentos, agendas e documentos em ferramentas dispersas. Isso dificulta entender quem pode acessar cada informação e como as regras do domínio devem funcionar.”
+“Olá, somos a equipe da Plataforma Psicologia Integrada, ou PPI. Neste trabalho, modelamos uma solução para a situação apresentada na AV3: uma organização que mantém cadastros, permissões, atendimentos, agendas e documentos em ferramentas dispersas. Isso dificulta entender quem pode acessar cada informação e como as regras do domínio devem funcionar.”
 
 INTEGRANTE 2:
 “Nosso objetivo foi produzir uma especificação coerente que possa orientar uma futura equipe de desenvolvimento. Por isso, conectamos requisitos, casos de uso, classes, interações, estados, arquitetura e persistência, em vez de tratar cada diagrama como uma peça isolada.”
@@ -38,7 +38,7 @@ INTEGRANTE 2:
 [Mostrar: 04-requisitos.pdf, 05-regras-negocio.pdf e 14-sequencia-lista-espera.pdf.]
 
 INTEGRANTE 2:
-“A inovação escolhida é uma lista de espera para horários liberados. Um atendente autorizado registra a preferência da pessoa. Quando surge uma vaga compatível, o sistema cria uma oferta individual com profissional, horário e prazo. A pessoa recebe um link restrito àquela oferta e pode aceitá-la sem criar uma conta.”
+“A inovação escolhida é uma lista de espera para horários liberados. Um atendente autorizado registra a preferência da pessoa. Quando surge uma vaga compatível, o sistema cria uma oferta individual com profissional, horário e prazo. O cliente, que já possui conta criada pela organização, recebe um link restrito àquela oferta e pode responder sem iniciar uma sessão geral.”
 
 INTEGRANTE 1:
 “O link usa um token imprevisível, guardado como hash, com validade e uso único. Ao aceitar, o sistema confere novamente o prazo, o estado e a disponibilidade. Só então converte a oferta em agendamento. Isso evita prometer uma vaga que tenha sido ocupada e não dá acesso ao cadastro ou ao histórico do cliente.”

@@ -1,45 +1,41 @@
 # Revisão de conformidade com AV3-AOO.pdf
 
-**Referência:** enunciado original em `../AV3-AOO.pdf`  
-**Escopo da revisão:** inventário e conteúdo extraível dos PDFs, fontes DOT e desenhos definidos no gerador, estrutura de pastas e alinhamento com critérios explícitos do enunciado. Esta revisão não substitui validação pelo grupo/docente nem comprova execução do processo ou gravação do vídeo.
+**Atualização:** 21/11/2026  
+**Escopo:** conteúdo editável, PDFs individuais, dossiê compilado, fontes de diagramas e entregáveis listados no enunciado. Esta revisão distingue documentação que pode ser finalizada no repositório de evidências que somente a equipe pode confirmar.
 
-## Resultado resumido
+## Resultado atual
 
-O dossiê cobre a maioria dos tópicos exigidos e mantém uma solução única (PPI) entre requisitos, casos de uso, diagramas, persistência e qualidade. A revisão encontrou **itens a corrigir antes da entrega** para atender integralmente aos critérios: fidelidade entre fontes editáveis e diagramas exportados; completude notacional do diagrama de classes; explicitação de partições/responsabilidades no diagrama de atividades; e entregáveis que dependem de dados e trabalho real da equipe (relatório final e vídeo).
+Os principais artefatos de modelagem estão presentes e descrevem a PPI de forma coerente. A autoavaliação está no dossiê e o relatório de participação foi incluído como anexo do PDF compilado, mas ainda contém campos a preencher. O material não comprova a realização do processo pela equipe nem a gravação do pitch. A solução continua sendo uma modelagem, sem implementação, medição de software ou avaliação com participantes.
 
-## Conferência por critério
+## Itens conferidos e estado
 
-| Critério do enunciado | Situação | Evidência / lacuna |
+| Critério | Estado atual | Observação |
 |---|---|---|
-| Visão, contexto, problema, objetivos, fronteiras e premissas | Atende parcialmente | `02-visao-escopo.pdf` contém visão, fronteira, premissas e stakeholders; reforçar os objetivos explícitos e restrições do projeto numa seção claramente identificada. |
-| Glossário, stakeholders e atores | Atende | `03-glossario-atores.pdf` define os quatro cargos, os limites de acesso e o cliente como conta autenticada associada a perfil próprio. |
-| RF, RNF, RN, histórias/especificações e critérios verificáveis | Atende parcialmente | PDFs `03` a `06` existem, têm IDs e critérios. Revisar cobertura de cada RF/RNF/RN contra os casos e garantir que cada aceite gere um teste conceitual identificável na matriz. |
-| Casos de uso e especificações completas | Atende parcialmente | `09` e `06` cobrem casos; verificar objetivamente pré/pós-condições, exceções e rastreabilidade de todos UC-01…UC-10. Há agrupamentos/resumos, não uma tabela de conferência por caso. |
-| Contexto, casos de uso, objetos, comunicação, pacotes, componentes, implantação e DER | Atende parcialmente | Os PDFs individuais existem. Conferir relações UML e cardinalidades visualmente e harmonizar as fontes editáveis com as figuras finais. |
-| Classes com atributos, operações, visibilidade, tipos, associações e multiplicidades | **Não atende integralmente** | `10-diagrama-classes.pdf` não apresenta visibilidade e tipos completos para todos atributos/operações e associações; faltam indicações consistentes de composição/agregação/generalização, exigidas quando aplicáveis. Revisar multiplicidades e rótulos sobrepostos. |
-| Pelo menos três sequências de casos críticos | Atende | Existem sequências de autenticação, agendamento, lista de espera, cadastro de cliente e gerenciamento administrativo de contas. Conferir que cada mensagem tenha operação/responsabilidade correspondente no modelo de classes. |
-| Atividades com decisões, paralelismo e responsabilidades | **Atende parcialmente** | `18-diagrama-atividades.pdf` mostra decisões e recusas, mas não explicita partições/swimlanes nem paralelismo; acrescentar responsabilidades dos atores/serviços e paralelismo apenas se existir no processo modelado. |
-| Estados com eventos/condições/ações coerentes | Atende parcialmente | `19-maquina-estados.pdf` descreve ciclo da oferta e exceções. Revisar que cada transição nomeie evento e, quando necessário, condição/ação; estados `ENVIADA` e `OFERTADA` precisam ter distinção operacional inequívoca. |
-| Persistência, PK/FK/UNIQUE/NOT NULL, dicionário, ORM, herança, N:M, integridade e normalização | Atende parcialmente | `23` e `24` cobrem DER e mapeamento. Completar origem/sensibilidade de cada campo e tornar obrigatoriedade condicional do token coerente entre RN-009, DER e dicionário. Conferir FK/cardinalidades e colunas de auditoria. |
-| OO: abstração, encapsulamento, coesão, acoplamento, herança, polimorfismo, composição e SOLID | **Lacuna** | O dossiê discute coesão/acoplamento e justifica não usar herança, mas não demonstra sistematicamente encapsulamento, composição, polimorfismo e SOLID com exemplos do próprio modelo. Adicionar uma seção explícita com decisões justificadas, inclusive quando um princípio não se aplica. |
-| Normas aplicadas, qualidade ISO 25010 com pelo menos cinco características e ISO 25019 | Atende parcialmente | `26` cobre nove características e qualidade em uso e lista aplicações das referências. Definir critérios mensuráveis/observáveis por característica; acrescentar bibliografia/referências completas e explicar a evolução ISO 9126-1 → SQuaRE e ISO 15504 → 330xx, sem apresentar normas retiradas como atuais. |
-| Processo/autoavaliação com quadro solicitado e evidências | Atende parcialmente | `27` contém quadro com processo, objetivo, atividades, produto/evidência, situação e melhoria. Situações ainda são iniciais/pendentes; a equipe deve substituir por evidência real, controle de versão, gestão de mudanças, validação e lições aprendidas. |
-| Matriz requisito–caso–classe–interação–persistência–qualidade–teste conceitual | Atende parcialmente | `25` relaciona RF/RNF, casos, classes/interação, persistência e aceite; a coluna não identifica casos de teste conceitual como IDs/procedimentos. Incluir teste/cenário explícito e conferir todos os elementos órfãos. |
-| Conclusão, limitações, referências e anexos | **Lacuna** | Não há artefato claramente identificado como conclusão geral do dossiê nem lista bibliográfica completa. `29` registra decisões e limitações; adicionar conclusão e referências no pacote final. |
-| Editáveis, repositório, relatório individual e pitch | **Pendente da equipe** | Fontes DOT alimentam os diagramas renderizados pelo Graphviz; outros desenhos são definidos no gerador ReportLab. O relatório `28` contém placeholders. Não foi fornecido vídeo nem evidência de participação de dois alunos. |
-| Capa, resumo e identificação dos integrantes | Pendente | PDFs independentes foram solicitados para os tópicos; para entrega, consolidar índice/capa e identificação da equipe, sem deixar placeholders. |
+| Capa, resumo, identificação, contexto, escopo e premissas | Atende com decisões pendentes | Integrantes e dados acadêmicos estão identificados. Parâmetros de operação ainda precisam de validação da equipe/organização. |
+| Atores, glossário, requisitos, regras, histórias e casos de uso | Atende com validação pendente | RF-001 a RF-015 e UC-01 a UC-13 têm rastreabilidade; algumas decisões de negócio seguem abertas. |
+| Diagramas estruturais e comportamentais | Atende com revisões conceituais indicadas | Fontes editáveis estão no repositório. O diagrama de comunicação foi reorganizado para leitura em retrato; atividades identificam raias, decisões e paralelismo. |
+| Diagrama de classes | Atende com escopo conceitual explícito | Visibilidades, tipos de operações e multiplicidades aparecem; perfis sem comportamento próprio, objeto de referência e registro imutável são justificados. Não há herança artificial; composição entrada–oferta está indicada. |
+| Máquina de estados | Atende após explicitar transições | `ENVIADA` representa solicitação na fila de saída; `OFERTADA`, despacho aceito e janela de resposta iniciada. Eventos, condições, recusas, expiração e consumo do token são descritos. |
+| Persistência, DER e dicionário | Atende como modelo relacional proposto | PK/FK, nulabilidade, N:M, histórico e mapeamento estão documentados. O dicionário classifica origem e sensibilidade operacional dos campos; políticas de retenção e contato continuam sujeitas à validação. |
+| Princípios de orientação a objetos e SOLID | Atende como justificativa de modelagem | Princípios são ligados a classes, relações, pacotes e contratos, com limites de polimorfismo e implementação futura declarados. |
+| Qualidade e normas | Atende parcialmente, sem medição de software | Há nove características da ISO/IEC 25010:2023 e avaliação conceitual conforme ISO/IEC 25019:2023. A evolução histórica 9126-1/SQuaRE e 15504/330xx está explicada; metas de desempenho/uso dependem de validação e contexto. |
+| Matriz de rastreabilidade | Atende no nível de cenário conceitual | RF e RNF apontam para roteiros TCF/TCQ identificados; são cenários propostos para revisão, não testes executados. |
+| Conclusão, limitações e referências | Atende | Conclusão e referências estão incorporadas ao PDF compilado. |
+| Relatório de participação | Pendente da equipe | O relatório está anexado ao PDF, mas nomes nas linhas, funções, atividades, contribuição, datas e evidências devem refletir a participação real. |
+| Autoavaliação do processo | Pendente da equipe | Planejamento, configuração, validação e melhoria ainda têm estados a preencher/comprovar com evidências, responsáveis e datas reais. |
+| Vídeo-pitch | Pendente da equipe | Não há arquivo de vídeo no repositório. A equipe precisa gravar com pelo menos dois alunos, substituir os placeholders e alinhar a fala à versão final. |
+| Validação das premissas operacionais | Pendente da equipe/organização | Fuso, duração/tolerância, cancelamento, retenção, canal/prazo da oferta, indicadores do painel e metas quantitativas de qualidade não foram fornecidos pela situação-problema. |
 
-## Problemas de consistência a tratar primeiro
+## Correções documentais aplicadas nesta revisão
 
-1. **Fontes editáveis têm mecanismos distintos.** Diagramas Graphviz devem ser atualizados nos DOT ativos; desenhos ReportLab devem ser atualizados na função `diagram()` do gerador. Conferir a exportação final depois de cada mudança.
-2. **Modelo de classes insuficientemente especificado.** Completar visibilidade (`+`, `-`, `#` quando aplicável), tipos, operações e multiplicidades; incluir somente relações de composição, agregação ou generalização justificadas pelo domínio.
-3. **Atividades e rastreabilidade.** Acrescentar responsabilidades/partições ao fluxo e um identificador de teste conceitual para cada requisito/critério de aceite na matriz.
-4. **Princípios OO.** Relacionar cada princípio pedido a evidência nomeada (classe, relação, contrato ou operação) e explicar escolhas de não aplicação.
-5. **Pacote final.** Completar conclusão, referências, integrantes, relatório de atuação real e vídeo-pitch com participação mínima de duas pessoas.
+- Atualizada a matriz com um cenário conceitual identificado por requisito funcional e não funcional.
+- Completados tipos de parâmetros/retornos nas operações representadas no diagrama de classes.
+- Explicitadas origem e sensibilidade operacional dos dados no dicionário, sem apresentar a classificação como enquadramento jurídico.
+- Explicada a evolução da ISO/IEC 9126-1 para SQuaRE/ISO/IEC 25010 e da ISO/IEC 15504 para partes da família ISO/IEC 330xx.
+- Alinhadas a conclusão e a fala do pitch ao modelo de conta de cliente já existente.
+- Incluído o relatório de participação como anexo do dossiê compilado, preservando campos de contribuição real para a equipe.
+- Atualizado o ciclo da oferta para distinguir fila de envio de despacho aceito, com eventos e condições explícitos.
 
-## O que foi verificado nesta revisão
+## Verificações finais
 
-- O enunciado `AV3-AOO.pdf` foi lido nas 13 páginas e usado como checklist.
-- Foram inventariados os PDFs, as fontes DOT ativas, o README, o gerador e a organização de pastas. Fontes duplicadas ou não usadas foram removidas posteriormente.
-- Os PDFs cobrem requisitos e regras, casos de uso, diagramas, persistência, rastreabilidade, qualidade, processo, relatório/pitch e dificuldade/decisões.
-- A presença de um arquivo não foi considerada prova automática de que seu conteúdo atende integralmente ao critério.
+Antes da entrega, regenerar os PDFs a partir das fontes canônicas e conferir a versão final compilada. A avaliação de processo, a contribuição individual, a validação das premissas e a participação no vídeo não podem ser inferidas dos artefatos; devem ser registradas pela equipe. Não há implementação nem dados reais de pacientes.

@@ -140,10 +140,9 @@ SECTIONS = [
     ]),
     ("Autoavaliação do processo e melhorias", ["27-processo-ciclo-vida.pdf"]),
 ]
-# O relatório individual e o roteiro do pitch são entregáveis da AV3,
-# mas não fazem parte do dossiê técnico compilado. A discussão de dificuldade
-# e decisões permanece como anexo de modelagem.
-ANNEXES = ["29-dificuldade-e-decisoes.pdf"]
+# O relatório de participação integra o pacote único do dossiê como anexo.
+# O roteiro do pitch permanece em arquivo de apoio à gravação.
+ANNEXES = ["28-relatorio-equipe-pitch.pdf", "29-dificuldade-e-decisoes.pdf"]
 
 
 def locate_pdf(filename: str) -> Path:
@@ -195,6 +194,9 @@ def main() -> None:
         closing_pages = len(PdfReader(BytesIO(make_closing())).pages)
         toc_rows.append(("Conclusão, limitações e referências", next_printed_page))
         next_printed_page += closing_pages
+        report_pages = len(PdfReader(str(locate_pdf("28-relatorio-equipe-pitch.pdf"))).pages)
+        toc_rows.append(("Anexo — relatório de participação", next_printed_page))
+        next_printed_page += report_pages
         toc_rows.append(("Anexo — dificuldade, riscos e decisões", next_printed_page))
 
         front_pdf = PdfReader(BytesIO(gerar_elementos_pre_textuais(FRONT_OUTPUT, toc_rows)))

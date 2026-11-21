@@ -1,18 +1,21 @@
 digraph Comunicacao {
-  graph [rankdir=TB, bgcolor="white", pad="0.18", nodesep="0.55", ranksep="0.7", splines=polyline, fontname="Times New Roman", fontsize=14, labelloc=t, label="COLABORAÇÃO — RESERVA DE HORÁRIO"];
-  node [shape=box, style="filled", fillcolor="white", color="#222222", fontname="Times New Roman", fontsize=12, margin="0.14,0.10"];
-  edge [color="#222222", fontname="Times New Roman", fontsize=10, arrowsize=0.7, penwidth=0.9];
+  graph [rankdir=TB, bgcolor="white", pad="0.12", nodesep="0.32", ranksep="0.55", splines=polyline, fontname="Times New Roman", fontsize=18, labelloc=t, label="COLABORAÇÃO — RESERVA DE HORÁRIO"];
+  node [shape=box, style="filled", fillcolor="white", color="#222222", fontname="Times New Roman", fontsize=15, margin="0.20,0.14"];
+  edge [color="#222222", fontname="Times New Roman", fontsize=13, arrowsize=0.8, penwidth=1.1];
   Psicologo [label="psicologo: Psicologo"];
   AgendaUI [label="ui: AgendaUI"];
   AgendaService [label="servico: AgendaService", fillcolor="#EEEEEE"];
   Repositorio [label="repo: AgendamentoRepo"];
   Auditoria [label="auditoria: RegistroAuditoria"];
   Notificador [label="adaptador: Notificador"];
-  {rank=same; Psicologo; AgendaUI; AgendaService;}
-  {rank=same; Repositorio; Auditoria; Notificador;}
   Psicologo -> AgendaUI [label="1: solicitar reserva"];
   AgendaUI -> AgendaService [label="2: validar cargo e vínculo"];
-  AgendaService -> Repositorio [label="3: verificar conflito / salvar"];
-  AgendaService -> Auditoria [label="4: registrar evento"];
-  AgendaService -> Notificador [label="5: publicar aviso"];
+  AgendaService -> Repositorio [label="3: verificar conflito / salvar", constraint=false];
+  AgendaService -> Auditoria [label="4: registrar evento", constraint=false];
+  AgendaService -> Notificador [label="5: publicar aviso", constraint=false];
+  Psicologo -> AgendaUI [style=invis, weight=100];
+  AgendaUI -> AgendaService [style=invis, weight=100];
+  AgendaService -> Repositorio [style=invis, weight=100];
+  Repositorio -> Auditoria [style=invis, weight=100];
+  Auditoria -> Notificador [style=invis, weight=100];
 }
