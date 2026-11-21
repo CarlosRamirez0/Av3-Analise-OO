@@ -16,7 +16,7 @@ As características abaixo orientam requisitos, regras e decisões de modelagem.
 | Segurança | Aplicar autenticação, autorização por tipo fixo de conta e contexto, minimização e auditoria | Cada operação crítica verifica regra de autorização; acesso profissional ao histórico exige vínculo ativo; senha e token são armazenados apenas como verificadores; registro de atendimento não contém narrativa clínica | Requisitos RNF-001/002/003: p. 19–21; UC-11/12: p. 33–40; sequências de autenticação, cadastro e gestão de contas: p. 49–50 e 56–59; DER: p. 74–81; dicionário: p. 82–88 |
 | Manutenibilidade | Organizar responsabilidades e propagar mudanças | Cada dependência arquitetural tem contrato/responsável e os itens significativos mantêm rastreabilidade entre requisito, caso, modelo e persistência | Pacotes: p. 66–67; componentes: p. 68–69; matriz: p. 93–99 |
 | Flexibilidade | Permitir evolução sem subtipos artificiais nem dependência de provedor | Novas áreas de atuação são dados configuráveis; notificação é substituível por interface; lista de espera fica separada do agendamento até a conversão | Classes: p. 41–46; pacotes: p. 66–67; componentes: p. 68–69; RNF-007: p. 19–21 |
-| Segurança operacional | Reconhecer perigos de exposição e indisponibilidade nas decisões | O modelo registra negação, minimiza auditoria, restringe link à oferta, explicita riscos e não reivindica proteção comprovada sem teste/implantação | Regras de negócio: p. 22–24; sequência da lista de espera: p. 53–54; máquina de estados: p. 63–65; dificuldades, riscos e decisões: p. 105–107 |
+| Segurança operacional | Reconhecer perigos de exposição e indisponibilidade nas decisões | O modelo registra negação, minimiza auditoria, restringe link à oferta, explicita riscos e não reivindica proteção comprovada sem teste/implantação | Regras de negócio: p. 22–24; sequência da lista de espera: p. 53–54; máquina de estados: p. 63–65; dificuldades, riscos e decisões: p. 106–108 |
 
 ## ISO/IEC 25019:2023 — qualidade em uso
 
@@ -32,7 +32,7 @@ A organização por pontos de vista relaciona stakeholders, preocupações e rep
 
 ## ISO/IEC/IEEE 12207:2026 e família ISO/IEC 330xx
 
-ISO/IEC/IEEE 12207:2026 organiza a discussão do ciclo de vida: concepção/modelagem nesta entrega; implementação e integração como trabalho futuro; operação, manutenção e retirada como preocupações que precisam de decisões posteriores. Evidência: ciclo de vida do processo, p. 100–101, relaciona processo, objetivo, atividades, produto, evidência, situação e melhoria. A família ISO/IEC 330xx orienta a autoavaliação simplificada do processo, sem alegar avaliação formal ou certificação. A PPI permanece uma proposta de modelagem, sem código, banco implantado ou medição operacional.
+ISO/IEC/IEEE 12207:2026 organiza a discussão do ciclo de vida: concepção/modelagem nesta entrega; implementação e integração como trabalho futuro; operação, manutenção e retirada como preocupações que precisam de decisões posteriores. Evidência: ciclo de vida do processo, p. 100–102, relaciona processo, objetivo, atividades, produto, evidência, situação e melhoria. A família ISO/IEC 330xx orienta a autoavaliação simplificada do processo, sem alegar avaliação formal ou certificação. A PPI permanece uma proposta de modelagem, sem código, banco implantado ou medição operacional.
 
 ## Referências históricas e limite de conformidade
 
